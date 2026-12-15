@@ -128,28 +128,65 @@ async function listMics() {
 
 // ---------- äänet ----------
 const COLORS = ['#60a5fa', '#f472b6', '#facc15', '#4ade80', '#c084fc', '#fb923c'];
-let voices = [];
+// Tunnetut iOS-äänet sukupuolen mukaan, jotta matala-ääninen puhuja saa miesäänen ja päinvastoin
+const MALE = /^(Daniel|Fred|Rishi|Aaron|Arthur|Gordon|Tom|Alex|Oliver|Thomas|Jacques|Nicolas|Onni|Mikko|Reed|Rocko|Eddy|Grandpa)/;
+const FEMALE = /^(Samantha|Karen|Moira|Tessa|Nicky|Martha|Catherine|Serena|Kate|Fiona|Veena|Amélie|Audrey|Aurélie|Marie|Satu|Shelley|Flo|Sandy|Grandma)/;
+const JUNK = /Bad News|Bells|Boing|Bubbles|Cellos|Jester|Organ|Trinoids|Whisper|Zarvox|Wobble|Superstar|Albert|Bahh|Good News/i;
+let voices = [], males = [], females = [];
+const spkVoice = new Map();   // puhuja -> { voice, male }
 function loadVoices() {
-  const en = speechSynthesis.getVoices().filter(v => v.lang.startsWith(DST));
+  const all = speechSynthesis.getVoices().filter(v => v.lang.startsWith(DST) && !JUNK.test(v.name));
+  // Laadukkaammat (Enhanced/Premium) ensin
+  const q = v => /Premium/i.test(v.name) ? 0 : /Enhanced/i.test(v.name) ? 1 : 2;
+  all.sort((a, b) => q(a) - q(b));
   const seen = new Set(); voices = [];
-  // eri aksentit ja sukupuolet ensin, jotta puhujat erottuvat selvästi
-  const pref = DST === 'fr' ? ['Thomas', 'Amélie', 'Audrey', 'Aurélie', 'Jacques', 'Marie'] : DST === 'fi' ? ['Satu', 'Onni', 'Mikko'] : ['Samantha', 'Daniel', 'Karen', 'Rishi', 'Moira', 'Fred', 'Tessa', 'Aaron', 'Nicky', 'Arthur', 'Martha', 'Gordon', 'Catherine'];
-  for (const p of pref) { const v = en.find(v => v.name.startsWith(p) && !seen.has(v.name)); if (v) { voices.push(v); seen.add(v.name); } }
-  for (const v of en) if (!seen.has(v.name) && !/Bad News|Bells|Boing|Bubbles|Cellos|Jester|Organ|Trinoids|Whisper|Zarvox|Wobble|Superstar|Albert|Bahh|Good News/i.test(v.name)) { voices.push(v); seen.add(v.name); }
+  for (const v of all) { const base = v.name.split(' (')[0]; if (!seen.has(base)) { seen.add(base); voices.push(v); } }
+  males = voices.filter(v => MALE.test(v.name)); females = voices.filter(v => FEMALE.test(v.name));
+  spkVoice.clear();
 }
 loadVoices(); speechSynthesis.onvoiceschanged = loadVoices;
-const PITCH = [1, 0.85, 1.15, 0.95, 1.1, 0.9];
-function voiceFor(spk) {
-  if (spk == null || !voices.length) return { voice: voices[0] || null, pitch: 1 };
-  return { voice: voices[spk % voices.length], pitch: PITCH[Math.floor(spk / voices.length) % PITCH.length] };
+
+// Valitsee puhujalle oman äänen; jos puhujan äänenkorkeus tiedetään, sukupuoli osuu kohdalleen
+function voiceFor(spk, f0) {
+  if (spk == null) return { voice: voices[0] || null, male: false };
+  let a = spkVoice.get(spk);
+  if (a && (a.guess === false || !f0)) return a;
+  const male = f0 ? f0 < 165 : spk % 2 === 1;
+  const used = new Set([...spkVoice].filter(([k]) => k !== spk).map(([, x]) => x.voice?.name));
+  const pool = (male ? males : females).concat(voices);
+  const voice = pool.find(v => !used.has(v.name)) || pool[spk % Math.max(1, pool.length)] || null;
+  a = { voice, male, guess: !f0 };
+  spkVoice.set(spk, a);
+  return a;
 }
 
-function speak(text, spk) {
+// Puheen sävy: { f0, base, loud } -> TTS:n pitch ja volume.
+// f0 = pätkän äänenkorkeus, base = puhujan tavallinen korkeus, loud = voimakkuus suhteessa tavalliseen.
+function prosody(text, spk, tone) {
+  let pitch = 1, volume = 1, rateAdj = 0;
+  if (tone && tone.f0 && tone.base) {
+    // Puhujan oma korkeus suhteessa äänen sukupuolen tyypilliseen korkeuteen...
+    const nominal = voiceFor(spk, tone.base).male ? 120 : 210;
+    const absolute = tone.base / nominal;
+    // ...ja korostettuna pätkän nousu tai lasku puhujan tavallisesta (innostus, kysymys, harmistus)
+    const swing = Math.pow(tone.f0 / tone.base, 1.6);
+    pitch = Math.min(1.7, Math.max(0.6, absolute * swing));
+    if (tone.loud) volume = Math.min(1, Math.max(0.45, 0.75 * Math.pow(tone.loud, 0.6)));
+    if (tone.wps && tone.wpsBase) rateAdj = Math.max(-0.12, Math.min(0.15, (tone.wps / tone.wpsBase - 1) * 0.3));
+  }
+  // Tekstistä: huudahdus nostaa, kolme pistettä laskee
+  if (/!\s*$/.test(text)) { pitch = Math.min(1.8, pitch * 1.12); volume = Math.min(1, volume + 0.1); }
+  if (/(\.\.\.|…)\s*$/.test(text)) { pitch *= 0.94; rateAdj -= 0.08; }
+  return { pitch, volume, rate: Math.max(0.6, +rate.value + rateAdj) };
+}
+
+function speak(text, spk, tone) {
   return new Promise(res => {
     const u = new SpeechSynthesisUtterance(text);
-    const { voice, pitch } = voiceFor(spk);
-    u.lang = voice?.lang || LANG[DST].sr; if (voice) u.voice = voice; u.pitch = pitch;
-    u.rate = +rate.value;
+    const { voice } = voiceFor(spk, tone?.base);
+    const p = prosody(text, spk, tone);
+    u.lang = voice?.lang || LANG[DST].sr; if (voice) u.voice = voice;
+    u.pitch = p.pitch; u.volume = p.volume; u.rate = p.rate;
     pendingSpeech++;
     const done = () => { pendingSpeech--; res(); };
     u.onend = done; u.onerror = done;
@@ -174,7 +211,7 @@ function addLine(fr, en, spk) {
   if (spk != null) {
     d.style.setProperty('--c', COLORS[spk % COLORS.length]);
     const w = document.createElement('div'); w.className = 'who';
-    w.textContent = 'Puhuja ' + (spk + 1) + (voiceFor(spk).voice ? ' · ' + voiceFor(spk).voice.name.split(' ')[0] : '');
+    const vv = voiceFor(spk).voice; w.textContent = 'Puhuja ' + (spk + 1) + (vv ? ' · ' + vv.name.split(' (')[0] : '');
     d.append(w);
   }
   const a = document.createElement('div'); a.className = 'en'; a.textContent = en;
@@ -186,27 +223,58 @@ function addLine(fr, en, spk) {
 
 let engine = null;   // nykyinen kuuntelija: { pause(), resume(), stop() }
 
-function send(chunk, spk) {
+function send(chunk, spk, tone) {
   chunk = chunk.trim(); if (!chunk) return;
   const tr = translate(chunk).catch(e => { status('Käännösvirhe: ' + e.message); return null; }); // alkaa heti
   queue = queue.then(async () => {
     const en = await tr; if (!en) return;
+    if (spk != null) voiceFor(spk, tone?.base);   // ääni valitaan puhujan korkeuden mukaan ennen näyttämistä
     addLine(chunk, en, spk);
     if (!running) return;
     if (duck.checked) engine?.pause();
-    speak(en, spk).then(() => { if (duck.checked && running && pendingSpeech === 0) engine?.resume(); });
+    speak(en, spk, tone).then(() => { if (duck.checked && running && pendingSpeech === 0) engine?.resume(); });
   });
 }
 
 // ---------- tila 1: Deepgram, puhujat erikseen ----------
 function deepgramEngine(apiKey) {
   let ws = null, ctx = null, stream = null, proc = null, paused = false, stopped = false, retry = 0;
-  const buf = new Map();   // puhuja -> sanat, joita ei ole vielä käännetty
+  const buf = new Map();   // puhuja -> sanat ({t, s, e}), joita ei ole vielä käännetty
   let lastSpk = null;
+  // Äänen sävyn seuranta: ~85 ms:n kehykset {t, f0, rms} lähetetyn äänen aikajanalla
+  let frames = [], sentSamples = 0;
+  const spkStats = new Map();   // puhuja -> { f0s: [], rms: [], wps: [] }
+
+  function median(a) { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; }
+  function pitchOf(x, sr) {
+    // Autokorrelaatio 70–400 Hz, karkeasti ja nopeasti
+    const n = Math.min(x.length, 2048), minL = Math.floor(sr / 400), maxL = Math.floor(sr / 70);
+    let e = 0; for (let i = 0; i < n; i++) e += x[i] * x[i];
+    if (e < 1e-4) return 0;
+    let best = 0, bl = 0;
+    for (let l = minL; l <= maxL; l += 2) {
+      let c = 0; for (let i = 0; i + l < n; i += 2) c += x[i] * x[i + l];
+      if (c > best) { best = c; bl = l; }
+    }
+    return best / (e / 2) > 0.35 && bl ? sr / bl : 0;
+  }
+  function toneFor(spk, words) {
+    if (!words.length) return null;
+    const s0 = words[0].s, e0 = words[words.length - 1].e;
+    const fr = frames.filter(f => f.t >= s0 && f.t <= e0);
+    const f0 = median(fr.filter(f => f.f0).map(f => f.f0)), loud = median(fr.map(f => f.rms));
+    const wps = words.length / Math.max(0.3, e0 - s0);
+    const st = spkStats.get(spk) || { f0s: [], rms: [], wps: [] };
+    if (f0) st.f0s.push(f0); if (loud) st.rms.push(loud); st.wps.push(wps);
+    for (const k of ['f0s', 'rms', 'wps']) if (st[k].length > 40) st[k].shift();
+    spkStats.set(spk, st);
+    const base = median(st.f0s), lb = median(st.rms);
+    return { f0: f0 || base, base, loud: lb ? loud / lb : 1, wps, wpsBase: median(st.wps) };
+  }
 
   function flush(spk) {
     const w = buf.get(spk); if (!w || !w.length) return;
-    buf.set(spk, []); send(w.join(' '), spk);
+    buf.set(spk, []); send(w.map(x => x.t).join(' '), spk, toneFor(spk, w));
   }
   function flushAll() { for (const s of buf.keys()) flush(s); }
 
@@ -224,13 +292,18 @@ function deepgramEngine(apiKey) {
       proc.onaudioprocess = e => {
         if (paused || !ws || ws.readyState !== 1) return;
         const f = e.inputBuffer.getChannelData(0), pcm = new Int16Array(f.length);
-        for (let i = 0; i < f.length; i++) { const s = Math.max(-1, Math.min(1, f[i])); pcm[i] = s * 0x7fff; }
+        let sq = 0;
+        for (let i = 0; i < f.length; i++) { const s = Math.max(-1, Math.min(1, f[i])); pcm[i] = s * 0x7fff; sq += s * s; }
         ws.send(pcm.buffer);
+        frames.push({ t: sentSamples / ctx.sampleRate, f0: pitchOf(f, ctx.sampleRate), rms: Math.sqrt(sq / f.length) });
+        if (frames.length > 400) frames.splice(0, 100);
+        sentSamples += f.length;
       };
     }
     const q = new URLSearchParams({ model: 'nova-3', language: SRC, diarize: 'true', punctuate: 'true', smart_format: 'true',
       interim_results: 'true', endpointing: String(ENDPOINT), utterance_end_ms: '1000', vad_events: 'true',
       encoding: 'linear16', sample_rate: String(ctx.sampleRate), channels: '1' });
+    frames = []; sentSamples = 0;   // Deepgramin aikaleimat alkavat uudesta yhteydestä nollasta
     ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + q, ['token', apiKey]);
     ws.binaryType = 'arraybuffer';
     ws.onopen = () => { retry = 0; status('Kuuntelen · puhujat erikseen', true); };
@@ -244,12 +317,12 @@ function deepgramEngine(apiKey) {
         const spk = w.speaker ?? 0;
         if (lastSpk !== null && spk !== lastSpk) flush(lastSpk);   // puhuja vaihtui
         lastSpk = spk;
-        const arr = buf.get(spk) || []; arr.push(w.punctuated_word || w.word); buf.set(spk, arr);
-        if (arr.length >= MAX_WORDS && /[.,;:!?]$/.test(arr[arr.length - 1])) flush(spk);
+        const arr = buf.get(spk) || []; arr.push({ t: w.punctuated_word || w.word, s: w.start, e: w.end }); buf.set(spk, arr);
+        if (arr.length >= MAX_WORDS && /[.,;:!?]$/.test(arr[arr.length - 1].t)) flush(spk);
         else if (arr.length >= MAX_WORDS * 2) flush(spk);
       }
       const lw = buf.get(lastSpk) || [];
-      if (m.speech_final || (lw.length >= 3 && /[.!?]$/.test(lw[lw.length - 1]))) { flushAll(); part.textContent = ''; }
+      if (m.speech_final || (lw.length >= 3 && /[.!?]$/.test(lw[lw.length - 1].t))) { flushAll(); part.textContent = ''; }
     };
     ws.onclose = ev => {
       if (stopped) return;
