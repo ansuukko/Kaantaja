@@ -269,7 +269,7 @@ function appleEngine() {
   function start() {
     if (!running || rec || paused) return;
     const r = new SR();
-    r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    r.lang = 'fr-FR'; r.continuous = !/iPhone|iPad/.test(navigator.userAgent); r.interimResults = true; r.maxAlternatives = 1;
     words = []; committed = 0;
     r.onresult = e => {
       let t = '';
@@ -281,12 +281,15 @@ function appleEngine() {
       clearTimeout(timer);
       timer = setTimeout(() => commit(words.length), PAUSE_MS);
     };
-    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { status('Salli mikrofoni ja sanelu'); stop(); } };
+    r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') status('Sanelu: ' + e.error); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { status('Salli mikrofoni ja sanelu'); stop(); } };
     r.onend = () => {
       clearTimeout(timer); commit(words.length);
       if (rec === r) rec = null;
       if (running && !paused) setTimeout(start, 50);   // iOS lopettaa välillä itsestään
     };
+    r.onaudiostart = () => status('Mikki auki · odotan puhetta', true);
+    r.onspeechstart = () => status('Kuulen puhetta…', true);
+    r.onnomatch = () => status('Puhetta, mutta ei ranskaa', true);
     rec = r;
     try { r.start(); status('Kuuntelen · iPhonen sanelu', true); } catch { rec = null; setTimeout(start, 300); }
   }
