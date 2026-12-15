@@ -56,7 +56,7 @@ a{color:#93c5fd}
 
 <details id="set">
   <summary>Asetukset</summary>
-  <div class="row"><span>Puhenopeus</span><input id="rate" type="range" min="0.8" max="1.8" step="0.05" value="1.25"><span id="rv">1.25×</span></div>
+  <div class="row"><span>Puhenopeus</span><input id="rate" type="range" min="0.8" max="1.8" step="0.05" value="1"><span id="rv">1×</span></div>
   <div class="row"><span>Viive</span><select id="lat"><option value="fast">Pienin viive (pätkii)</option><option value="mid">Tasapaino</option><option value="smooth">Sujuvin (hitaampi)</option></select></div>
   <div class="row"><span>Mikrofoni</span><select id="mic"><option value="">Oletus</option></select></div>
   <div class="row"><input id="key" type="password" placeholder="Deepgram-avain (puhujien erottelu)" autocomplete="off"></div>
@@ -84,10 +84,10 @@ let pendingSpeech = 0;
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const rate = $('#rate'), duck = $('#duck'), key = $('#key'), mic = $('#mic');
-rate.value = ls.get('rate') || rate.value; $('#rv').textContent = rate.value + '×';
+rate.value = ls.get('rate2') || rate.value; $('#rv').textContent = rate.value + '×';
 duck.checked = ls.get('duck') === '1';
 key.value = ls.get('dgkey') || '';
-rate.oninput = () => { $('#rv').textContent = rate.value + '×'; ls.set('rate', rate.value); };
+rate.oninput = () => { $('#rv').textContent = rate.value + '×'; ls.set('rate2', rate.value); };
 duck.onchange = () => ls.set('duck', duck.checked ? '1' : '0');
 key.onchange = () => ls.set('dgkey', key.value.trim());
 mic.onchange = () => ls.set('mic', mic.value);
@@ -137,8 +137,7 @@ function speak(text, spk) {
     const u = new SpeechSynthesisUtterance(text);
     const { voice, pitch } = voiceFor(spk);
     u.lang = voice?.lang || 'en-US'; if (voice) u.voice = voice; u.pitch = pitch;
-    // Jos jonoa kertyy, puhutaan vähän nopeammin, ettei viive kasva.
-    u.rate = Math.min(2, +rate.value + (pendingSpeech > 1 ? 0.25 : 0));
+    u.rate = +rate.value;
     pendingSpeech++;
     const done = () => { pendingSpeech--; res(); };
     u.onend = done; u.onerror = done;
