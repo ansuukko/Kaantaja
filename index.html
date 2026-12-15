@@ -46,7 +46,8 @@ body.listening #ring{width:116px;height:116px}
 .l.skip .en{opacity:.55}
 .l.skip .fr::after{content:' · ohitettu ääneen'}
 .l:last-child .en{font-size:22px}
-.who{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+.who{font-size:13px;font-weight:700;color:var(--c,var(--mute));cursor:pointer}
+.who .vn{font-weight:400;opacity:.8}
 .en{font-size:19px;line-height:1.35}
 .fr{font-size:14px;color:var(--mute);margin-top:3px}
 #help{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:15px;color:var(--mute)}
@@ -56,8 +57,9 @@ body.listening #ring{width:116px;height:116px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .tag{border:0;font-size:13px;border-radius:999px;padding:4px 10px;background:var(--card2);color:var(--mute)}
 .tag.on{color:#06281d;background:var(--ok)}
-#test{border:1px solid var(--line);background:transparent;border-radius:14px;min-height:44px;padding:0 16px;font-size:15px;color:var(--mute)}
-.foot{display:flex;gap:8px;justify-content:center;padding-top:8px}
+.fb{flex:1;border:1px solid var(--line);background:transparent;border-radius:14px;min-height:44px;padding:0 4px;font-size:14px;color:var(--mute);white-space:nowrap}
+#mute.off{color:var(--hot);border-color:var(--hot)}
+.foot{display:flex;gap:6px;padding-top:8px}
 dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;width:100%;margin:auto 0 0;max-height:88vh}
 dialog::backdrop{background:rgba(3,6,16,.6)}
 .sheet{background:#121831;border-radius:22px 22px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:88vh;overflow-y:auto}
@@ -83,7 +85,7 @@ a{color:var(--sky)}
 </header>
 
 <div class="pairbar">
-  <select id="pair" aria-label="Kielipari"><option value="fr-en">Ranska → englanti</option><option value="en-fr">Englanti → ranska</option><option value="fr-fi">Ranska → suomi</option><option value="fi-fr">Suomi → ranska</option><option value="fi-en">Suomi → englanti</option><option value="en-fi">Englanti → suomi</option></select>
+  <select id="pair" aria-label="Kielipari"><option value="fr-en">Ranska → englanti</option><option value="en-fr">Englanti → ranska</option><option value="fr-fi">Ranska → suomi</option><option value="fi-fr">Suomi → ranska</option><option value="fi-en">Suomi → englanti</option><option value="en-fi">Englanti → suomi</option><option value="auto-en">Mikä tahansa → englanti</option><option value="auto-fi">Mikä tahansa → suomi</option><option value="auto-fr">Mikä tahansa → ranska</option></select>
   <button id="swap" aria-label="Vaihda suunta">⇄</button>
 </div>
 
@@ -104,7 +106,7 @@ a{color:var(--sky)}
     <p class="note">Asenna Koti-valikkoon: Jaa → Lisää Koti-valikkoon.</p>
   </div>
 </div>
-<div class="foot"><button id="test">Testaa ääni</button></div>
+<div class="foot"><button id="mute" class="fb">Ääni</button><button id="test" class="fb">Testaa</button><button id="copy" class="fb">Kopioi</button><button id="clear" class="fb">Tyhjennä</button></div>
 
 <dialog id="set"><div class="sheet">
   <div class="grab"></div>
@@ -125,7 +127,7 @@ a{color:var(--sky)}
   <div class="row"><input id="akey" type="password" placeholder="Claude API -avain" autocomplete="off"></div>
   <div class="row"><span>Malli</span><select id="model"><option value="claude-opus-5-5">Claude Opus 5.5 (paras)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (nopein, halvin)</option></select></div>
   <p class="note">Avain: <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>. Ilman sitä käytetään Google-käännöstä. Avaimet tallentuvat vain tähän puhelimeen.</p>
-  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 8</p>
+  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 9</p>
 </div></dialog>
 
 <script>
@@ -158,7 +160,7 @@ const akey = $('#akey'), model = $('#model');
 akey.value = ls.get('akey') || ''; model.value = ls.get('model') || 'claude-opus-5-5';
 akey.onchange = () => { ls.set('akey', akey.value.trim()); claude = null; };
 model.onchange = () => ls.set('model', model.value);
-const LANG = { fr: { sr: 'fr-FR', name: 'Ranska', test: 'Bonjour ! Si vous entendez ceci, le son fonctionne.' },
+const LANG = { auto: { sr: null, name: 'Mikä tahansa' }, fr: { sr: 'fr-FR', name: 'Ranska', test: 'Bonjour ! Si vous entendez ceci, le son fonctionne.' },
                en: { sr: 'en-US', name: 'englanti', test: 'Hello! If you can hear this, the sound works.' },
                fi: { sr: 'fi-FI', name: 'suomi', test: 'Hei! Jos kuulet tämän, ääni toimii.' } };
 const pair = $('#pair'); pair.value = ls.get('pair') || 'fr-en';
@@ -183,7 +185,7 @@ $('#opt').onclick = () => { try { dlg.showModal(); } catch { dlg.open = true; } 
 $('#close').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('close', () => { ls.set('dgkey', key.value.trim()); ls.set('akey', akey.value.trim()); claude = null; tags(); });
-$('#swap').onclick = () => { const [a, b] = pair.value.split('-'); pair.value = b + '-' + a; pair.onchange(); };
+$('#swap').onclick = () => { const [a, b] = pair.value.split('-'); if (a === 'auto') { status('Automaattista tunnistusta ei voi kääntää toisin päin'); return; } pair.value = b + '-' + a; pair.onchange(); };
 $('#tdg').onclick = () => { $('#opt').click(); setTimeout(() => key.focus(), 50); };
 $('#tcl').onclick = () => { $('#opt').click(); setTimeout(() => akey.focus(), 50); };
 function tags() {
@@ -301,6 +303,7 @@ async function googleTranslate(text) {
   const r = await fetch(u);
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const j = await r.json();
+  if (SRC === 'auto' && j[2] === DST) return '';   // puhuttiin jo kohdekieltä: ei käännettävää
   return (j[0] || []).map(x => x[0]).join('');
 }
 
@@ -313,7 +316,7 @@ async function getClaude() {
   claude = new Anthropic({ apiKey: akey.value.trim(), dangerouslyAllowBrowser: true });
   return claude;
 }
-const LNAME = { fr: 'French', en: 'English', fi: 'Finnish' };
+const LNAME = { fr: 'French', en: 'English', fi: 'Finnish', auto: 'speech in any language (detect which)' };
 async function claudeTranslate(text) {
   const c = await getClaude();
   const ctx = history.slice(-6).map(h => h.src + ' => ' + h.dst).join('\n');
@@ -326,7 +329,7 @@ async function claudeTranslate(text) {
     system: 'You are a live interpreter. The input is a fragment of casual spoken ' + LNAME[SRC] + ', transcribed by speech recognition (it may be cut mid-sentence or contain recognition errors). ' +
       'Translate it into natural spoken ' + LNAME[DST] + ' the way a native speaker would actually say it: keep slang as equivalent slang, idioms as equivalent idioms, and keep the tone (casual, rude, excited, joking). ' +
       'Never translate word for word; for example Finnish "hei mitä isäntä" means "hey what\'s up man". ' +
-      'Reply with the translation only: no quotes, notes, explanations or alternatives. If the input is only noise or filler, reply with nothing.',
+      'Reply with the translation only: no quotes, notes, explanations or alternatives. If the input is only noise or filler' + (SRC === 'auto' ? ', or is already in ' + LNAME[DST] : '') + ', reply with nothing.',
     messages: [{ role: 'user', content: (ctx ? 'Earlier in this conversation (for context only, do not translate again):\n' + ctx + '\n\n' : '') + 'Translate:\n' + text }],
   });
   if (res.stop_reason === 'refusal') throw new Error('refusal');
@@ -343,6 +346,7 @@ async function translate(text) {
   return out;
 }
 
+function speakerName(spk) { return (typeof names !== 'undefined' && names.get(spk)) || 'Puhuja ' + (spk + 1); }
 let heard = 0;
 function addLine(fr, en, spk) {
   heard++; if (running) status('Käännetty ' + heard + ' kpl', true);
@@ -351,7 +355,8 @@ function addLine(fr, en, spk) {
   if (spk != null) {
     d.style.setProperty('--c', COLORS[spk % COLORS.length]);
     const w = document.createElement('div'); w.className = 'who';
-    const vv = voiceFor(spk).voice; w.textContent = 'Puhuja ' + (spk + 1) + (vv ? ' · ' + vv.name.split(' (')[0] : '');
+    w.dataset.spk = spk; w.append(document.createTextNode(speakerName(spk)));
+    const vv = voiceFor(spk).voice; if (vv) { const sm = document.createElement('span'); sm.className = 'vn'; sm.textContent = ' · ' + vv.name.split(' (')[0]; w.append(sm); }
     d.append(w);
   }
   const a = document.createElement('div'); a.className = 'en'; a.textContent = en;
@@ -372,6 +377,7 @@ function send(chunk, spk, tone) {
     if (spk != null) voiceFor(spk, tone?.base);   // ääni valitaan puhujan korkeuden mukaan ennen näyttämistä
     const card = addLine(chunk, en, spk);
     if (!running) return;
+    if (!voiceOn) return;
     if (duck.checked) engine?.pause();
     speak(en, spk, tone, card).then(() => { if (duck.checked && running && pendingSpeech === 0) engine?.resume(); });
   });
@@ -445,7 +451,7 @@ function deepgramEngine(apiKey) {
         sentSamples += f.length;
       };
     }
-    const q = new URLSearchParams({ model: 'nova-3', language: SRC, diarize: 'true', punctuate: 'true', smart_format: 'true',
+    const q = new URLSearchParams({ model: 'nova-3', language: SRC === 'auto' ? 'multi' : SRC, diarize: 'true', punctuate: 'true', smart_format: 'true',
       interim_results: 'true', endpointing: String(ENDPOINT), utterance_end_ms: '1000', vad_events: 'true',
       encoding: 'linear16', sample_rate: String(ctx.sampleRate), channels: '1' });
     try { if (ws && ws.readyState < 2) { const old = ws; ws = null; old.close(); } } catch {}
@@ -567,7 +573,7 @@ function setSession() { try { if (navigator.audioSession) navigator.audioSession
 // ---------- käynnistys ----------
 async function start() {
   const k = key.value.trim();
-  if (!k && !SR) { status('Lisää Deepgram-avain Asetuksiin'); $('#opt').click(); return; }
+  if (!k && (!SR || SRC === 'auto')) { status(SRC === 'auto' ? 'Kielen automaattinen tunnistus vaatii Deepgram-avaimen' : 'Lisää Deepgram-avain Asetuksiin'); $('#opt').click(); return; }
   running = true; go.textContent = 'Lopeta'; go.className = 'on'; document.body.classList.add('listening'); setSession();
   // Avaa puhesynteesin iOS:llä (vaatii painalluksen).
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
@@ -586,6 +592,25 @@ function stop() {
 }
 
 go.onclick = () => running ? stop() : start();
+let voiceOn = ls.get('voice') !== '0';
+const mute = $('#mute');
+function showMute() { mute.textContent = voiceOn ? 'Ääni' : 'Vain teksti'; mute.classList.toggle('off', !voiceOn); }
+mute.onclick = () => { voiceOn = !voiceOn; ls.set('voice', voiceOn ? '1' : '0'); if (!voiceOn) clearSpeech(); showMute(); };
+showMute();
+$('#copy').onclick = async () => {
+  const t = [...log.querySelectorAll('.l')].map(d => (d.querySelector('.who') ? d.querySelector('.who').textContent + ': ' : '') + d.querySelector('.en').textContent + '\n  (' + d.querySelector('.fr').textContent + ')').join('\n');
+  try { await navigator.clipboard.writeText(t); status('Keskustelu kopioitu', true); } catch { status('Kopiointi ei onnistunut'); }
+};
+$('#clear').onclick = () => { log.querySelectorAll('.l').forEach(d => d.remove()); heard = 0; history.length = 0; status(running ? 'Kuuntelen' : 'Valmis', running); };
+// Puhujan nimeäminen: napauta nimeä
+const names = new Map();
+log.addEventListener('click', e => {
+  const w = e.target.closest('.who'); if (!w) return;
+  const spk = +w.dataset.spk; const n = prompt('Puhujan nimi', names.get(spk) || '');
+  if (n == null) return;
+  if (n.trim()) names.set(spk, n.trim()); else names.delete(spk);
+  log.querySelectorAll('.who[data-spk="' + spk + '"]').forEach(x => x.firstChild.textContent = speakerName(spk));
+});
 addEventListener('offline', () => running && status('Ei verkkoyhteyttä, odotan…'));
 addEventListener('online', () => { if (running) { status('Yhteys palasi', true); engine?.resume(); } });
 $('#test').onclick = () => { setSession(); speechSynthesis.cancel(); speak(LANG[DST].test, 0); };
