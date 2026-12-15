@@ -56,7 +56,8 @@ a{color:#93c5fd}
 
 <details id="set">
   <summary>Asetukset</summary>
-  <div class="row"><span>Puhenopeus</span><input id="rate" type="range" min="0.8" max="1.6" step="0.05" value="1.1"><span id="rv">1.1×</span></div>
+  <div class="row"><span>Puhenopeus</span><input id="rate" type="range" min="0.8" max="1.8" step="0.05" value="1.25"><span id="rv">1.25×</span></div>
+  <div class="row"><span>Viive</span><select id="lat"><option value="fast">Pienin viive (pätkii)</option><option value="mid">Tasapaino</option><option value="smooth">Sujuvin (hitaampi)</option></select></div>
   <div class="row"><span>Mikrofoni</span><select id="mic"><option value="">Oletus</option></select></div>
   <div class="row"><input id="key" type="password" placeholder="Deepgram-avain (puhujien erottelu)" autocomplete="off"></div>
   <div class="row"><label><input id="duck" type="checkbox"> Tauota kuuntelu puheen ajaksi (jos oma ääni kaikuu takaisin)</label></div>
@@ -71,8 +72,9 @@ const $ = s => document.querySelector(s);
 const st = $('#st'), log = $('#log'), part = $('#part'), go = $('#go');
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-const PAUSE_MS = 600;   // tauko, jonka jälkeen pätkä käännetään (iPhonen sanelu)
-const MAX_WORDS = 12;   // pitkässä puheessa käännetään viimeistään näin monen sanan välein
+// Viive: tauko (ms), jonka jälkeen pätkä käännetään, ja pätkän enimmäispituus sanoina
+const MODES = { fast: { pause: 300, max: 5, ep: 150 }, mid: { pause: 450, max: 8, ep: 250 }, smooth: { pause: 700, max: 14, ep: 400 } };
+let PAUSE_MS = 300, MAX_WORDS = 5, ENDPOINT = 150;
 
 let running = false, wake = null;
 let queue = Promise.resolve();   // käännökset ja puhe pysyvät järjestyksessä
@@ -89,6 +91,9 @@ rate.oninput = () => { $('#rv').textContent = rate.value + '×'; ls.set('rate', 
 duck.onchange = () => ls.set('duck', duck.checked ? '1' : '0');
 key.onchange = () => ls.set('dgkey', key.value.trim());
 mic.onchange = () => ls.set('mic', mic.value);
+const lat = $('#lat'); lat.value = ls.get('lat') || 'fast';
+function applyLat() { const m = MODES[lat.value] || MODES.fast; PAUSE_MS = m.pause; MAX_WORDS = m.max; ENDPOINT = m.ep; }
+applyLat(); lat.onchange = () => { ls.set('lat', lat.value); applyLat(); };
 
 function status(t, on) { st.textContent = t; st.className = on ? 'on' : ''; }
 
@@ -213,7 +218,7 @@ function deepgramEngine(apiKey) {
       };
     }
     const q = new URLSearchParams({ model: 'nova-3', language: 'fr', diarize: 'true', punctuate: 'true', smart_format: 'true',
-      interim_results: 'true', endpointing: '300', utterance_end_ms: '1000', vad_events: 'true',
+      interim_results: 'true', endpointing: String(ENDPOINT), utterance_end_ms: '1000', vad_events: 'true',
       encoding: 'linear16', sample_rate: String(ctx.sampleRate), channels: '1' });
     ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + q, ['token', apiKey]);
     ws.binaryType = 'arraybuffer';
@@ -230,9 +235,10 @@ function deepgramEngine(apiKey) {
         lastSpk = spk;
         const arr = buf.get(spk) || []; arr.push(w.punctuated_word || w.word); buf.set(spk, arr);
         if (arr.length >= MAX_WORDS && /[.,;:!?]$/.test(arr[arr.length - 1])) flush(spk);
-        else if (arr.length >= MAX_WORDS + 6) flush(spk);
+        else if (arr.length >= MAX_WORDS * 2) flush(spk);
       }
-      if (m.speech_final) { flushAll(); part.textContent = ''; }
+      const lw = buf.get(lastSpk) || [];
+      if (m.speech_final || (lw.length >= 3 && /[.!?]$/.test(lw[lw.length - 1]))) { flushAll(); part.textContent = ''; }
     };
     ws.onclose = ev => {
       if (stopped) return;
@@ -308,6 +314,7 @@ async function start() {
   running = true; go.textContent = 'Lopeta'; go.className = 'on'; setSession();
   // Avaa puhesynteesin iOS:llä (vaatii painalluksen).
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
+  translate('bonjour').catch(() => {});   // avaa yhteyden valmiiksi
   try { wake = await navigator.wakeLock?.request('screen'); } catch {}
   engine = k ? deepgramEngine(k) : appleEngine();
 }
