@@ -124,9 +124,10 @@ a{color:var(--sky)}
   <div class="row"><input id="key" type="password" placeholder="Deepgram-avain" autocomplete="off"></div>
   <p class="note">Kuuntelee iPhonen omalla mikrofonilla, erottaa puhujat ja siirtää heidän äänensä sävyn käännökseen. Ilmainen avain: <a href="https://console.deepgram.com/signup">console.deepgram.com</a> (200 $ käyttöä, noin 400 tuntia).</p>
   <p class="note">Avain tallentuu vain tähän puhelimeen. Käännökset tehdään ilmaisella Google-käännöksellä, ja suomen slangi muunnetaan ensin yleiskieleksi äpin omalla sanastolla.</p>
-  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 12</p>
+  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 13</p>
 </div></dialog>
 
+<script src="puhekieli.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -319,6 +320,7 @@ async function googleTranslate(text) {
     const w = DST === 'en' && slangWhole(text);
     if (w) return w;   // koko pätkä on tunnettu ilmaus: valmis luonteva käännös
     text = destang(text);
+    if (window.puhekieli) text = window.puhekieli.normalize(text);   // puhekieli kirjakieleksi
   }
   const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + SRC + '&tl=' + DST + '&dt=t&q=' + encodeURIComponent(text);
   const r = await fetch(u);
@@ -516,7 +518,7 @@ function deepgramEngine(apiKey) {
 // ---------- tila 2: iPhonen oma sanelu ----------
 const norm = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 function appleEngine() {
-  let rec = null, words = [], committed = 0, timer = null, paused = false, errs = 0, last = Date.now(), first = true;
+  let rec = null, words = [], committed = 0, done = 0, timer = null, paused = false, errs = 0, last = Date.now(), first = true;
   // Vahtikoira: iOS:n sanelu voi jäädä hiljaa jumiin. Käynnistetään uudelleen, jos mitään ei tapahdu 12 sekuntiin.
   const dog = setInterval(() => { if (running && !paused && rec && Date.now() - last > 12000) { last = Date.now(); const r = rec; rec = null; try { r.abort(); } catch {} start(); } }, 3000);
   function commit(end) {
@@ -529,20 +531,31 @@ function appleEngine() {
     if (!running || rec || paused) return;
     const r = new SR();
     r.lang = LANG[SRC].sr; r.continuous = !/iPhone|iPad/.test(navigator.userAgent); r.interimResults = true; r.maxAlternatives = 1;
-    words = []; committed = 0;
+    words = []; committed = 0; done = 0;
     r.onresult = e => {
       last = Date.now(); errs = 0;
       level(0.06);   // sanelu ei anna äänitasoa: rengas sykkii tunnistetusta puheesta
-      let t = '';
-      for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + ' ';
-      words = t.trim().split(/\s+/).filter(Boolean);
+      // Valmiit tulokset käännetään kerran (done = montako on jo käytetty). Jatkuvassa tilassa
+      // lista kasvaa, iPhonessa jokainen kierros alkaa tyhjästä.
+      const res = e.results;
+      if (res.length <= done) done = 0;
+      let interim = '';
+      for (let i = done; i < res.length; i++) {
+        const tx = res[i][0].transcript.trim();
+        if (res[i].isFinal) {
+          const fw = tx.split(/\s+/).filter(Boolean);
+          if (fw.length > committed) send(fw.slice(committed).join(' '), null);   // osa saattoi lähteä jo pitkän puheen pilkonnassa
+          done = i + 1; committed = 0; words = [];
+        } else interim += tx + ' ';
+      }
+      words = interim.trim().split(/\s+/).filter(Boolean);
       if (committed > words.length) committed = words.length;
       part.textContent = words.slice(committed).join(' ');
       // iPhonen sanelu korjailee keskeneräistä tekstiä jatkuvasti (koko lause voi vaihtua lopussa).
       // Siksi käännetään vain valmiit lauseet. Vain hyvin pitkä yhtäjaksoinen puhe pilkotaan.
       clearTimeout(timer);
-      if (e.results[e.results.length - 1].isFinal) commit(words.length);
-      else if (words.length - committed >= 25) commit(words.length - 4);
+      if (!words.length) return;
+      if (words.length - committed >= 25) commit(words.length - 4);
       else timer = setTimeout(() => commit(words.length), 2500);   // varmistus, jos valmis-tieto ei tule
     };
     r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') { errs++; status('Sanelu: ' + e.error); } if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { status('Salli mikrofoni ja sanelu'); stop(); } };
