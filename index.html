@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kääntäjä">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Kääntäjä FR → EN</title>
+<style>
+:root{--bg:#0d1b2a;--card:#14263a;--ink:#f1f5f9;--mute:#94a3b8;--blue:#3b82f6;--red:#ef4444;--ok:#22c55e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;
+  display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header{padding:14px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1{font-size:26px;margin:0}
+#st{font-size:14px;color:var(--mute);text-align:right}
+#st.on{color:var(--ok)}
+#log{flex:1;overflow-y:auto;padding:8px 0;display:flex;flex-direction:column;gap:10px}
+.l{background:var(--card);border-radius:14px;padding:10px 14px;border-left:6px solid var(--c,#475569)}
+.who{font-size:13px;font-weight:700;color:var(--c,#94a3b8)}
+.en{font-size:20px}
+.fr{font-size:14px;color:var(--mute);margin-top:2px}
+#part{font-size:14px;color:var(--mute);font-style:italic;min-height:20px}
+.row{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);padding:6px 0;flex-wrap:wrap}
+.row input[type=range]{flex:1}
+label{display:flex;align-items:center;gap:8px}
+input[type=checkbox]{width:22px;height:22px}
+input[type=password],select{font-size:16px;padding:10px;border-radius:10px;border:1px solid #334155;background:#0b1622;color:var(--ink);flex:1}
+details{font-size:14px;color:var(--mute)}
+summary{padding:8px 0;cursor:pointer}
+#go{width:100%;min-height:68px;border:0;border-radius:18px;background:var(--blue);color:#fff;
+  font:700 22px -apple-system,system-ui,sans-serif;margin:8px 0 14px}
+#go.on{background:var(--red)}
+#help{font-size:14px;color:var(--mute)}
+#help b,details b{color:var(--ink)}
+a{color:#93c5fd}
+</style>
+</head>
+<body>
+<header><h1>Ranska → englanti</h1><span id="st">Valmis</span></header>
+
+<div id="log">
+  <div id="help">
+    <p><b>Näin käytät:</b> laita AirPod korvaan, paina <b>Aloita</b> ja salli mikrofoni. Ympärilläsi puhuttu ranska puhutaan korvaasi englanniksi ja näkyy myös tässä.</p>
+    <p><b>Puhujat erikseen:</b> lisää Asetuksiin Deepgram-avain. Silloin jokainen puhuja saa oman värinsä ja oman englanninkielisen äänensä. Ilman avainta käytetään iPhonen omaa sanelua, jolloin puhujia ei eroteta.</p>
+    <p>Pidä näyttö päällä ja sivu auki. Lisää sivu Koti-valikkoon: Jaa → Lisää Koti-valikkoon.</p>
+  </div>
+</div>
+<div id="part"></div>
+
+<details id="set">
+  <summary>Asetukset</summary>
+  <div class="row"><span>Puhenopeus</span><input id="rate" type="range" min="0.8" max="1.6" step="0.05" value="1.1"><span id="rv">1.1×</span></div>
+  <div class="row"><span>Mikrofoni</span><select id="mic"><option value="">Oletus</option></select></div>
+  <div class="row"><input id="key" type="password" placeholder="Deepgram-avain (puhujien erottelu)" autocomplete="off"></div>
+  <div class="row"><label><input id="duck" type="checkbox"> Tauota kuuntelu puheen ajaksi (jos oma ääni kaikuu takaisin)</label></div>
+  <p>Avaimen saat ilmaiseksi osoitteesta <a href="https://console.deepgram.com/signup">console.deepgram.com</a> (200 $ ilmaista käyttöä, noin 400 tuntia). Avain tallentuu vain tähän puhelimeen.</p>
+</details>
+<button id="go">Aloita</button>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const st = $('#st'), log = $('#log'), part = $('#part'), go = $('#go');
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+const PAUSE_MS = 600;   // tauko, jonka jälkeen pätkä käännetään (iPhonen sanelu)
+const MAX_WORDS = 12;   // pitkässä puheessa käännetään viimeistään näin monen sanan välein
+
+let running = false, wake = null;
+let queue = Promise.resolve();   // käännökset ja puhe pysyvät järjestyksessä
+let pendingSpeech = 0;
+
+// ---------- asetukset ----------
+const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+             set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const rate = $('#rate'), duck = $('#duck'), key = $('#key'), mic = $('#mic');
+rate.value = ls.get('rate') || rate.value; $('#rv').textContent = rate.value + '×';
+duck.checked = ls.get('duck') === '1';
+key.value = ls.get('dgkey') || '';
+rate.oninput = () => { $('#rv').textContent = rate.value + '×'; ls.set('rate', rate.value); };
+duck.onchange = () => ls.set('duck', duck.checked ? '1' : '0');
+key.onchange = () => ls.set('dgkey', key.value.trim());
+mic.onchange = () => ls.set('mic', mic.value);
+
+function status(t, on) { st.textContent = t; st.className = on ? 'on' : ''; }
+
+async function listMics() {
+  try {
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
+    const saved = ls.get('mic');
+    mic.innerHTML = '<option value="">Oletus</option>';
+    for (const d of devs) {
+      const o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || 'Mikrofoni';
+      mic.append(o);
+    }
+    if (saved && devs.some(d => d.deviceId === saved)) mic.value = saved;
+    else { // valitse iPhonen oma mikrofoni, jos se löytyy: AirPodin mikki kuulee lähinnä käyttäjän
+      const b = devs.find(d => /iphone|built-in|sisäinen/i.test(d.label));
+      if (b) mic.value = b.deviceId;
+    }
+  } catch {}
+}
+
+// ---------- äänet ----------
+const COLORS = ['#60a5fa', '#f472b6', '#facc15', '#4ade80', '#c084fc', '#fb923c'];
+let voices = [];
+function loadVoices() {
+  const en = speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+  const seen = new Set(); voices = [];
+  // eri aksentit ja sukupuolet ensin, jotta puhujat erottuvat selvästi
+  const pref = ['Samantha', 'Daniel', 'Karen', 'Rishi', 'Moira', 'Fred', 'Tessa', 'Aaron', 'Nicky', 'Arthur', 'Martha', 'Gordon', 'Catherine'];
+  for (const p of pref) { const v = en.find(v => v.name.startsWith(p) && !seen.has(v.name)); if (v) { voices.push(v); seen.add(v.name); } }
+  for (const v of en) if (!seen.has(v.name) && !/Bad News|Bells|Boing|Bubbles|Cellos|Jester|Organ|Trinoids|Whisper|Zarvox|Wobble|Superstar|Albert|Bahh|Good News/i.test(v.name)) { voices.push(v); seen.add(v.name); }
+}
+loadVoices(); speechSynthesis.onvoiceschanged = loadVoices;
+const PITCH = [1, 0.85, 1.15, 0.95, 1.1, 0.9];
+function voiceFor(spk) {
+  if (spk == null || !voices.length) return { voice: voices[0] || null, pitch: 1 };
+  return { voice: voices[spk % voices.length], pitch: PITCH[Math.floor(spk / voices.length) % PITCH.length] };
+}
+
+function speak(text, spk) {
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text);
+    const { voice, pitch } = voiceFor(spk);
+    u.lang = voice?.lang || 'en-US'; if (voice) u.voice = voice; u.pitch = pitch;
+    // Jos jonoa kertyy, puhutaan vähän nopeammin, ettei viive kasva.
+    u.rate = Math.min(2, +rate.value + (pendingSpeech > 1 ? 0.25 : 0));
+    pendingSpeech++;
+    const done = () => { pendingSpeech--; res(); };
+    u.onend = done; u.onerror = done;
+    speechSynthesis.speak(u);
+  });
+}
+
+// ---------- käännös ----------
+async function translate(text) {
+  const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl=en&dt=t&q=' + encodeURIComponent(text);
+  const r = await fetch(u);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  return (j[0] || []).map(x => x[0]).join('');
+}
+
+function addLine(fr, en, spk) {
+  $('#help')?.remove();
+  const d = document.createElement('div'); d.className = 'l';
+  if (spk != null) {
+    d.style.setProperty('--c', COLORS[spk % COLORS.length]);
+    const w = document.createElement('div'); w.className = 'who';
+    w.textContent = 'Puhuja ' + (spk + 1) + (voiceFor(spk).voice ? ' · ' + voiceFor(spk).voice.name.split(' ')[0] : '');
+    d.append(w);
+  }
+  const a = document.createElement('div'); a.className = 'en'; a.textContent = en;
+  const b = document.createElement('div'); b.className = 'fr'; b.textContent = fr;
+  d.append(a, b); log.append(d);
+  while (log.children.length > 150) log.firstChild.remove();
+  log.scrollTop = log.scrollHeight;
+}
+
+let engine = null;   // nykyinen kuuntelija: { pause(), resume(), stop() }
+
+function send(chunk, spk) {
+  chunk = chunk.trim(); if (!chunk) return;
+  const tr = translate(chunk).catch(e => { status('Käännösvirhe: ' + e.message); return null; }); // alkaa heti
+  queue = queue.then(async () => {
+    const en = await tr; if (!en) return;
+    addLine(chunk, en, spk);
+    if (!running) return;
+    if (duck.checked) engine?.pause();
+    speak(en, spk).then(() => { if (duck.checked && running && pendingSpeech === 0) engine?.resume(); });
+  });
+}
+
+// ---------- tila 1: Deepgram, puhujat erikseen ----------
+function deepgramEngine(apiKey) {
+  let ws = null, ctx = null, stream = null, proc = null, paused = false, stopped = false, retry = 0;
+  const buf = new Map();   // puhuja -> sanat, joita ei ole vielä käännetty
+  let lastSpk = null;
+
+  function flush(spk) {
+    const w = buf.get(spk); if (!w || !w.length) return;
+    buf.set(spk, []); send(w.join(' '), spk);
+  }
+  function flushAll() { for (const s of buf.keys()) flush(s); }
+
+  async function open() {
+    if (!stream) {
+      const id = mic.value;
+      stream = await navigator.mediaDevices.getUserMedia({ audio: {
+        deviceId: id ? { exact: id } : undefined, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      listMics();
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      await ctx.resume();
+      const src = ctx.createMediaStreamSource(stream);
+      proc = ctx.createScriptProcessor(4096, 1, 1);
+      src.connect(proc); proc.connect(ctx.destination);
+      proc.onaudioprocess = e => {
+        if (paused || !ws || ws.readyState !== 1) return;
+        const f = e.inputBuffer.getChannelData(0), pcm = new Int16Array(f.length);
+        for (let i = 0; i < f.length; i++) { const s = Math.max(-1, Math.min(1, f[i])); pcm[i] = s * 0x7fff; }
+        ws.send(pcm.buffer);
+      };
+    }
+    const q = new URLSearchParams({ model: 'nova-3', language: 'fr', diarize: 'true', punctuate: 'true', smart_format: 'true',
+      interim_results: 'true', endpointing: '300', utterance_end_ms: '1000', vad_events: 'true',
+      encoding: 'linear16', sample_rate: String(ctx.sampleRate), channels: '1' });
+    ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + q, ['token', apiKey]);
+    ws.binaryType = 'arraybuffer';
+    ws.onopen = () => { retry = 0; status('Kuuntelen · puhujat erikseen', true); };
+    ws.onmessage = ev => {
+      let m; try { m = JSON.parse(ev.data); } catch { return; }
+      if (m.type === 'UtteranceEnd') { flushAll(); part.textContent = ''; return; }
+      if (m.type !== 'Results') return;
+      const alt = m.channel?.alternatives?.[0]; if (!alt) return;
+      if (!m.is_final) { part.textContent = alt.transcript || ''; return; }
+      for (const w of alt.words || []) {
+        const spk = w.speaker ?? 0;
+        if (lastSpk !== null && spk !== lastSpk) flush(lastSpk);   // puhuja vaihtui
+        lastSpk = spk;
+        const arr = buf.get(spk) || []; arr.push(w.punctuated_word || w.word); buf.set(spk, arr);
+        if (arr.length >= MAX_WORDS && /[.,;:!?]$/.test(arr[arr.length - 1])) flush(spk);
+        else if (arr.length >= MAX_WORDS + 6) flush(spk);
+      }
+      if (m.speech_final) { flushAll(); part.textContent = ''; }
+    };
+    ws.onclose = ev => {
+      if (stopped) return;
+      if (ev.code === 1008 || ev.code === 4001 || (ev.code === 1006 && retry > 2)) {
+        status('Deepgram-yhteys ei toimi: tarkista avain'); stop(); return;
+      }
+      retry++; setTimeout(() => !stopped && open().catch(fail), Math.min(4000, 300 * retry));
+    };
+    // pidä yhteys auki hiljaisina hetkinä
+    clearInterval(open.ka); open.ka = setInterval(() => ws?.readyState === 1 && ws.send(JSON.stringify({ type: 'KeepAlive' })), 8000);
+  }
+  function fail(e) { status('Mikrofoni ei käynnisty: ' + (e.message || e.name)); stop(); }
+  open().catch(fail);
+  return {
+    pause() { paused = true; }, resume() { paused = false; },
+    stop() {
+      stopped = true; clearInterval(open.ka); flushAll();
+      try { ws?.send(JSON.stringify({ type: 'CloseStream' })); ws?.close(); } catch {}
+      try { proc?.disconnect(); ctx?.close(); } catch {}
+      stream?.getTracks().forEach(t => t.stop());
+    }
+  };
+}
+
+// ---------- tila 2: iPhonen oma sanelu ----------
+function appleEngine() {
+  let rec = null, words = [], committed = 0, timer = null, paused = false;
+  function commit(end) {
+    if (end <= committed) return;
+    send(words.slice(committed, end).join(' '), null);
+    committed = end;
+    part.textContent = words.slice(committed).join(' ');
+  }
+  function start() {
+    if (!running || rec || paused) return;
+    const r = new SR();
+    r.lang = 'fr-FR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    words = []; committed = 0;
+    r.onresult = e => {
+      let t = '';
+      for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + ' ';
+      words = t.trim().split(/\s+/).filter(Boolean);
+      if (committed > words.length) committed = words.length;
+      part.textContent = words.slice(committed).join(' ');
+      if (words.length - committed >= MAX_WORDS) commit(words.length - 2);
+      clearTimeout(timer);
+      timer = setTimeout(() => commit(words.length), PAUSE_MS);
+    };
+    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { status('Salli mikrofoni ja sanelu'); stop(); } };
+    r.onend = () => {
+      clearTimeout(timer); commit(words.length);
+      if (rec === r) rec = null;
+      if (running && !paused) setTimeout(start, 50);   // iOS lopettaa välillä itsestään
+    };
+    rec = r;
+    try { r.start(); status('Kuuntelen · iPhonen sanelu', true); } catch { rec = null; setTimeout(start, 300); }
+  }
+  function halt() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch {} } }
+  start();
+  return { pause() { paused = true; halt(); }, resume() { paused = false; start(); }, stop() { paused = true; halt(); } };
+}
+
+// ---------- käynnistys ----------
+async function start() {
+  const k = key.value.trim();
+  if (!k && !SR) { status('Lisää Deepgram-avain Asetuksiin'); $('#set').open = true; return; }
+  running = true; go.textContent = 'Lopeta'; go.className = 'on';
+  // Avaa puhesynteesin iOS:llä (vaatii painalluksen).
+  speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
+  try { wake = await navigator.wakeLock?.request('screen'); } catch {}
+  engine = k ? deepgramEngine(k) : appleEngine();
+}
+
+function stop() {
+  running = false; go.textContent = 'Aloita'; go.className = '';
+  engine?.stop(); engine = null;
+  speechSynthesis.cancel(); pendingSpeech = 0;
+  part.textContent = ''; status('Pysäytetty');
+  try { wake?.release(); } catch {} wake = null;
+}
+
+go.onclick = () => running ? stop() : start();
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'visible' && running) {
+    try { wake = await navigator.wakeLock?.request('screen'); } catch {}
+    engine?.resume();
+  }
+});
+listMics();
+}
+</script>
+</body>
+</html>
