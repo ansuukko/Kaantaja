@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Tulkki">
 <meta name="theme-color" content="#0b1020">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Tulkki</title>
 <meta name="claude:search" content="Live interpreter web app: listens to speech around you and speaks the translation into your earphones. French, English and Finnish in any direction, with separate voices per speaker. Dark phone-first interface with a large listen button and a running transcript.">
 <style>
@@ -42,6 +42,9 @@ body.listening #ring{width:116px;height:116px}
 #log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px 0 4px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
 .l{background:var(--card);border-radius:16px;padding:10px 14px 11px;border-left:4px solid var(--c,#4b5680)}
 .l:last-child{background:var(--card2)}
+.l.now{box-shadow:0 0 0 1px var(--c,#4b5680)}
+.l.skip .en{opacity:.55}
+.l.skip .fr::after{content:' · ohitettu ääneen'}
 .l:last-child .en{font-size:22px}
 .who{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
 .en{font-size:19px;line-height:1.35}
@@ -51,7 +54,7 @@ body.listening #ring{width:116px;height:116px}
 #help ol{margin:0;padding-left:20px}#help li{margin:4px 0}
 #help b{color:var(--ink)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tag{font-size:13px;border-radius:999px;padding:4px 10px;background:var(--card2);color:var(--mute)}
+.tag{border:0;font-size:13px;border-radius:999px;padding:4px 10px;background:var(--card2);color:var(--mute)}
 .tag.on{color:#06281d;background:var(--ok)}
 #test{border:1px solid var(--line);background:transparent;border-radius:14px;min-height:44px;padding:0 16px;font-size:15px;color:var(--mute)}
 .foot{display:flex;gap:8px;justify-content:center;padding-top:8px}
@@ -96,8 +99,9 @@ a{color:var(--sky)}
       <li>Paina <b>Aloita</b> ja salli mikrofoni.</li>
       <li>Pidä näyttö päällä. Käännös kuuluu korvassasi ja näkyy tässä.</li>
     </ol>
-    <div class="tags"><span class="tag" id="tdg">Puhujat erikseen: Deepgram</span><span class="tag" id="tcl">Slangi: Claude</span></div>
-    <p class="note">Lisää avaimet asetuksista ⚙︎. Koti-valikkoon: Jaa → Lisää Koti-valikkoon.</p>
+    <div class="tags"><button class="tag" id="tdg">Puhujat erikseen: Deepgram</button><button class="tag" id="tcl">Slangi: Claude</button></div>
+    <p class="note">Napauta lisäosaa lisätäksesi avaimen. Jos muiden puhe ei tunnistu AirPodin ollessa korvassa, ota Deepgram käyttöön: se kuuntelee puhelimen omalla mikrofonilla.</p>
+    <p class="note">Asenna Koti-valikkoon: Jaa → Lisää Koti-valikkoon.</p>
   </div>
 </div>
 <div class="foot"><button id="test">Testaa ääni</button></div>
@@ -108,6 +112,8 @@ a{color:var(--sky)}
   <h3>Kuuntelu</h3>
   <div class="row"><span>Viive</span><select id="lat"><option value="fast">Pienin viive</option><option value="mid">Tasapaino</option><option value="smooth">Kokonaiset lauseet</option></select></div>
   <div class="row"><span>Mikrofoni</span><select id="mic"><option value="">Oletus</option></select></div>
+  <div class="row"><label><input id="catchup" type="checkbox" checked> Pysy ajan tasalla</label></div>
+  <p class="note">Jos käännöksiä kertyy jonoon, vanhimmat ohitetaan ääneen lukiessa. Ne näkyvät silti ruudulla.</p>
   <div class="row"><label><input id="duck" type="checkbox"> Tauota kuuntelu puheen ajaksi</label></div>
   <p class="note">Käytä tätä vain, jos käännöksen ääni kaikuu takaisin mikrofoniin.</p>
   <h3>Puhe</h3>
@@ -119,6 +125,7 @@ a{color:var(--sky)}
   <div class="row"><input id="akey" type="password" placeholder="Claude API -avain" autocomplete="off"></div>
   <div class="row"><span>Malli</span><select id="model"><option value="claude-opus-5-5">Claude Opus 5.5 (paras)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (nopein, halvin)</option></select></div>
   <p class="note">Avain: <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>. Ilman sitä käytetään Google-käännöstä. Avaimet tallentuvat vain tähän puhelimeen.</p>
+  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 8</p>
 </div></dialog>
 
 <script>
@@ -138,6 +145,7 @@ let pendingSpeech = 0;
 // ---------- asetukset ----------
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
              set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const catchUp = $('#catchup'); catchUp.checked = ls.get('catchup') !== '0'; catchUp.onchange = () => ls.set('catchup', catchUp.checked ? '1' : '0');
 const rate = $('#rate'), duck = $('#duck'), key = $('#key'), mic = $('#mic');
 rate.value = ls.get('rate2') || rate.value; $('#rv').textContent = rate.value + '×';
 duck.checked = ls.get('duck') === '1';
@@ -176,6 +184,8 @@ $('#close').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('close', () => { ls.set('dgkey', key.value.trim()); ls.set('akey', akey.value.trim()); claude = null; tags(); });
 $('#swap').onclick = () => { const [a, b] = pair.value.split('-'); pair.value = b + '-' + a; pair.onchange(); };
+$('#tdg').onclick = () => { $('#opt').click(); setTimeout(() => key.focus(), 50); };
+$('#tcl').onclick = () => { $('#opt').click(); setTimeout(() => akey.focus(), 50); };
 function tags() {
   $('#tdg')?.classList.toggle('on', !!key.value.trim());
   $('#tcl')?.classList.toggle('on', !!akey.value.trim());
@@ -253,7 +263,11 @@ function prosody(text, spk, tone) {
   return { pitch, volume, rate: Math.max(0.6, +rate.value + rateAdj) };
 }
 
-function speak(text, spk, tone) {
+// Oma puhejono: yksi lause kerrallaan. Jos jonoa kertyy liikaa, vanhimmat ohitetaan
+// (ne jäävät näkyviin ruudulle), jotta korvaan kuuluva käännös pysyy ajan tasalla.
+const sayQ = []; let saying = null;
+const MAX_BACKLOG = 2;
+function speak(text, spk, tone, card) {
   return new Promise(res => {
     const u = new SpeechSynthesisUtterance(text);
     const { voice } = voiceFor(spk, tone?.base);
@@ -261,11 +275,25 @@ function speak(text, spk, tone) {
     u.lang = voice?.lang || LANG[DST].sr; if (voice) u.voice = voice;
     u.pitch = p.pitch; u.volume = p.volume; u.rate = p.rate;
     pendingSpeech++;
-    const done = () => { pendingSpeech--; res(); };
-    u.onend = done; u.onerror = done;
-    speechSynthesis.speak(u);
+    sayQ.push({ u, res, card });
+    while (catchUp.checked && sayQ.length > MAX_BACKLOG) {
+      const old = sayQ.shift(); old.card?.classList.add('skip'); pendingSpeech--; old.res();
+    }
+    pump();
   });
 }
+function pump() {
+  if (saying || !sayQ.length) return;
+  const it = saying = sayQ.shift();
+  it.card?.classList.add('now');
+  let fin = false;
+  const done = () => { if (fin) return; fin = true; it.card?.classList.remove('now'); saying = null; pendingSpeech--; it.res(); pump(); };
+  it.u.onend = done; it.u.onerror = done;
+  // Varmistus: jos iOS ei kutsu onend-tapahtumaa, jono ei saa jumittua
+  setTimeout(done, 1500 + it.u.text.length * 120 / (it.u.rate || 1));
+  speechSynthesis.speak(it.u);
+}
+function clearSpeech() { for (const it of sayQ) it.res(); sayQ.length = 0; saying = null; speechSynthesis.cancel(); pendingSpeech = 0; }
 
 // ---------- käännös ----------
 async function googleTranslate(text) {
@@ -331,6 +359,7 @@ function addLine(fr, en, spk) {
   d.append(a, b); log.append(d);
   while (log.children.length > 150) log.firstChild.remove();
   log.scrollTop = log.scrollHeight;
+  return d;
 }
 
 let engine = null;   // nykyinen kuuntelija: { pause(), resume(), stop() }
@@ -341,10 +370,10 @@ function send(chunk, spk, tone) {
   queue = queue.then(async () => {
     const en = await tr; if (!en) return;
     if (spk != null) voiceFor(spk, tone?.base);   // ääni valitaan puhujan korkeuden mukaan ennen näyttämistä
-    addLine(chunk, en, spk);
+    const card = addLine(chunk, en, spk);
     if (!running) return;
     if (duck.checked) engine?.pause();
-    speak(en, spk, tone).then(() => { if (duck.checked && running && pendingSpeech === 0) engine?.resume(); });
+    speak(en, spk, tone, card).then(() => { if (duck.checked && running && pendingSpeech === 0) engine?.resume(); });
   });
 }
 
@@ -396,7 +425,10 @@ function deepgramEngine(apiKey) {
       stream = await navigator.mediaDevices.getUserMedia({ audio: {
         deviceId: id ? { exact: id } : undefined, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       listMics();
+      // Jos mikrofoni katkeaa (puhelu, Siri, toinen äppi), avataan se uudelleen
+      stream.getAudioTracks()[0].onended = () => { if (stopped) return; status('Mikrofoni katkesi, avaan uudelleen…'); teardownAudio(); setTimeout(() => !stopped && open().catch(fail), 500); };
       ctx = new (window.AudioContext || window.webkitAudioContext)();
+      ctx.onstatechange = () => { if (!stopped && ctx && ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume().catch(() => {}); };
       await ctx.resume();
       const src = ctx.createMediaStreamSource(stream);
       proc = ctx.createScriptProcessor(4096, 1, 1);
@@ -416,6 +448,7 @@ function deepgramEngine(apiKey) {
     const q = new URLSearchParams({ model: 'nova-3', language: SRC, diarize: 'true', punctuate: 'true', smart_format: 'true',
       interim_results: 'true', endpointing: String(ENDPOINT), utterance_end_ms: '1000', vad_events: 'true',
       encoding: 'linear16', sample_rate: String(ctx.sampleRate), channels: '1' });
+    try { if (ws && ws.readyState < 2) { const old = ws; ws = null; old.close(); } } catch {}
     frames = []; sentSamples = 0;   // Deepgramin aikaleimat alkavat uudesta yhteydestä nollasta
     ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + q, ['token', apiKey]);
     ws.binaryType = 'arraybuffer';
@@ -437,8 +470,9 @@ function deepgramEngine(apiKey) {
       const lw = buf.get(lastSpk) || [];
       if (m.speech_final || (lw.length >= 3 && /[.!?]$/.test(lw[lw.length - 1].t))) { flushAll(); part.textContent = ''; }
     };
+    const me = ws;
     ws.onclose = ev => {
-      if (stopped) return;
+      if (stopped || ws !== me) return;
       if (ev.code === 1008 || ev.code === 4001 || (ev.code === 1006 && retry > 2)) {
         status('Deepgram-yhteys ei toimi: tarkista avain'); stop(); return;
       }
@@ -447,10 +481,24 @@ function deepgramEngine(apiKey) {
     // pidä yhteys auki hiljaisina hetkinä
     clearInterval(open.ka); open.ka = setInterval(() => ws?.readyState === 1 && ws.send(JSON.stringify({ type: 'KeepAlive' })), 8000);
   }
+  function teardownAudio() {
+    try { proc?.disconnect(); ctx?.close(); } catch {}
+    stream?.getTracks().forEach(t => t.stop());
+    stream = null; ctx = null; proc = null;
+    try { ws?.close(); } catch {}
+  }
   function fail(e) { status('Mikrofoni ei käynnisty: ' + (e.message || e.name)); stop(); }
   open().catch(fail);
   return {
-    pause() { paused = true; }, resume() { paused = false; },
+    pause() { paused = true; },
+    resume() {
+      paused = false;
+      if (stopped) return;
+      if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+      const tr = stream?.getAudioTracks()[0];
+      if (!stream || tr?.readyState === 'ended') { teardownAudio(); open().catch(fail); }
+      else if (!ws || ws.readyState > 1) open().catch(fail);
+    },
     stop() {
       stopped = true; clearInterval(open.ka); flushAll();
       try { ws?.send(JSON.stringify({ type: 'CloseStream' })); ws?.close(); } catch {}
@@ -463,7 +511,9 @@ function deepgramEngine(apiKey) {
 // ---------- tila 2: iPhonen oma sanelu ----------
 const norm = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 function appleEngine() {
-  let rec = null, words = [], committed = 0, timer = null, paused = false;
+  let rec = null, words = [], committed = 0, timer = null, paused = false, errs = 0, last = Date.now(), first = true;
+  // Vahtikoira: iOS:n sanelu voi jäädä hiljaa jumiin. Käynnistetään uudelleen, jos mitään ei tapahdu 12 sekuntiin.
+  const dog = setInterval(() => { if (running && !paused && rec && Date.now() - last > 12000) { last = Date.now(); const r = rec; rec = null; try { r.abort(); } catch {} start(); } }, 3000);
   function commit(end) {
     if (end <= committed) return;
     send(words.slice(committed, end).join(' '), null);
@@ -476,6 +526,7 @@ function appleEngine() {
     r.lang = LANG[SRC].sr; r.continuous = !/iPhone|iPad/.test(navigator.userAgent); r.interimResults = true; r.maxAlternatives = 1;
     words = []; committed = 0;
     r.onresult = e => {
+      last = Date.now(); errs = 0;
       level(0.06);   // sanelu ei anna äänitasoa: rengas sykkii tunnistetusta puheesta
       let t = '';
       for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + ' ';
@@ -488,23 +539,26 @@ function appleEngine() {
       part.textContent = words.slice(committed).join(' ');
       if (words.length - committed >= MAX_WORDS) commit(words.length - 1);
       clearTimeout(timer);
-      timer = setTimeout(() => commit(words.length), PAUSE_MS);
+      if (e.results[e.results.length - 1].isFinal) commit(words.length);   // valmis lause: heti käännökseen
+      else timer = setTimeout(() => commit(words.length), PAUSE_MS);
     };
-    r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') status('Sanelu: ' + e.error); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { status('Salli mikrofoni ja sanelu'); stop(); } };
+    r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') { errs++; status('Sanelu: ' + e.error); } if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { status('Salli mikrofoni ja sanelu'); stop(); } };
     r.onend = () => {
       clearTimeout(timer); commit(words.length);
       if (rec === r) rec = null;
-      if (running && !paused) setTimeout(start, 50);   // iOS lopettaa välillä itsestään
+      last = Date.now();
+      // iOS lopettaa välillä itsestään: heti uusi kierros, virheiden jälkeen pienellä tauolla
+      if (running && !paused) setTimeout(start, errs ? Math.min(3000, 250 * errs) : 0);
     };
     r.onaudiostart = () => status('Mikki auki · odotan puhetta', true);
     r.onspeechstart = () => status('Kuulen puhetta…', true);
     r.onnomatch = () => status('Puhetta, mutta ei tunnistettu', true);
     rec = r;
-    try { r.start(); status('Kuuntelen · iPhonen sanelu', true); } catch { rec = null; setTimeout(start, 300); }
+    try { r.start(); if (first) { status('Kuuntelen · iPhonen sanelu', true); first = false; } } catch { rec = null; setTimeout(start, 300); }
   }
   function halt() { if (rec) { const r = rec; rec = null; try { r.stop(); } catch {} } }
   start();
-  return { pause() { paused = true; halt(); }, resume() { paused = false; start(); }, stop() { paused = true; halt(); } };
+  return { pause() { paused = true; halt(); }, resume() { paused = false; start(); }, stop() { paused = true; clearInterval(dog); halt(); } };
 }
 
 // iOS 17+: soita ääni myös äänettömällä tilalla ja salli samanaikainen kuuntelu
@@ -526,12 +580,14 @@ async function start() {
 function stop() {
   running = false; go.textContent = 'Aloita'; go.className = ''; document.body.classList.remove('listening'); ring.style.transform = '';
   engine?.stop(); engine = null;
-  speechSynthesis.cancel(); pendingSpeech = 0;
+  clearSpeech();
   part.textContent = ''; status('Pysäytetty');
   try { wake?.release(); } catch {} wake = null;
 }
 
 go.onclick = () => running ? stop() : start();
+addEventListener('offline', () => running && status('Ei verkkoyhteyttä, odotan…'));
+addEventListener('online', () => { if (running) { status('Yhteys palasi', true); engine?.resume(); } });
 $('#test').onclick = () => { setSession(); speechSynthesis.cancel(); speak(LANG[DST].test, 0); };
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState === 'visible' && running) {
