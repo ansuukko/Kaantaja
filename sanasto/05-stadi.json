@@ -1,0 +1,983 @@
+[
+ {
+  "fi": "stadi",
+  "std": "Helsinki",
+  "en": "Helsinki / the city",
+  "note": "Helsinkiläisten oma nimi kaupungille"
+ },
+ {
+  "fi": "stadissa",
+  "std": "Helsingissä",
+  "en": "in Helsinki / in town"
+ },
+ {
+  "fi": "stadiin",
+  "std": "Helsinkiin",
+  "en": "to Helsinki / into town"
+ },
+ {
+  "fi": "stadilainen",
+  "std": "helsinkiläinen",
+  "en": "Helsinki local / Helsinki native"
+ },
+ {
+  "fi": "stadin kundi",
+  "std": "helsinkiläinen poika/mies",
+  "en": "Helsinki boy / city kid",
+  "note": "ylpeä itsekuvaus"
+ },
+ {
+  "fi": "Hesa",
+  "std": "Helsinki",
+  "en": "Helsinki",
+  "note": "muualla Suomessa yleisempi; stadilaiset karsastavat"
+ },
+ {
+  "fi": "skidi",
+  "std": "lapsi, nuori",
+  "en": "kid"
+ },
+ {
+  "fi": "skidit",
+  "std": "lapset",
+  "en": "the kids"
+ },
+ {
+  "fi": "skidinä",
+  "std": "lapsena",
+  "en": "as a kid / growing up"
+ },
+ {
+  "fi": "kundi",
+  "std": "poika, mies",
+  "en": "guy / dude"
+ },
+ {
+  "fi": "kundit",
+  "std": "pojat, kaverit",
+  "en": "the guys / the boys"
+ },
+ {
+  "fi": "jäbä",
+  "std": "poika, mies",
+  "en": "dude / guy",
+  "note": "nuorten suosikki"
+ },
+ {
+  "fi": "jätkä",
+  "std": "mies, poika",
+  "en": "guy / bloke"
+ },
+ {
+  "fi": "friidu",
+  "std": "tyttö, nainen",
+  "en": "girl / chick"
+ },
+ {
+  "fi": "flinda",
+  "std": "tyttö, tyttöystävä",
+  "en": "girl / girlfriend",
+  "note": "vanhahtava"
+ },
+ {
+  "fi": "pimu",
+  "std": "tyttö, nainen",
+  "en": "chick / babe"
+ },
+ {
+  "fi": "kimma",
+  "std": "tyttö, nainen",
+  "en": "girl / chick",
+  "note": "vanhempi slangi"
+ },
+ {
+  "fi": "mimmi",
+  "std": "tyttö, nainen",
+  "en": "girl / lady"
+ },
+ {
+  "fi": "muija",
+  "std": "nainen, vaimo",
+  "en": "woman / the missus",
+  "note": "voi olla halventava"
+ },
+ {
+  "fi": "äijä",
+  "std": "mies",
+  "en": "dude / bloke / old man"
+ },
+ {
+  "fi": "frendi",
+  "std": "ystävä",
+  "en": "friend / buddy"
+ },
+ {
+  "fi": "kamu",
+  "std": "ystävä",
+  "en": "pal / buddy"
+ },
+ {
+  "fi": "brorsa",
+  "std": "veli",
+  "en": "brother / bro"
+ },
+ {
+  "fi": "broidi",
+  "std": "veli",
+  "en": "bro"
+ },
+ {
+  "fi": "systeri",
+  "std": "sisko",
+  "en": "sister / sis"
+ },
+ {
+  "fi": "mutsi",
+  "std": "äiti",
+  "en": "mom / my mum"
+ },
+ {
+  "fi": "mutsis",
+  "std": "äitisi",
+  "en": "your mom",
+  "note": "myös 'äitis' -vitsit"
+ },
+ {
+  "fi": "faija",
+  "std": "isä",
+  "en": "dad / my old man"
+ },
+ {
+  "fi": "fatsi",
+  "std": "isä",
+  "en": "dad / pops",
+  "note": "vanhempi stadin muoto"
+ },
+ {
+  "fi": "faijat",
+  "std": "vanhemmat",
+  "en": "the folks / my parents",
+  "note": "myös 'mutsi ja faija'"
+ },
+ {
+  "fi": "iskä",
+  "std": "isä",
+  "en": "dad / daddy"
+ },
+ {
+  "fi": "äiskä",
+  "std": "äiti",
+  "en": "mom / mommy"
+ },
+ {
+  "fi": "kämppä",
+  "std": "asunto",
+  "en": "place / apartment / pad"
+ },
+ {
+  "fi": "kämpillä",
+  "std": "kotona, asunnolla",
+  "en": "at my place / at home"
+ },
+ {
+  "fi": "kämpille",
+  "std": "kotiin",
+  "en": "back to my place"
+ },
+ {
+  "fi": "hima",
+  "std": "koti",
+  "en": "home / my place"
+ },
+ {
+  "fi": "himaan",
+  "std": "kotiin",
+  "en": "home",
+  "note": "lähen himaan = I'm heading home"
+ },
+ {
+  "fi": "himassa",
+  "std": "kotona",
+  "en": "at home"
+ },
+ {
+  "fi": "himasta",
+  "std": "kotoa",
+  "en": "from home"
+ },
+ {
+  "fi": "himat",
+  "std": "koti",
+  "en": "home / my place",
+  "note": "monikko, 'himoilla'"
+ },
+ {
+  "fi": "mesta",
+  "std": "paikka",
+  "en": "place / spot"
+ },
+ {
+  "fi": "mestoille",
+  "std": "paikalle",
+  "en": "over there / to the spot"
+ },
+ {
+  "fi": "mestoilla",
+  "std": "paikalla",
+  "en": "around / on the scene"
+ },
+ {
+  "fi": "lafka",
+  "std": "yritys, liike, firma",
+  "en": "company / joint / outfit"
+ },
+ {
+  "fi": "duuni",
+  "std": "työ",
+  "en": "job / work / gig"
+ },
+ {
+  "fi": "duunissa",
+  "std": "töissä",
+  "en": "at work"
+ },
+ {
+  "fi": "duuniin",
+  "std": "töihin",
+  "en": "to work"
+ },
+ {
+  "fi": "duunata",
+  "std": "tehdä työtä",
+  "en": "to work / to do"
+ },
+ {
+  "fi": "duunari",
+  "std": "työläinen",
+  "en": "worker / blue-collar guy"
+ },
+ {
+  "fi": "dösä",
+  "std": "linja-auto",
+  "en": "bus"
+ },
+ {
+  "fi": "dösällä",
+  "std": "bussilla",
+  "en": "by bus / on the bus"
+ },
+ {
+  "fi": "spora",
+  "std": "raitiovaunu",
+  "en": "tram",
+  "note": "vain Stadissa"
+ },
+ {
+  "fi": "sporalla",
+  "std": "raitiovaunulla",
+  "en": "by tram / on the tram"
+ },
+ {
+  "fi": "stoppari",
+  "std": "pysäkki",
+  "en": "stop / bus stop"
+ },
+ {
+  "fi": "steissi",
+  "std": "rautatieasema",
+  "en": "the station / Central Station",
+  "note": "yleensä Helsingin päärautatieasema"
+ },
+ {
+  "fi": "rautsi",
+  "std": "rautatieasema",
+  "en": "the train station"
+ },
+ {
+  "fi": "metsku",
+  "std": "metro",
+  "en": "the metro / the subway"
+ },
+ {
+  "fi": "Rautsikka",
+  "std": "Rautatientori",
+  "en": "Railway Square"
+ },
+ {
+  "fi": "Kaivari",
+  "std": "Kaivopuisto",
+  "en": "Kaivopuisto Park"
+ },
+ {
+  "fi": "Hakis",
+  "std": "Hakaniemi",
+  "en": "Hakaniemi"
+ },
+ {
+  "fi": "Itis",
+  "std": "Itäkeskus",
+  "en": "Itäkeskus (East Helsinki mall)"
+ },
+ {
+  "fi": "Kontsa",
+  "std": "Kontula",
+  "en": "Kontula"
+ },
+ {
+  "fi": "Stokka",
+  "std": "Stockmann",
+  "en": "Stockmann (department store)"
+ },
+ {
+  "fi": "Lintsi",
+  "std": "Linnanmäki",
+  "en": "Linnanmäki (amusement park)"
+ },
+ {
+  "fi": "Mäkkäri",
+  "std": "McDonald's",
+  "en": "McDonald's / Mickey D's"
+ },
+ {
+  "fi": "Hese",
+  "std": "Hesburger",
+  "en": "Hesburger (burger joint)"
+ },
+ {
+  "fi": "Sörkka",
+  "std": "Sörnäinen",
+  "en": "Sörnäinen"
+ },
+ {
+  "fi": "Kurvi",
+  "std": "Sörnäisten kurvi",
+  "en": "the Kurvi (Sörnäinen junction)"
+ },
+ {
+  "fi": "Mustis",
+  "std": "Mustikkamaa",
+  "en": "Mustikkamaa island"
+ },
+ {
+  "fi": "Suokki",
+  "std": "Suomenlinna",
+  "en": "Suomenlinna (sea fortress)"
+ },
+ {
+  "fi": "Manta",
+  "std": "Havis Amanda",
+  "en": "Havis Amanda statue",
+  "note": "Havis Amanda; Vappuna lakitetaan Manta"
+ },
+ {
+  "fi": "Lauttis",
+  "std": "Lauttasaari",
+  "en": "Lauttasaari"
+ },
+ {
+  "fi": "Stadikka",
+  "std": "Olympiastadion",
+  "en": "the Olympic Stadium"
+ },
+ {
+  "fi": "snadi",
+  "std": "pieni",
+  "en": "small / tiny / little"
+ },
+ {
+  "fi": "snadisti",
+  "std": "vähän",
+  "en": "a little / a bit"
+ },
+ {
+  "fi": "bamlata",
+  "std": "puhua, jutella",
+  "en": "to talk / to chat / to yak"
+ },
+ {
+  "fi": "bamlaa",
+  "std": "puhuu",
+  "en": "talks / is going on about"
+ },
+ {
+  "fi": "snaijata",
+  "std": "ymmärtää",
+  "en": "to get it / to catch on",
+  "note": "snaijaatsä? = you get it?"
+ },
+ {
+  "fi": "snaijaatsä",
+  "std": "ymmärrätkö",
+  "en": "you get it? / you follow?"
+ },
+ {
+  "fi": "tsiigata",
+  "std": "katsoa",
+  "en": "to check out / to look"
+ },
+ {
+  "fi": "tsiigaa",
+  "std": "katso",
+  "en": "check it out / look"
+ },
+ {
+  "fi": "tsekata",
+  "std": "tarkistaa, katsoa",
+  "en": "to check out"
+ },
+ {
+  "fi": "dumaa",
+  "std": "ajattele",
+  "en": "think about it / imagine"
+ },
+ {
+  "fi": "dumata",
+  "std": "ajatella, tuomita",
+  "en": "to think / to judge",
+  "note": "älä dumaa = don't judge"
+ },
+ {
+  "fi": "lähtee",
+  "std": "lähdetään",
+  "en": "let's go / let's bounce"
+ },
+ {
+  "fi": "lähetään",
+  "std": "lähdetään",
+  "en": "let's go / let's head out"
+ },
+ {
+  "fi": "dallata",
+  "std": "kävellä",
+  "en": "to walk / to stroll"
+ },
+ {
+  "fi": "dallaan",
+  "std": "kävelen",
+  "en": "I'll walk"
+ },
+ {
+  "fi": "faidata",
+  "std": "tapella",
+  "en": "to fight / to scrap"
+ },
+ {
+  "fi": "faitti",
+  "std": "tappelu",
+  "en": "fight / scrap"
+ },
+ {
+  "fi": "kyttä",
+  "std": "poliisi",
+  "en": "cop"
+ },
+ {
+  "fi": "kytät",
+  "std": "poliisit",
+  "en": "the cops"
+ },
+ {
+  "fi": "kyttääjä",
+  "std": "tarkkailija, urkkija",
+  "en": "snoop / busybody"
+ },
+ {
+  "fi": "kytätä",
+  "std": "tarkkailla",
+  "en": "to watch / to keep an eye on"
+ },
+ {
+  "fi": "fiude",
+  "std": "viisi markkaa / vitonen",
+  "en": "a fiver",
+  "note": "vanha markka-ajan sana, ruots. fem"
+ },
+ {
+  "fi": "huge",
+  "std": "sata markkaa / satanen",
+  "en": "a hundred / a ton",
+  "note": "vanha, engl. hundred"
+ },
+ {
+  "fi": "kymppi",
+  "std": "10 euroa",
+  "en": "a tenner"
+ },
+ {
+  "fi": "vitonen",
+  "std": "5 euroa",
+  "en": "a fiver"
+ },
+ {
+  "fi": "massi",
+  "std": "raha",
+  "en": "cash / dough"
+ },
+ {
+  "fi": "massit",
+  "std": "rahat",
+  "en": "the money / cash"
+ },
+ {
+  "fi": "fyrkka",
+  "std": "raha",
+  "en": "money / dough"
+ },
+ {
+  "fi": "pätäkkä",
+  "std": "raha",
+  "en": "cash / dough"
+ },
+ {
+  "fi": "persaukinen",
+  "std": "rahaton",
+  "en": "flat broke"
+ },
+ {
+  "fi": "kaffe",
+  "std": "kahvi",
+  "en": "coffee"
+ },
+ {
+  "fi": "kaffet",
+  "std": "kahvit",
+  "en": "a coffee / coffees",
+  "note": "otetaanks kaffet? = shall we grab a coffee?"
+ },
+ {
+  "fi": "safka",
+  "std": "ruoka",
+  "en": "food / grub"
+ },
+ {
+  "fi": "safkata",
+  "std": "syödä",
+  "en": "to eat / to grab food"
+ },
+ {
+  "fi": "rafla",
+  "std": "ravintola",
+  "en": "restaurant"
+ },
+ {
+  "fi": "kuppila",
+  "std": "kahvila, baari",
+  "en": "café / joint"
+ },
+ {
+  "fi": "bisse",
+  "std": "olut",
+  "en": "beer / brewski"
+ },
+ {
+  "fi": "lonkka",
+  "std": "lonkero (long drink)",
+  "en": "a long drink / gin long drink"
+ },
+ {
+  "fi": "dokata",
+  "std": "juoda alkoholia",
+  "en": "to booze / to drink"
+ },
+ {
+  "fi": "jurri",
+  "std": "humala",
+  "en": "buzz / drunk",
+  "note": "jurrissa = drunk"
+ },
+ {
+  "fi": "röökata",
+  "std": "tupakoida",
+  "en": "to smoke"
+ },
+ {
+  "fi": "röökit",
+  "std": "tupakat",
+  "en": "smokes / cigs"
+ },
+ {
+  "fi": "tupakki",
+  "std": "tupakka",
+  "en": "smoke / cig"
+ },
+ {
+  "fi": "stigu",
+  "std": "tupakka",
+  "en": "cig / smoke"
+ },
+ {
+  "fi": "kessu",
+  "std": "tupakka",
+  "en": "smoke / cig"
+ },
+ {
+  "fi": "fillari",
+  "std": "polkupyörä",
+  "en": "bike"
+ },
+ {
+  "fi": "kaara",
+  "std": "auto",
+  "en": "car / ride"
+ },
+ {
+  "fi": "tsägä",
+  "std": "onni",
+  "en": "luck",
+  "note": "tsägällä = with luck"
+ },
+ {
+  "fi": "mäihä",
+  "std": "onni",
+  "en": "lucky break / luck"
+ },
+ {
+  "fi": "mitä äijä",
+  "std": "mitä kuuluu",
+  "en": "what's up, man?",
+  "note": "tervehdys"
+ },
+ {
+  "fi": "moro",
+  "std": "hei",
+  "en": "hey / hi"
+ },
+ {
+  "fi": "mitä jäbä",
+  "std": "mitä kuuluu",
+  "en": "what's up, dude?"
+ },
+ {
+  "fi": "makee",
+  "std": "makea, hieno",
+  "en": "sweet / cool"
+ },
+ {
+  "fi": "kova",
+  "std": "hyvä, hieno",
+  "en": "sick / awesome",
+  "note": "kova jätkä = a badass"
+ },
+ {
+  "fi": "kingi",
+  "std": "kuningas, mahtava tyyppi",
+  "en": "king / legend"
+ },
+ {
+  "fi": "meininki",
+  "std": "tunnelma, toiminta",
+  "en": "vibe / what's going on"
+ },
+ {
+  "fi": "mitä meininkiä",
+  "std": "mitä kuuluu",
+  "en": "what's up? / what's going on?"
+ },
+ {
+  "fi": "tsiigaa toi",
+  "std": "katso tuota",
+  "en": "check that out"
+ },
+ {
+  "fi": "bönde",
+  "std": "maalainen",
+  "en": "country bumpkin / hick",
+  "note": "ruots. bonde; stadilaisten pilkka"
+ },
+ {
+  "fi": "junantuoma",
+  "std": "muualta muuttanut",
+  "en": "out-of-towner / transplant",
+  "note": "ei syntyperäinen stadilainen"
+ },
+ {
+  "fi": "landelta",
+  "std": "maaseudulta",
+  "en": "from the sticks / from the country"
+ },
+ {
+  "fi": "landelle",
+  "std": "maalle",
+  "en": "to the countryside / up to the sticks"
+ },
+ {
+  "fi": "landella",
+  "std": "maalla",
+  "en": "in the countryside / in the sticks"
+ },
+ {
+  "fi": "lande",
+  "std": "maaseutu",
+  "en": "the sticks / the countryside"
+ },
+ {
+  "fi": "landepaukku",
+  "std": "maalainen",
+  "en": "hick / yokel"
+ },
+ {
+  "fi": "dorka",
+  "std": "tyhmä",
+  "en": "dork / dumbass"
+ },
+ {
+  "fi": "dille",
+  "std": "hullu; innostus",
+  "en": "crazy / obsession",
+  "note": "olla dillenä = be obsessed"
+ },
+ {
+  "fi": "dillari",
+  "std": "mielisairaala",
+  "en": "the nuthouse"
+ },
+ {
+  "fi": "hörhö",
+  "std": "outo ihminen",
+  "en": "weirdo / nutjob"
+ },
+ {
+  "fi": "pummi",
+  "std": "kerjäläinen, irtolainen",
+  "en": "bum"
+ },
+ {
+  "fi": "pultsari",
+  "std": "alkoholisti, puliukko",
+  "en": "wino / drunk"
+ },
+ {
+  "fi": "rundi",
+  "std": "kierros",
+  "en": "round / lap"
+ },
+ {
+  "fi": "rundilla",
+  "std": "kierroksella",
+  "en": "doing the rounds / out and about"
+ },
+ {
+  "fi": "skole",
+  "std": "koulu",
+  "en": "school",
+  "note": "vanha stadin sana"
+ },
+ {
+  "fi": "maikka",
+  "std": "opettaja",
+  "en": "teacher"
+ },
+ {
+  "fi": "kamat",
+  "std": "tavarat",
+  "en": "stuff / gear"
+ },
+ {
+  "fi": "kama",
+  "std": "tavara; huume",
+  "en": "stuff / gear / dope"
+ },
+ {
+  "fi": "rojut",
+  "std": "tavarat",
+  "en": "stuff / junk"
+ },
+ {
+  "fi": "kledjut",
+  "std": "vaatteet",
+  "en": "clothes / threads"
+ },
+ {
+  "fi": "kledjuja",
+  "std": "vaatteita",
+  "en": "clothes"
+ },
+ {
+  "fi": "rotsi",
+  "std": "takki",
+  "en": "jacket / coat"
+ },
+ {
+  "fi": "dojot",
+  "std": "kengät",
+  "en": "shoes / kicks"
+ },
+ {
+  "fi": "lärvi",
+  "std": "kasvot",
+  "en": "face / mug"
+ },
+ {
+  "fi": "Kauppis",
+  "std": "Kauppatori",
+  "en": "Market Square"
+ },
+ {
+  "fi": "Hietsu",
+  "std": "Hietaniemen ranta",
+  "en": "Hietaniemi Beach"
+ },
+ {
+  "fi": "Hietsun kirppis",
+  "std": "Hietalahden kirpputori",
+  "en": "Hietsu flea market"
+ },
+ {
+  "fi": "posse",
+  "std": "porukka",
+  "en": "crew / squad"
+ },
+ {
+  "fi": "porukka",
+  "std": "joukko",
+  "en": "crowd / gang / crew"
+ },
+ {
+  "fi": "tyyppi",
+  "std": "henkilö",
+  "en": "guy / dude / character"
+ },
+ {
+  "fi": "hessu",
+  "std": "tyyppi",
+  "en": "dude / guy"
+ },
+ {
+  "fi": "Kehä kolmosen ulkopuolella",
+  "std": "pääkaupunkiseudun ulkopuolella",
+  "en": "out in the sticks / beyond the Beltway",
+  "note": "kehäkolmonen = pk-seudun raja"
+ },
+ {
+  "fi": "kliffaa",
+  "std": "kivaa, hauskaa",
+  "en": "fun / cool"
+ },
+ {
+  "fi": "kliffa",
+  "std": "kiva, hauska",
+  "en": "nice / fun / cool"
+ },
+ {
+  "fi": "sporapysäkki",
+  "std": "raitiovaunupysäkki",
+  "en": "tram stop"
+ },
+ {
+  "fi": "intti",
+  "std": "varusmiespalvelus",
+  "en": "military service / the army"
+ },
+ {
+  "fi": "himailla",
+  "std": "olla kotona",
+  "en": "to stay in / to chill at home"
+ },
+ {
+  "fi": "hengailla",
+  "std": "oleskella",
+  "en": "to hang out"
+ },
+ {
+  "fi": "Espa",
+  "std": "Esplanadi",
+  "en": "the Esplanade (Espa park)"
+ },
+ {
+  "fi": "Tölö",
+  "std": "Töölö",
+  "en": "Töölö",
+  "note": "stadin ääntämys"
+ },
+ {
+  "fi": "snagari",
+  "std": "grillikioski",
+  "en": "hot dog stand / late-night grill"
+ },
+ {
+  "fi": "snagi",
+  "std": "ruoka, välipala",
+  "en": "snack / grub"
+ },
+ {
+  "fi": "bonjata",
+  "std": "ymmärtää",
+  "en": "to get it / to figure out"
+ },
+ {
+  "fi": "hiffata",
+  "std": "tajuta",
+  "en": "to get it / to catch on"
+ },
+ {
+  "fi": "flaksi",
+  "std": "onni",
+  "en": "luck / a lucky break",
+  "note": "kävi flaksi = got lucky"
+ },
+ {
+  "fi": "stara",
+  "std": "julkkis, tähti",
+  "en": "celeb / star"
+ },
+ {
+  "fi": "kämppis",
+  "std": "kämppäkaveri",
+  "en": "roommate / flatmate"
+ },
+ {
+  "fi": "bliivata",
+  "std": "jäädä, tulla joksikin",
+  "en": "to stay / to end up"
+ },
+ {
+  "fi": "byysat",
+  "std": "housut",
+  "en": "pants / trousers"
+ },
+ {
+  "fi": "styge",
+  "std": "ruma",
+  "en": "ugly / nasty"
+ },
+ {
+  "fi": "jengi",
+  "std": "porukka, joukko",
+  "en": "crowd / gang / people"
+ },
+ {
+  "fi": "fudis",
+  "std": "jalkapallo",
+  "en": "soccer / footie"
+ },
+ {
+  "fi": "lätkä",
+  "std": "jääkiekko",
+  "en": "hockey"
+ },
+ {
+  "fi": "hilut",
+  "std": "rahat",
+  "en": "cash / dough"
+ },
+ {
+  "fi": "viksu",
+  "std": "fiksu, ovela",
+  "en": "smart / clever"
+ },
+ {
+  "fi": "rööki",
+  "std": "tupakka",
+  "en": "smoke / cig"
+ },
+ {
+  "fi": "faijan kaara",
+  "std": "isän auto",
+  "en": "my dad's car"
+ },
+ {
+  "fi": "duunikaveri",
+  "std": "työkaveri",
+  "en": "coworker / work buddy"
+ }
+]

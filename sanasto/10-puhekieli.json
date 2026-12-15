@@ -1,0 +1,1032 @@
+[
+ {
+  "fi": "mä",
+  "std": "minä",
+  "en": "I / me",
+  "note": "Most common spoken 1sg pronoun (Helsinki/south)"
+ },
+ {
+  "fi": "mää",
+  "std": "minä",
+  "en": "I / me",
+  "note": "Western/Turku/Tampere/Oulu variant"
+ },
+ {
+  "fi": "mie",
+  "std": "minä",
+  "en": "I / me",
+  "note": "Eastern (Karelia/Savo border) variant"
+ },
+ {
+  "fi": "sä",
+  "std": "sinä",
+  "en": "you (singular)"
+ },
+ {
+  "fi": "sää",
+  "std": "sinä",
+  "en": "you (singular)",
+  "note": "Western/Tampere variant"
+ },
+ {
+  "fi": "sie",
+  "std": "sinä",
+  "en": "you (singular)",
+  "note": "Eastern variant"
+ },
+ {
+  "fi": "se",
+  "std": "hän",
+  "en": "he / she",
+  "note": "When referring to a person, translate as he/she, never 'it'"
+ },
+ {
+  "fi": "ne",
+  "std": "he",
+  "en": "they",
+  "note": "For people: they; for things also they/those"
+ },
+ {
+  "fi": "me",
+  "std": "me",
+  "en": "we"
+ },
+ {
+  "fi": "mun",
+  "std": "minun",
+  "en": "my / mine"
+ },
+ {
+  "fi": "sun",
+  "std": "sinun",
+  "en": "your / yours"
+ },
+ {
+  "fi": "sen",
+  "std": "hänen",
+  "en": "his / her",
+  "note": "Possessive of se for a person"
+ },
+ {
+  "fi": "mulla",
+  "std": "minulla",
+  "en": "I have / with me",
+  "note": "mulla on = I have"
+ },
+ {
+  "fi": "sulla",
+  "std": "sinulla",
+  "en": "you have",
+  "note": "sulla on = you have"
+ },
+ {
+  "fi": "mulle",
+  "std": "minulle",
+  "en": "to me / for me"
+ },
+ {
+  "fi": "sulle",
+  "std": "sinulle",
+  "en": "to you / for you"
+ },
+ {
+  "fi": "mut",
+  "std": "minut",
+  "en": "me (object)",
+  "note": "Also 'mut' = but (mutta); check context"
+ },
+ {
+  "fi": "mua",
+  "std": "minua",
+  "en": "me (partitive)",
+  "note": "e.g. 'älä kato mua' = don't look at me"
+ },
+ {
+  "fi": "sua",
+  "std": "sinua",
+  "en": "you (partitive)",
+  "note": "'mä rakastan sua' = I love you"
+ },
+ {
+  "fi": "meiän",
+  "std": "meidän",
+  "en": "our"
+ },
+ {
+  "fi": "teiän",
+  "std": "teidän",
+  "en": "your (plural)"
+ },
+ {
+  "fi": "tää",
+  "std": "tämä",
+  "en": "this"
+ },
+ {
+  "fi": "toi",
+  "std": "tuo",
+  "en": "that",
+  "note": "Also often 'he/she' when pointing at a person"
+ },
+ {
+  "fi": "noi",
+  "std": "nuo / noin",
+  "en": "those / like that",
+  "note": "Ambiguous: plural 'those' or adverb 'like that/about'"
+ },
+ {
+  "fi": "nää",
+  "std": "nämä",
+  "en": "these"
+ },
+ {
+  "fi": "me mennään",
+  "std": "me menemme",
+  "en": "we go / we're going / let's go",
+  "note": "Passive used as 1pl; without 'me' often means 'let's go'"
+ },
+ {
+  "fi": "mennään",
+  "std": "menkäämme / menemme",
+  "en": "let's go / we're going"
+ },
+ {
+  "fi": "mennää",
+  "std": "mennään",
+  "en": "let's go",
+  "note": "Final -n dropped (Tampere/west)"
+ },
+ {
+  "fi": "ollaan",
+  "std": "olemme",
+  "en": "we are / let's be"
+ },
+ {
+  "fi": "me ollaan",
+  "std": "me olemme",
+  "en": "we are"
+ },
+ {
+  "fi": "tehään",
+  "std": "tehdään / teemme",
+  "en": "let's do it / we'll do"
+ },
+ {
+  "fi": "nähään",
+  "std": "nähdään",
+  "en": "see you / we'll see",
+  "note": "As farewell: see you"
+ },
+ {
+  "fi": "nähää",
+  "std": "nähdään",
+  "en": "see you",
+  "note": "Short farewell"
+ },
+ {
+  "fi": "katotaan",
+  "std": "katsotaan",
+  "en": "let's see / we'll see"
+ },
+ {
+  "fi": "oon",
+  "std": "olen",
+  "en": "I am"
+ },
+ {
+  "fi": "oot",
+  "std": "olet",
+  "en": "you are"
+ },
+ {
+  "fi": "ei oo",
+  "std": "ei ole",
+  "en": "isn't / there isn't / don't have",
+  "note": "'Mulla ei oo' = I don't have"
+ },
+ {
+  "fi": "en oo",
+  "std": "en ole",
+  "en": "I'm not / I haven't"
+ },
+ {
+  "fi": "et oo",
+  "std": "et ole",
+  "en": "you're not / you haven't"
+ },
+ {
+  "fi": "ois",
+  "std": "olisi",
+  "en": "would be / would have"
+ },
+ {
+  "fi": "oisko",
+  "std": "olisiko",
+  "en": "would there be / could it be",
+  "note": "Polite suggestion: 'oisko kahvia?' = is there any coffee?"
+ },
+ {
+  "fi": "ollu",
+  "std": "ollut",
+  "en": "been",
+  "note": "Final -t of past participle dropped"
+ },
+ {
+  "fi": "menny",
+  "std": "mennyt",
+  "en": "gone / went"
+ },
+ {
+  "fi": "tehny",
+  "std": "tehnyt",
+  "en": "done / did"
+ },
+ {
+  "fi": "tuu",
+  "std": "tule",
+  "en": "come",
+  "note": "Imperative 'tuu tänne' = come here"
+ },
+ {
+  "fi": "tuun",
+  "std": "tulen",
+  "en": "I'll come / I'm coming"
+ },
+ {
+  "fi": "tuut",
+  "std": "tulet",
+  "en": "you come / you're coming"
+ },
+ {
+  "fi": "mee",
+  "std": "mene",
+  "en": "go",
+  "note": "Imperative; 'mee pois' = go away"
+ },
+ {
+  "fi": "meen",
+  "std": "menen",
+  "en": "I'm going / I'll go"
+ },
+ {
+  "fi": "pitää",
+  "std": "pitää / täytyy",
+  "en": "have to / must",
+  "note": "'Mun pitää mennä' = I have to go"
+ },
+ {
+  "fi": "kato",
+  "std": "katso",
+  "en": "look / see / you see",
+  "note": "Often a discourse particle = 'you see, because'"
+ },
+ {
+  "fi": "kuule",
+  "std": "kuule",
+  "en": "listen / hey / you know",
+  "note": "Attention particle; often drop or render 'look,'"
+ },
+ {
+  "fi": "meneksä",
+  "std": "menetkö sinä",
+  "en": "are you going?"
+ },
+ {
+  "fi": "tuutsä",
+  "std": "tuletko sinä",
+  "en": "are you coming?"
+ },
+ {
+  "fi": "ootsä",
+  "std": "oletko sinä",
+  "en": "are you?",
+  "note": "'Ootsä kotona?' = Are you home?"
+ },
+ {
+  "fi": "ootko",
+  "std": "oletko",
+  "en": "are you? / have you?"
+ },
+ {
+  "fi": "onks",
+  "std": "onko",
+  "en": "is it? / is there?",
+  "note": "-ks = question clitic -ko + -s"
+ },
+ {
+  "fi": "onksulla",
+  "std": "onko sinulla",
+  "en": "do you have?"
+ },
+ {
+  "fi": "onks sulla",
+  "std": "onko sinulla",
+  "en": "do you have?"
+ },
+ {
+  "fi": "eiks",
+  "std": "eikö",
+  "en": "isn't it? / right?"
+ },
+ {
+  "fi": "eiks nii",
+  "std": "eikö niin",
+  "en": "right? / isn't that so?",
+  "note": "Tag question"
+ },
+ {
+  "fi": "eiks je",
+  "std": "eikö niin",
+  "en": "right?",
+  "note": "Old Helsinki slang tag"
+ },
+ {
+  "fi": "voiksä",
+  "std": "voitko sinä",
+  "en": "can you?"
+ },
+ {
+  "fi": "haluuksä",
+  "std": "haluatko sinä",
+  "en": "do you want?"
+ },
+ {
+  "fi": "tiiäksä",
+  "std": "tiedätkö sinä",
+  "en": "do you know? / you know",
+  "note": "Also filler 'you know'"
+ },
+ {
+  "fi": "tiäks",
+  "std": "tiedätkö",
+  "en": "you know?",
+  "note": "Filler tag"
+ },
+ {
+  "fi": "mitäs",
+  "std": "mitä",
+  "en": "so what...? / what's up",
+  "note": "-s softens: 'Mitäs nyt?' = So what now?"
+ },
+ {
+  "fi": "tuleppa",
+  "std": "tule",
+  "en": "come on (over)",
+  "note": "-pa/-ppa softens imperative"
+ },
+ {
+  "fi": "katoppa",
+  "std": "katsopa",
+  "en": "take a look",
+  "note": "Softened imperative"
+ },
+ {
+  "fi": "sehän",
+  "std": "sehän / hänhän",
+  "en": "but he/she/it... (as you know)",
+  "note": "-han marks shared knowledge; often 'after all', 'you know', or drop"
+ },
+ {
+  "fi": "no",
+  "std": "no",
+  "en": "well / so",
+  "note": "Turn-starting particle; 'no niin' = okay then / right"
+ },
+ {
+  "fi": "no niin",
+  "std": "no niin",
+  "en": "alright / okay then / there we go",
+  "note": "Also mild annoyance: 'well, there you go'"
+ },
+ {
+  "fi": "no ei",
+  "std": "ei",
+  "en": "no / nah",
+  "note": "Emphatic no"
+ },
+ {
+  "fi": "no joo",
+  "std": "kyllä",
+  "en": "well yeah / I guess",
+  "note": "Hesitant agreement"
+ },
+ {
+  "fi": "niinku",
+  "std": "niin kuin",
+  "en": "like / you know",
+  "note": "Filler: usually drop; as comparison = like"
+ },
+ {
+  "fi": "niiku",
+  "std": "niin kuin",
+  "en": "like",
+  "note": "Reduced niinku; ASR variant"
+ },
+ {
+  "fi": "silleen",
+  "std": "sillä tavalla",
+  "en": "like that / kind of / sort of",
+  "note": "Filler or 'that way'"
+ },
+ {
+  "fi": "sillee",
+  "std": "sillä tavalla",
+  "en": "like that / kind of"
+ },
+ {
+  "fi": "sillai",
+  "std": "sillä tavalla",
+  "en": "like that",
+  "note": "Western variant"
+ },
+ {
+  "fi": "tällee",
+  "std": "tällä tavalla",
+  "en": "like this"
+ },
+ {
+  "fi": "tolleen",
+  "std": "tuolla tavalla",
+  "en": "like that"
+ },
+ {
+  "fi": "joo",
+  "std": "kyllä",
+  "en": "yeah / yes"
+ },
+ {
+  "fi": "juu",
+  "std": "kyllä",
+  "en": "yeah / yep",
+  "note": "Often in older or northern speakers"
+ },
+ {
+  "fi": "jees",
+  "std": "kyllä",
+  "en": "yes / cool / great"
+ },
+ {
+  "fi": "joo joo",
+  "std": "kyllä kyllä",
+  "en": "yeah yeah / sure",
+  "note": "Can be dismissive"
+ },
+ {
+  "fi": "nii",
+  "std": "niin",
+  "en": "yeah / right / exactly",
+  "note": "Backchannel agreement"
+ },
+ {
+  "fi": "niin",
+  "std": "niin",
+  "en": "yes / right / so",
+  "note": "Context: agreement, 'so', or 'that's right'"
+ },
+ {
+  "fi": "nii just",
+  "std": "niin juuri",
+  "en": "exactly / right"
+ },
+ {
+  "fi": "just nii",
+  "std": "juuri niin",
+  "en": "exactly / precisely"
+ },
+ {
+  "fi": "emt",
+  "std": "en minä tiedä",
+  "en": "dunno / I don't know",
+  "note": "Text abbreviation, also spoken"
+ },
+ {
+  "fi": "en mä tiä",
+  "std": "en minä tiedä",
+  "en": "I don't know"
+ },
+ {
+  "fi": "en tiiä",
+  "std": "en tiedä",
+  "en": "I don't know"
+ },
+ {
+  "fi": "mitä",
+  "std": "mitä",
+  "en": "what / pardon?",
+  "note": "As one-word reply = 'what?/sorry?'"
+ },
+ {
+  "fi": "häh",
+  "std": "mitä",
+  "en": "huh? / what?"
+ },
+ {
+  "fi": "aijaa",
+  "std": "ai jaa",
+  "en": "oh really / oh, I see",
+  "note": "Can be neutral or sceptical"
+ },
+ {
+  "fi": "ai jaa",
+  "std": "ai jaa",
+  "en": "oh, I see / oh okay"
+ },
+ {
+  "fi": "ai",
+  "std": "ai",
+  "en": "oh",
+  "note": "'Ai niin' = oh right (I remember)"
+ },
+ {
+  "fi": "ai niin",
+  "std": "ai niin",
+  "en": "oh right / oh yeah, that's true"
+ },
+ {
+  "fi": "okei",
+  "std": "selvä",
+  "en": "okay"
+ },
+ {
+  "fi": "vai",
+  "std": "vai / vai niin",
+  "en": "or / really? / right?",
+  "note": "Tag: 'Kivaa, vai?' = Nice, right?; 'Vai niin' = I see"
+ },
+ {
+  "fi": "vai mitä",
+  "std": "vai mitä",
+  "en": "right? / don't you think?"
+ },
+ {
+  "fi": "ihan",
+  "std": "aivan / ihan",
+  "en": "quite / really / totally / just",
+  "note": "Intensifier; 'ihan kiva' = pretty nice (lukewarm)"
+ },
+ {
+  "fi": "ihan kiva",
+  "std": "aivan mukava",
+  "en": "pretty nice / alright",
+  "note": "Mild, not enthusiastic"
+ },
+ {
+  "fi": "vaan",
+  "std": "vain / vaan",
+  "en": "just / only / but rather",
+  "note": "Spoken uses vaan for both 'only' and 'but rather'"
+ },
+ {
+  "fi": "mut",
+  "std": "mutta",
+  "en": "but"
+ },
+ {
+  "fi": "et",
+  "std": "että",
+  "en": "that / so",
+  "note": "Also 'et' = you don't; check context"
+ },
+ {
+  "fi": "ku",
+  "std": "kun / koska / kuin",
+  "en": "when / because / than"
+ },
+ {
+  "fi": "kyl",
+  "std": "kyllä",
+  "en": "sure / definitely / yes",
+  "note": "'Kyl se siitä' = it'll be fine"
+ },
+ {
+  "fi": "kyl se siitä",
+  "std": "kyllä se siitä",
+  "en": "it'll be fine / it'll sort itself out"
+ },
+ {
+  "fi": "sit",
+  "std": "sitten",
+  "en": "then / and then"
+ },
+ {
+  "fi": "sitte",
+  "std": "sitten",
+  "en": "then"
+ },
+ {
+  "fi": "kans",
+  "std": "kanssa / myös",
+  "en": "too / also / with"
+ },
+ {
+  "fi": "kanssa",
+  "std": "myös",
+  "en": "also / too",
+  "note": "Spoken uses kanssa for 'also'"
+ },
+ {
+  "fi": "yks",
+  "std": "yksi",
+  "en": "one / a",
+  "note": "Also indefinite 'a': 'yks tyyppi' = some guy"
+ },
+ {
+  "fi": "kaks",
+  "std": "kaksi",
+  "en": "two"
+ },
+ {
+  "fi": "viis",
+  "std": "viisi",
+  "en": "five"
+ },
+ {
+  "fi": "kuus",
+  "std": "kuusi",
+  "en": "six"
+ },
+ {
+  "fi": "seittemän",
+  "std": "seitsemän",
+  "en": "seven"
+ },
+ {
+  "fi": "kaheksan",
+  "std": "kahdeksan",
+  "en": "eight"
+ },
+ {
+  "fi": "yheksän",
+  "std": "yhdeksän",
+  "en": "nine"
+ },
+ {
+  "fi": "kymppi",
+  "std": "kymmenen",
+  "en": "ten / a tenner",
+  "note": "Also 10 euros, top school grade"
+ },
+ {
+  "fi": "satanen",
+  "std": "sata (euroa)",
+  "en": "a hundred (euros)"
+ },
+ {
+  "fi": "tonni",
+  "std": "tuhat (euroa)",
+  "en": "a thousand / a grand"
+ },
+ {
+  "fi": "kauheen",
+  "std": "kauhean",
+  "en": "really / super / awfully",
+  "note": "Intensifier: 'kauheen kiva' = really nice"
+ },
+ {
+  "fi": "tosi",
+  "std": "todella",
+  "en": "really / very"
+ },
+ {
+  "fi": "aika",
+  "std": "melko",
+  "en": "pretty / quite"
+ },
+ {
+  "fi": "jotain",
+  "std": "jotakin",
+  "en": "something / some"
+ },
+ {
+  "fi": "joku",
+  "std": "joku / jokin",
+  "en": "someone / some",
+  "note": "Used for both people and things"
+ },
+ {
+  "fi": "mikä",
+  "std": "mikä / joka",
+  "en": "what / which / that",
+  "note": "Spoken uses mikä as relative pronoun"
+ },
+ {
+  "fi": "tollanen",
+  "std": "tuollainen",
+  "en": "that kind of / like that"
+ },
+ {
+  "fi": "tämmönen",
+  "std": "tämmöinen / tällainen",
+  "en": "this kind of / like this"
+ },
+ {
+  "fi": "semmonen",
+  "std": "semmoinen / sellainen",
+  "en": "that kind of / such"
+ },
+ {
+  "fi": "sellanen",
+  "std": "sellainen",
+  "en": "that kind of / such"
+ },
+ {
+  "fi": "millanen",
+  "std": "millainen",
+  "en": "what kind of / what's it like"
+ },
+ {
+  "fi": "noin",
+  "std": "noin",
+  "en": "about / approximately / like that"
+ },
+ {
+  "fi": "tuolla",
+  "std": "tuolla",
+  "en": "over there"
+ },
+ {
+  "fi": "tuol",
+  "std": "tuolla",
+  "en": "over there"
+ },
+ {
+  "fi": "tääl",
+  "std": "täällä",
+  "en": "here"
+ },
+ {
+  "fi": "siel",
+  "std": "siellä",
+  "en": "there"
+ },
+ {
+  "fi": "tonne",
+  "std": "tuonne",
+  "en": "(to) over there"
+ },
+ {
+  "fi": "mihi",
+  "std": "mihin",
+  "en": "where to"
+ },
+ {
+  "fi": "mite",
+  "std": "miten",
+  "en": "how"
+ },
+ {
+  "fi": "miks",
+  "std": "miksi",
+  "en": "why"
+ },
+ {
+  "fi": "koska",
+  "std": "milloin / koska",
+  "en": "when / because",
+  "note": "Spoken 'koska' often = when? (question)"
+ },
+ {
+  "fi": "ei se mitään",
+  "std": "ei se mitään",
+  "en": "no worries / it's okay / never mind"
+ },
+ {
+  "fi": "ihan sama",
+  "std": "aivan sama",
+  "en": "whatever / I don't mind / doesn't matter"
+ },
+ {
+  "fi": "älä viitsi",
+  "std": "älä viitsi",
+  "en": "come on / don't bother / stop it",
+  "note": "Also disbelief: 'no way!'"
+ },
+ {
+  "fi": "ota rennosti",
+  "std": "ota rennosti",
+  "en": "take it easy / relax"
+ },
+ {
+  "fi": "mitä kuuluu",
+  "std": "mitä kuuluu",
+  "en": "how are you? / how's it going?"
+ },
+ {
+  "fi": "mitäs tässä",
+  "std": "mitäs tässä",
+  "en": "not much / nothing special",
+  "note": "Typical reply to 'mitä kuuluu'"
+ },
+ {
+  "fi": "mitäs sulle",
+  "std": "mitä sinulle kuuluu",
+  "en": "how about you? / what's up with you?"
+ },
+ {
+  "fi": "menee ok",
+  "std": "menee hyvin",
+  "en": "I'm doing okay / it's going fine"
+ },
+ {
+  "fi": "hyvää kuuluu",
+  "std": "hyvää kuuluu",
+  "en": "I'm good / doing well"
+ },
+ {
+  "fi": "kiitti",
+  "std": "kiitos",
+  "en": "thanks"
+ },
+ {
+  "fi": "kiitos paljon",
+  "std": "kiitos paljon",
+  "en": "thanks a lot / thank you very much"
+ },
+ {
+  "fi": "eipä kestä",
+  "std": "ei kestä kiittää",
+  "en": "you're welcome / no problem"
+ },
+ {
+  "fi": "ei kestä",
+  "std": "ei kestä kiittää",
+  "en": "you're welcome"
+ },
+ {
+  "fi": "sori",
+  "std": "anteeksi",
+  "en": "sorry"
+ },
+ {
+  "fi": "anteeks",
+  "std": "anteeksi",
+  "en": "sorry / excuse me"
+ },
+ {
+  "fi": "moi",
+  "std": "hei",
+  "en": "hi / bye"
+ },
+ {
+  "fi": "moi moi",
+  "std": "hei hei",
+  "en": "bye-bye / see ya",
+  "note": "Usually a goodbye"
+ },
+ {
+  "fi": "moikka",
+  "std": "hei",
+  "en": "hi / bye"
+ },
+ {
+  "fi": "hei hei",
+  "std": "hei hei",
+  "en": "bye-bye"
+ },
+ {
+  "fi": "terve",
+  "std": "hei",
+  "en": "hey / hi",
+  "note": "Casual greeting, common among men"
+ },
+ {
+  "fi": "morjens",
+  "std": "hei",
+  "en": "hiya / bye",
+  "note": "Slang greeting/farewell"
+ },
+ {
+  "fi": "nähään sit",
+  "std": "nähdään sitten",
+  "en": "see you then / see you later"
+ },
+ {
+  "fi": "oo hyvä",
+  "std": "ole hyvä",
+  "en": "here you go / you're welcome"
+ },
+ {
+  "fi": "selvä",
+  "std": "selvä",
+  "en": "got it / okay / clear"
+ },
+ {
+  "fi": "selvä pyy",
+  "std": "selvä",
+  "en": "roger that / gotcha",
+  "note": "Playful"
+ },
+ {
+  "fi": "äkkiä",
+  "std": "nopeasti",
+  "en": "quickly / hurry up"
+ },
+ {
+  "fi": "oikeesti",
+  "std": "oikeasti",
+  "en": "really / seriously",
+  "note": "'Oikeesti?' = Seriously?"
+ },
+ {
+  "fi": "ihan oikeesti",
+  "std": "aivan oikeasti",
+  "en": "seriously / for real"
+ },
+ {
+  "fi": "ei voi olla totta",
+  "std": "ei voi olla totta",
+  "en": "no way / I can't believe it"
+ },
+ {
+  "fi": "ei kai",
+  "std": "ei kai",
+  "en": "surely not / I don't think so"
+ },
+ {
+  "fi": "kai",
+  "std": "kai / luultavasti",
+  "en": "I guess / probably"
+ },
+ {
+  "fi": "varmaan",
+  "std": "varmaankin",
+  "en": "probably / I suppose"
+ },
+ {
+  "fi": "mikäs siinä",
+  "std": "mikäs siinä",
+  "en": "sure, why not / fine by me"
+ },
+ {
+  "fi": "mennään sit",
+  "std": "mennään sitten",
+  "en": "let's go then"
+ },
+ {
+  "fi": "pakko",
+  "std": "on pakko",
+  "en": "have to / must",
+  "note": "'Pakko mennä' = gotta go"
+ },
+ {
+  "fi": "pakko sanoo",
+  "std": "on pakko sanoa",
+  "en": "I have to say"
+ },
+ {
+  "fi": "sanoo",
+  "std": "sanoa",
+  "en": "to say",
+  "note": "Spoken infinitive -a dropped: 'pitää sanoo' = have to say"
+ },
+ {
+  "fi": "kattoo",
+  "std": "katsoa",
+  "en": "to watch / look"
+ },
+ {
+  "fi": "tietty",
+  "std": "tietysti",
+  "en": "of course"
+ },
+ {
+  "fi": "jaa",
+  "std": "jaa",
+  "en": "hmm / oh / I see",
+  "note": "Pondering particle; 'jaa-a' = hmm, hard to say"
+ },
+ {
+  "fi": "jaaha",
+  "std": "jaaha",
+  "en": "well well / right then",
+  "note": "Also starting something: 'right then'"
+ },
+ {
+  "fi": "tota",
+  "std": "tuota",
+  "en": "um / uh",
+  "note": "Hesitation filler; drop in translation"
+ },
+ {
+  "fi": "öö",
+  "std": "öö",
+  "en": "um / uh",
+  "note": "Drop"
+ },
+ {
+  "fi": "siis",
+  "std": "siis",
+  "en": "I mean / so",
+  "note": "Self-correction: 'siis' = I mean"
+ },
+ {
+  "fi": "eli",
+  "std": "eli",
+  "en": "so / that is"
+ },
+ {
+  "fi": "plus",
+  "std": "lisäksi",
+  "en": "plus / and also"
+ }
+]

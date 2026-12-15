@@ -101,7 +101,7 @@ a{color:var(--sky)}
       <li>Paina <b>Aloita</b> ja salli mikrofoni.</li>
       <li>Pidä näyttö päällä. Käännös kuuluu korvassasi ja näkyy tässä.</li>
     </ol>
-    <div class="tags"><button class="tag" id="tdg">Puhujat erikseen: Deepgram</button><button class="tag" id="tcl">Slangi: Claude</button></div>
+    <div class="tags"><button class="tag" id="tdg">Puhujat erikseen: Deepgram</button></div>
     <p class="note">Napauta lisäosaa lisätäksesi avaimen. Jos muiden puhe ei tunnistu AirPodin ollessa korvassa, ota Deepgram käyttöön: se kuuntelee puhelimen omalla mikrofonilla.</p>
     <p class="note">Asenna Koti-valikkoon: Jaa → Lisää Koti-valikkoon.</p>
   </div>
@@ -123,11 +123,8 @@ a{color:var(--sky)}
   <h3>Puhujat erikseen (Deepgram)</h3>
   <div class="row"><input id="key" type="password" placeholder="Deepgram-avain" autocomplete="off"></div>
   <p class="note">Kuuntelee iPhonen omalla mikrofonilla, erottaa puhujat ja siirtää heidän äänensä sävyn käännökseen. Ilmainen avain: <a href="https://console.deepgram.com/signup">console.deepgram.com</a> (200 $ käyttöä, noin 400 tuntia).</p>
-  <h3>Slangi ja luonteva kieli (Claude)</h3>
-  <div class="row"><input id="akey" type="password" placeholder="Claude API -avain" autocomplete="off"></div>
-  <div class="row"><span>Malli</span><select id="model"><option value="claude-opus-5-5">Claude Opus 5.5 (paras)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (nopein, halvin)</option></select></div>
-  <p class="note">Avain: <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>. Ilman sitä käytetään Google-käännöstä. Avaimet tallentuvat vain tähän puhelimeen.</p>
-  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 10</p>
+  <p class="note">Avain tallentuu vain tähän puhelimeen. Käännökset tehdään ilmaisella Google-käännöksellä, ja suomen slangi muunnetaan ensin yleiskieleksi äpin omalla sanastolla.</p>
+  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 11</p>
 </div></dialog>
 
 <script>
@@ -156,10 +153,7 @@ rate.oninput = () => { $('#rv').textContent = rate.value + '×'; ls.set('rate2',
 duck.onchange = () => ls.set('duck', duck.checked ? '1' : '0');
 key.onchange = () => ls.set('dgkey', key.value.trim());
 mic.onchange = () => ls.set('mic', mic.value);
-const akey = $('#akey'), model = $('#model');
-akey.value = ls.get('akey') || ''; model.value = ls.get('model') || 'claude-opus-5-5';
-akey.onchange = () => { ls.set('akey', akey.value.trim()); claude = null; };
-model.onchange = () => ls.set('model', model.value);
+try { localStorage.removeItem('akey'); localStorage.removeItem('model'); } catch {}   // vanha Claude-asetus pois
 const LANG = { auto: { sr: null, name: 'Mikä tahansa' }, fr: { sr: 'fr-FR', name: 'Ranska', test: 'Bonjour ! Si vous entendez ceci, le son fonctionne.' },
                en: { sr: 'en-US', name: 'englanti', test: 'Hello! If you can hear this, the sound works.' },
                fi: { sr: 'fi-FI', name: 'suomi', test: 'Hei! Jos kuulet tämän, ääni toimii.' } };
@@ -184,13 +178,11 @@ const dlg = $('#set');
 $('#opt').onclick = () => { try { dlg.showModal(); } catch { dlg.open = true; } };
 $('#close').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener('close', () => { ls.set('dgkey', key.value.trim()); ls.set('akey', akey.value.trim()); claude = null; tags(); });
+dlg.addEventListener('close', () => { ls.set('dgkey', key.value.trim()); tags(); });
 $('#swap').onclick = () => { const [a, b] = pair.value.split('-'); if (a === 'auto') { status('Automaattista tunnistusta ei voi kääntää toisin päin'); return; } pair.value = b + '-' + a; pair.onchange(); };
 $('#tdg').onclick = () => { $('#opt').click(); setTimeout(() => key.focus(), 50); };
-$('#tcl').onclick = () => { $('#opt').click(); setTimeout(() => akey.focus(), 50); };
 function tags() {
   $('#tdg')?.classList.toggle('on', !!key.value.trim());
-  $('#tcl')?.classList.toggle('on', !!akey.value.trim());
 }
 
 async function listMics() {
@@ -298,7 +290,36 @@ function pump() {
 function clearSpeech() { for (const it of sayQ) it.res(); sayQ.length = 0; saying = null; speechSynthesis.cancel(); pendingSpeech = 0; }
 
 // ---------- käännös ----------
+// Suomen slangisanasto (noin 1 600 sanaa ja ilmausta, 90-luvulta tähän päivään).
+// Slangi muutetaan yleiskieleksi ennen käännöstä, koska Google kääntää muuten sanatarkasti ("himaan" -> "lust").
+let SLANG = null, SLANG_MAX = 1;
+fetch('slang.json').then(r => r.json()).then(g => { SLANG = g; SLANG_MAX = Math.max(...Object.keys(g).map(k => k.split(' ').length)); }).catch(() => {});
+const snorm = w => w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, '');
+function slangWhole(text) {
+  if (!SLANG) return null;
+  const k = text.split(/\s+/).map(snorm).filter(Boolean).join(' '); const g = SLANG[k];
+  return g && g[1] ? g[1] : null;
+}
+function destang(text) {
+  if (!SLANG) return text;
+  const toks = text.split(/\s+/).filter(Boolean), out = [];
+  for (let i = 0; i < toks.length;) {
+    let hit = false;
+    for (let n = Math.min(SLANG_MAX, toks.length - i); n >= 1; n--) {
+      const g = SLANG[toks.slice(i, i + n).map(snorm).join(' ')];
+      if (g && g[0]) { const tail = toks[i + n - 1].match(/[^\p{L}\p{N}]+$/u); out.push(g[0] + (tail ? tail[0] : '')); i += n; hit = true; break; }
+    }
+    if (!hit) out.push(toks[i++]);
+  }
+  return out.join(' ');
+}
+
 async function googleTranslate(text) {
+  if (SRC === 'fi') {
+    const w = DST === 'en' && slangWhole(text);
+    if (w) return w;   // koko pätkä on tunnettu ilmaus: valmis luonteva käännös
+    text = destang(text);
+  }
   const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + SRC + '&tl=' + DST + '&dt=t&q=' + encodeURIComponent(text);
   const r = await fetch(u);
   if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -307,42 +328,10 @@ async function googleTranslate(text) {
   return (j[0] || []).map(x => x[0]).join('');
 }
 
-// Claude-käännös: ymmärtää slangin, puhekielen ja asiayhteyden
-let claude = null;
-const history = [];   // viimeisimmät { src, dst } asiayhteydeksi
-async function getClaude() {
-  if (claude) return claude;
-  const { default: Anthropic } = await import('https://esm.sh/@anthropic-ai/sdk@1.21.0');
-  claude = new Anthropic({ apiKey: akey.value.trim(), dangerouslyAllowBrowser: true });
-  return claude;
-}
-const LNAME = { fr: 'French', en: 'English', fi: 'Finnish', auto: 'speech in any language (detect which)' };
-async function claudeTranslate(text, spk) {
-  const c = await getClaude();
-  const who = x => x == null ? '' : '[' + speakerName(x) + '] ';
-  const ctx = history.slice(-8).map(h => who(h.spk) + h.src + ' => ' + h.dst).join('\n');
-  const res = await c.beta.messages.create({
-    model: model.value,
-    max_tokens: 1000,
-    output_config: { effort: 'low' },
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
-    system: 'You are a live interpreter. The input is a fragment of casual spoken ' + LNAME[SRC] + ', transcribed by speech recognition (it may be cut mid-sentence or contain recognition errors). ' +
-      'Translate it into natural spoken ' + LNAME[DST] + ' the way a native speaker would actually say it: keep slang as equivalent slang, idioms as equivalent idioms, and keep the tone (casual, rude, excited, joking). ' +
-      'Never translate word for word; for example Finnish "hei mitä isäntä" means "hey what\'s up man". ' +
-      'Reply with the translation only: no quotes, notes, explanations or alternatives. If the input is only noise or filler' + (SRC === 'auto' ? ', or is already in ' + LNAME[DST] : '') + ', reply with nothing.',
-    messages: [{ role: 'user', content: (ctx ? 'Earlier in this conversation (for context only, do not translate again):\n' + ctx + '\n\n' : '') + 'Translate' + (spk != null ? ' (spoken by ' + speakerName(spk) + ')' : '') + ':\n' + text }],
-  });
-  if (res.stop_reason === 'refusal') throw new Error('refusal');
-  return res.content.filter(b => b.type === 'text').map(b => b.text).join('').trim();
-}
+const history = [];   // viimeisimmät käännökset
 
 async function translate(text, spk) {
-  let out;
-  if (akey.value.trim()) {
-    try { out = await claudeTranslate(text, spk); }
-    catch (e) { status('Claude ei vastannut, käytän Googlea: ' + (e.status || e.message)); out = await googleTranslate(text); }
-  } else out = await googleTranslate(text);
+  const out = await googleTranslate(text);
   if (out) { history.push({ src: text, dst: out, spk }); if (history.length > 20) history.shift(); }
   return out;
 }
@@ -579,7 +568,6 @@ async function start() {
   // Avaa puhesynteesin iOS:llä (vaatii painalluksen).
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
   googleTranslate('ok').catch(() => {});   // avaa yhteyden valmiiksi
-  if (akey.value.trim()) getClaude().catch(() => {});
   try { wake = await navigator.wakeLock?.request('screen'); } catch {}
   engine = k ? deepgramEngine(k) : appleEngine();
 }

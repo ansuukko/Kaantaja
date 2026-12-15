@@ -1,0 +1,1684 @@
+[
+ {
+  "fi": "kalja",
+  "std": "olut",
+  "en": "beer",
+  "note": "most common everyday word for beer"
+ },
+ {
+  "fi": "bisse",
+  "std": "olut",
+  "en": "beer, brewski",
+  "note": "from Swedish 'bira'/'bisse'"
+ },
+ {
+  "fi": "bisso",
+  "std": "olut",
+  "en": "brewski"
+ },
+ {
+  "fi": "kaljanen",
+  "std": "olut",
+  "en": "a cold one"
+ },
+ {
+  "fi": "tuoppi",
+  "std": "oluttuoppi, 0,5 l",
+  "en": "a pint"
+ },
+ {
+  "fi": "iso",
+  "std": "iso olut, 0,5 l",
+  "en": "a large one, a pint",
+  "note": "ordering: 'yks iso'"
+ },
+ {
+  "fi": "pieni",
+  "std": "pieni olut, 0,33 l",
+  "en": "a small one, a half"
+ },
+ {
+  "fi": "yks iso ja yks pieni",
+  "std": "yksi iso ja yksi pieni olut",
+  "en": "one large and one small beer, please"
+ },
+ {
+  "fi": "hanaolut",
+  "std": "hanasta laskettu olut",
+  "en": "draft beer, beer on tap"
+ },
+ {
+  "fi": "hanasta",
+  "std": "hanaoluena",
+  "en": "on tap"
+ },
+ {
+  "fi": "tölkki",
+  "std": "olutpurkki",
+  "en": "a can (of beer)"
+ },
+ {
+  "fi": "tölkkikalja",
+  "std": "tölkkiolut",
+  "en": "canned beer"
+ },
+ {
+  "fi": "sikspäkki",
+  "std": "kuuden oluen pakkaus",
+  "en": "a six-pack"
+ },
+ {
+  "fi": "mäyräkoira",
+  "std": "24 oluen pakkaus",
+  "en": "a 24-pack, a slab, a case",
+  "note": "long box shaped like a dachshund"
+ },
+ {
+  "fi": "mäyris",
+  "std": "24 oluen pakkaus",
+  "en": "a 24-pack, a case"
+ },
+ {
+  "fi": "kolmonen",
+  "std": "III-olut, keskiolut",
+  "en": "regular-strength beer, cheap supermarket beer"
+ },
+ {
+  "fi": "nelonen",
+  "std": "IV-olut, vahva olut",
+  "en": "strong beer"
+ },
+ {
+  "fi": "kolmosolut",
+  "std": "keskiolut",
+  "en": "regular lager"
+ },
+ {
+  "fi": "pilsneri",
+  "std": "mieto olut",
+  "en": "light beer"
+ },
+ {
+  "fi": "lonkero",
+  "std": "long drink, gin-greippijuoma",
+  "en": "a long drink, gin and grapefruit soda",
+  "note": "Finnish classic; 'lonkero' = tentacle"
+ },
+ {
+  "fi": "lonkku",
+  "std": "lonkero",
+  "en": "a long drink"
+ },
+ {
+  "fi": "lonkka",
+  "std": "lonkero",
+  "en": "a long drink"
+ },
+ {
+  "fi": "siideri",
+  "std": "siideri",
+  "en": "cider"
+ },
+ {
+  "fi": "siidu",
+  "std": "siideri",
+  "en": "cider"
+ },
+ {
+  "fi": "skumppa",
+  "std": "kuohuviini",
+  "en": "bubbly, fizz"
+ },
+ {
+  "fi": "kuohari",
+  "std": "kuohuviini",
+  "en": "bubbly"
+ },
+ {
+  "fi": "punkku",
+  "std": "punaviini",
+  "en": "red wine, red"
+ },
+ {
+  "fi": "valkkari",
+  "std": "valkoviini",
+  "en": "white wine, white"
+ },
+ {
+  "fi": "viinilaatikko",
+  "std": "hanapakkaus viiniä",
+  "en": "boxed wine, goon",
+  "note": "also 'boksi', 'hanapakkaus'"
+ },
+ {
+  "fi": "kossu",
+  "std": "Koskenkorva-viina",
+  "en": "Koskenkorva, vodka",
+  "note": "iconic Finnish vodka"
+ },
+ {
+  "fi": "koskis",
+  "std": "Koskenkorva",
+  "en": "Kossu, vodka"
+ },
+ {
+  "fi": "jallu",
+  "std": "Jaloviina",
+  "en": "Jallu, Finnish brandy",
+  "note": "cut brandy, cheap and classic"
+ },
+ {
+  "fi": "viina",
+  "std": "väkevä alkoholi",
+  "en": "booze, hard liquor"
+ },
+ {
+  "fi": "viinaa",
+  "std": "väkevää alkoholia",
+  "en": "some booze"
+ },
+ {
+  "fi": "vodka",
+  "std": "vodka",
+  "en": "vodka"
+ },
+ {
+  "fi": "votka",
+  "std": "vodka",
+  "en": "vodka"
+ },
+ {
+  "fi": "salmari",
+  "std": "salmiakkikossu",
+  "en": "salty-liquorice vodka shot"
+ },
+ {
+  "fi": "fisu",
+  "std": "Fisherman's/Fisu-shotti",
+  "en": "Fisu, menthol-liquorice shot",
+  "note": "Fisherman's Friend vodka"
+ },
+ {
+  "fi": "minttu",
+  "std": "minttulikööri",
+  "en": "peppermint schnapps"
+ },
+ {
+  "fi": "terva",
+  "std": "tervaviina",
+  "en": "tar liqueur shot"
+ },
+ {
+  "fi": "pontikka",
+  "std": "kotipolttoinen viina",
+  "en": "moonshine, hooch"
+ },
+ {
+  "fi": "ponu",
+  "std": "pontikka",
+  "en": "moonshine"
+ },
+ {
+  "fi": "kilju",
+  "std": "sokerista käytetty kotiviini",
+  "en": "homemade sugar wine, rocket fuel",
+  "note": "cheap home-brewed booze"
+ },
+ {
+  "fi": "shotti",
+  "std": "ryyppy pienestä lasista",
+  "en": "a shot"
+ },
+ {
+  "fi": "paukku",
+  "std": "ryyppy, drinkki",
+  "en": "a drink, a shot",
+  "note": "'otetaan paukut'"
+ },
+ {
+  "fi": "huikka",
+  "std": "kulaus",
+  "en": "a swig, a sip"
+ },
+ {
+  "fi": "kulaus",
+  "std": "siemaus",
+  "en": "a gulp, a swig"
+ },
+ {
+  "fi": "ryyppy",
+  "std": "alkoholiannos",
+  "en": "a drink, a snort"
+ },
+ {
+  "fi": "drinkki",
+  "std": "sekoitejuoma",
+  "en": "a drink, a cocktail"
+ },
+ {
+  "fi": "pullo",
+  "std": "viinapullo",
+  "en": "a bottle"
+ },
+ {
+  "fi": "koff",
+  "std": "Koff-olut",
+  "en": "a Koff (beer)"
+ },
+ {
+  "fi": "karhu",
+  "std": "Karhu-olut",
+  "en": "a Karhu (beer)"
+ },
+ {
+  "fi": "kippis",
+  "std": "malja!",
+  "en": "cheers!"
+ },
+ {
+  "fi": "kippis vaan",
+  "std": "malja",
+  "en": "cheers, mate"
+ },
+ {
+  "fi": "skool",
+  "std": "malja",
+  "en": "skol! cheers!"
+ },
+ {
+  "fi": "pohjanmaan kautta",
+  "std": "juodaan pohjaan",
+  "en": "bottoms up!",
+  "note": "toast meaning drink it all"
+ },
+ {
+  "fi": "pohjat",
+  "std": "juodaan lasit tyhjiksi",
+  "en": "bottoms up! down it!"
+ },
+ {
+  "fi": "otetaan yhet",
+  "std": "otetaan yksi juoma",
+  "en": "let's grab a drink, let's have one"
+ },
+ {
+  "fi": "yhet",
+  "std": "yksi juoma",
+  "en": "one drink, a quick one"
+ },
+ {
+  "fi": "yhdet",
+  "std": "yksi juoma",
+  "en": "one drink"
+ },
+ {
+  "fi": "vielä yhet",
+  "std": "vielä yksi juoma",
+  "en": "one more round, one for the road"
+ },
+ {
+  "fi": "lähetään kaljalle",
+  "std": "mennään juomaan olutta",
+  "en": "let's go for a beer"
+ },
+ {
+  "fi": "kaljalle",
+  "std": "juomaan olutta",
+  "en": "out for beers"
+ },
+ {
+  "fi": "mennään oluelle",
+  "std": "mennään juomaan olutta",
+  "en": "let's go for a pint"
+ },
+ {
+  "fi": "oluelle",
+  "std": "juomaan olutta",
+  "en": "for a pint"
+ },
+ {
+  "fi": "lähetään ulos",
+  "std": "mennään baareihin",
+  "en": "let's go out"
+ },
+ {
+  "fi": "kierros",
+  "std": "tarjottu juomakierros",
+  "en": "a round"
+ },
+ {
+  "fi": "mun kierros",
+  "std": "minä tarjoan tämän kierroksen",
+  "en": "my round"
+ },
+ {
+  "fi": "mun piikkiin",
+  "std": "minun laskuuni",
+  "en": "on me, put it on my tab"
+ },
+ {
+  "fi": "piikki",
+  "std": "baarilasku",
+  "en": "a tab"
+ },
+ {
+  "fi": "mä tarjoon",
+  "std": "minä tarjoan",
+  "en": "I'm buying, it's on me"
+ },
+ {
+  "fi": "tarjoot sä",
+  "std": "tarjoatko sinä",
+  "en": "you buying?"
+ },
+ {
+  "fi": "valomerkki",
+  "std": "sulkemisaika, valot sytytetään",
+  "en": "last call, closing time, lights up",
+  "note": "bar lights flash at closing"
+ },
+ {
+  "fi": "pilkku",
+  "std": "anniskelun lopetus",
+  "en": "last call, closing time"
+ },
+ {
+  "fi": "tiskille",
+  "std": "baaritiskille",
+  "en": "to the bar"
+ },
+ {
+  "fi": "tiski",
+  "std": "baaritiski",
+  "en": "the bar, the counter"
+ },
+ {
+  "fi": "baari",
+  "std": "ravintola, kapakka",
+  "en": "bar, pub"
+ },
+ {
+  "fi": "kapakka",
+  "std": "anniskeluravintola",
+  "en": "pub, dive bar"
+ },
+ {
+  "fi": "kuppila",
+  "std": "pieni ravintola",
+  "en": "dive, joint"
+ },
+ {
+  "fi": "räkälä",
+  "std": "huono baari",
+  "en": "dive bar, shithole"
+ },
+ {
+  "fi": "pubi",
+  "std": "pub",
+  "en": "pub"
+ },
+ {
+  "fi": "kantis",
+  "std": "kantapaikka",
+  "en": "local, usual spot"
+ },
+ {
+  "fi": "kantapaikka",
+  "std": "vakiobaari",
+  "en": "my local"
+ },
+ {
+  "fi": "yökerho",
+  "std": "klubi",
+  "en": "club, nightclub"
+ },
+ {
+  "fi": "klubi",
+  "std": "yökerho",
+  "en": "club"
+ },
+ {
+  "fi": "tanssipaikka",
+  "std": "tanssiravintola",
+  "en": "dance club"
+ },
+ {
+  "fi": "karaoke",
+  "std": "karaokebaari",
+  "en": "karaoke"
+ },
+ {
+  "fi": "jono",
+  "std": "sisäänpääsyjono",
+  "en": "the line, the queue"
+ },
+ {
+  "fi": "portsari",
+  "std": "järjestyksenvalvoja",
+  "en": "bouncer"
+ },
+ {
+  "fi": "narikka",
+  "std": "vaatesäilytys",
+  "en": "coat check"
+ },
+ {
+  "fi": "narikkamaksu",
+  "std": "vaatesäilytysmaksu",
+  "en": "coat check fee"
+ },
+ {
+  "fi": "leima",
+  "std": "sisäänpääsyleima",
+  "en": "hand stamp"
+ },
+ {
+  "fi": "pääsymaksu",
+  "std": "sisäänpääsymaksu",
+  "en": "cover charge"
+ },
+ {
+  "fi": "paperit",
+  "std": "henkilöllisyystodistus",
+  "en": "ID",
+  "note": "'onks sulla paperit?'"
+ },
+ {
+  "fi": "papereita kiitos",
+  "std": "näytä henkilöllisyystodistus",
+  "en": "ID please"
+ },
+ {
+  "fi": "vessajono",
+  "std": "jono vessaan",
+  "en": "line for the toilet"
+ },
+ {
+  "fi": "tupakalla",
+  "std": "tupakoimassa",
+  "en": "out for a smoke"
+ },
+ {
+  "fi": "röökille",
+  "std": "tupakoimaan",
+  "en": "for a smoke, for a fag"
+ },
+ {
+  "fi": "rööki",
+  "std": "tupakka",
+  "en": "smoke, cig, fag"
+ },
+ {
+  "fi": "tupakki",
+  "std": "tupakka",
+  "en": "cigarette, smoke"
+ },
+ {
+  "fi": "tumppi",
+  "std": "tupakantumppi",
+  "en": "cigarette butt"
+ },
+ {
+  "fi": "nuuska",
+  "std": "nuuskatupakka",
+  "en": "snus, dip"
+ },
+ {
+  "fi": "bileet",
+  "std": "juhlat",
+  "en": "party"
+ },
+ {
+  "fi": "bailut",
+  "std": "juhlat",
+  "en": "party"
+ },
+ {
+  "fi": "bailaa",
+  "std": "juhlia",
+  "en": "to party"
+ },
+ {
+  "fi": "bilettää",
+  "std": "juhlia",
+  "en": "to party, go out partying"
+ },
+ {
+  "fi": "kekkerit",
+  "std": "juhlat",
+  "en": "party, bash"
+ },
+ {
+  "fi": "pippalot",
+  "std": "juhlat",
+  "en": "party, do"
+ },
+ {
+  "fi": "kotibileet",
+  "std": "kotijuhlat",
+  "en": "house party"
+ },
+ {
+  "fi": "jatkot",
+  "std": "juhlien jatko-osa",
+  "en": "afterparty"
+ },
+ {
+  "fi": "jatkoille",
+  "std": "jatkojuhliin",
+  "en": "to the afterparty"
+ },
+ {
+  "fi": "etkot",
+  "std": "juhlia edeltävä juominen",
+  "en": "pregame, pre-drinks, pres"
+ },
+ {
+  "fi": "etkoilla",
+  "std": "esijuhlissa",
+  "en": "pregaming, at pre-drinks"
+ },
+ {
+  "fi": "sitsit",
+  "std": "opiskelijoiden pöytäjuhlat",
+  "en": "student sitting dinner party with drinking songs"
+ },
+ {
+  "fi": "appro",
+  "std": "opiskelijoiden baarikierros",
+  "en": "student pub crawl"
+ },
+ {
+  "fi": "baarikierros",
+  "std": "usean baarin kierros",
+  "en": "pub crawl, bar hopping"
+ },
+ {
+  "fi": "ilta venähti",
+  "std": "ilta pitkittyi",
+  "en": "the night got out of hand, it turned into a big night"
+ },
+ {
+  "fi": "lähtee lapasesta",
+  "std": "menee hallitsemattomaksi",
+  "en": "gets out of hand"
+ },
+ {
+  "fi": "ryypätä",
+  "std": "juoda alkoholia runsaasti",
+  "en": "to booze, to get drunk"
+ },
+ {
+  "fi": "dokata",
+  "std": "juoda alkoholia",
+  "en": "to drink, to get hammered"
+ },
+ {
+  "fi": "juopotella",
+  "std": "juoda runsaasti",
+  "en": "to booze it up"
+ },
+ {
+  "fi": "vetää kännit",
+  "std": "juoda itsensä humalaan",
+  "en": "to get wasted"
+ },
+ {
+  "fi": "vetää perseet",
+  "std": "juoda itsensä täyteen humalaan",
+  "en": "to get absolutely shitfaced"
+ },
+ {
+  "fi": "vetää lärvit",
+  "std": "juoda humalaan",
+  "en": "to get hammered"
+ },
+ {
+  "fi": "vetää naamat",
+  "std": "juoda humalaan",
+  "en": "to get plastered"
+ },
+ {
+  "fi": "juhlia",
+  "std": "juhlia",
+  "en": "to celebrate, party"
+ },
+ {
+  "fi": "kalsarikännit",
+  "std": "kotona alusvaatteissa juominen",
+  "en": "drinking at home alone in your underwear",
+  "note": "famous Finnish concept, 'pantsdrunk'"
+ },
+ {
+  "fi": "känni",
+  "std": "humala",
+  "en": "drunkenness, buzz"
+ },
+ {
+  "fi": "kännissä",
+  "std": "humalassa",
+  "en": "drunk"
+ },
+ {
+  "fi": "kännit",
+  "std": "humala",
+  "en": "a drunk, a bender"
+ },
+ {
+  "fi": "jurri",
+  "std": "humala",
+  "en": "a buzz, drunkenness"
+ },
+ {
+  "fi": "jurrissa",
+  "std": "humalassa",
+  "en": "drunk"
+ },
+ {
+  "fi": "päissään",
+  "std": "humalassa",
+  "en": "drunk, wasted"
+ },
+ {
+  "fi": "tunnelissa",
+  "std": "lievässä humalassa",
+  "en": "buzzed, tipsy, in the zone"
+ },
+ {
+  "fi": "hiprakassa",
+  "std": "lievässä humalassa",
+  "en": "tipsy"
+ },
+ {
+  "fi": "nousuhumala",
+  "std": "humalan alkuvaihe",
+  "en": "the buzz kicking in, getting a buzz on"
+ },
+ {
+  "fi": "laskuhumala",
+  "std": "humalan väistyminen",
+  "en": "the comedown, sobering up"
+ },
+ {
+  "fi": "pienessä sievässä",
+  "std": "lievässä humalassa",
+  "en": "a bit tipsy"
+ },
+ {
+  "fi": "perseet olalla",
+  "std": "täysin humalassa",
+  "en": "shitfaced, wasted"
+ },
+ {
+  "fi": "perseet",
+  "std": "kova humala",
+  "en": "wasted"
+ },
+ {
+  "fi": "lärvit",
+  "std": "kova humala",
+  "en": "hammered"
+ },
+ {
+  "fi": "lärveissä",
+  "std": "kovassa humalassa",
+  "en": "hammered, smashed"
+ },
+ {
+  "fi": "naamat",
+  "std": "humala",
+  "en": "plastered"
+ },
+ {
+  "fi": "naamat täynnä",
+  "std": "kovassa humalassa",
+  "en": "totally smashed"
+ },
+ {
+  "fi": "kaatokänni",
+  "std": "sammumiseen asti juominen",
+  "en": "blackout drunk"
+ },
+ {
+  "fi": "tuhannen päissään",
+  "std": "todella humalassa",
+  "en": "drunk as a skunk, completely wasted"
+ },
+ {
+  "fi": "tuhannen kännissä",
+  "std": "todella humalassa",
+  "en": "totally hammered"
+ },
+ {
+  "fi": "ihan sekasin",
+  "std": "todella humalassa tai sekaisin",
+  "en": "totally out of it"
+ },
+ {
+  "fi": "ihan tukossa",
+  "std": "täysin humalassa",
+  "en": "completely wasted"
+ },
+ {
+  "fi": "sammua",
+  "std": "menettää tajunta humalassa",
+  "en": "to pass out"
+ },
+ {
+  "fi": "sammuksissa",
+  "std": "tajuton humalasta",
+  "en": "passed out"
+ },
+ {
+  "fi": "filmi katkes",
+  "std": "muistikatko humalassa",
+  "en": "I blacked out"
+ },
+ {
+  "fi": "muistikatko",
+  "std": "black out",
+  "en": "blackout"
+ },
+ {
+  "fi": "yrjötä",
+  "std": "oksentaa",
+  "en": "to puke, to throw up"
+ },
+ {
+  "fi": "laattaa",
+  "std": "oksentaa",
+  "en": "to puke, to hurl",
+  "note": "'heittää laatta'"
+ },
+ {
+  "fi": "heittää laatta",
+  "std": "oksentaa",
+  "en": "to throw up, to chunder"
+ },
+ {
+  "fi": "kaljamaha",
+  "std": "oluen aiheuttama vatsa",
+  "en": "beer belly, beer gut"
+ },
+ {
+  "fi": "juoppo",
+  "std": "alkoholisti",
+  "en": "drunk, boozer"
+ },
+ {
+  "fi": "pultsari",
+  "std": "pummi, juoppo",
+  "en": "wino, bum"
+ },
+ {
+  "fi": "spuge",
+  "std": "juoppo",
+  "en": "wino, drunk",
+  "note": "Helsinki slang"
+ },
+ {
+  "fi": "dokaaja",
+  "std": "juoja",
+  "en": "heavy drinker, boozehound"
+ },
+ {
+  "fi": "kuivin suin",
+  "std": "ilman juomaa",
+  "en": "without a drink, dry"
+ },
+ {
+  "fi": "selvinpäin",
+  "std": "ei humalassa",
+  "en": "sober"
+ },
+ {
+  "fi": "selvä",
+  "std": "raitis",
+  "en": "sober"
+ },
+ {
+  "fi": "tipaton",
+  "std": "raitis jakso",
+  "en": "dry January, off the booze"
+ },
+ {
+  "fi": "kuski",
+  "std": "raitis kuljettaja",
+  "en": "designated driver"
+ },
+ {
+  "fi": "darra",
+  "std": "krapula",
+  "en": "hangover"
+ },
+ {
+  "fi": "darrassa",
+  "std": "krapulassa",
+  "en": "hungover"
+ },
+ {
+  "fi": "krapula",
+  "std": "krapula",
+  "en": "hangover"
+ },
+ {
+  "fi": "kankkunen",
+  "std": "krapula",
+  "en": "hangover",
+  "note": "old-school"
+ },
+ {
+  "fi": "kohmelo",
+  "std": "krapula",
+  "en": "hangover"
+ },
+ {
+  "fi": "tuskanhiki",
+  "std": "krapulahiki",
+  "en": "hangover sweats"
+ },
+ {
+  "fi": "krapulaviina",
+  "std": "krapulaa lievittävä ryyppy",
+  "en": "hair of the dog"
+ },
+ {
+  "fi": "tasoittava",
+  "std": "krapularyyppy",
+  "en": "hair of the dog"
+ },
+ {
+  "fi": "krapulaolut",
+  "std": "krapulaa lievittävä olut",
+  "en": "hangover beer, hair of the dog"
+ },
+ {
+  "fi": "morkkis",
+  "std": "moraalinen krapula",
+  "en": "beer fear, the hangxiety"
+ },
+ {
+  "fi": "kännikuvat",
+  "std": "humalassa otetut kuvat",
+  "en": "drunk pics"
+ },
+ {
+  "fi": "kännitekstari",
+  "std": "humalassa lähetetty viesti",
+  "en": "drunk text"
+ },
+ {
+  "fi": "nakkikioski",
+  "std": "grillikioski",
+  "en": "late-night food stand, hot dog stand"
+ },
+ {
+  "fi": "grilli",
+  "std": "grillikioski",
+  "en": "late-night grill, kebab shop"
+ },
+ {
+  "fi": "kebu",
+  "std": "kebab",
+  "en": "kebab"
+ },
+ {
+  "fi": "kebbari",
+  "std": "kebab",
+  "en": "kebab"
+ },
+ {
+  "fi": "porilainen",
+  "std": "pihviviipalegrillisämpylä",
+  "en": "Pori burger, late-night meat sandwich"
+ },
+ {
+  "fi": "taksijono",
+  "std": "jono taksiin",
+  "en": "taxi line"
+ },
+ {
+  "fi": "tilataan taksi",
+  "std": "tilataan taksi",
+  "en": "let's get an Uber, let's call a cab"
+ },
+ {
+  "fi": "iskeä",
+  "std": "yrittää saada seuraa",
+  "en": "to hit on, to pick up"
+ },
+ {
+  "fi": "pokata",
+  "std": "saada seuralainen",
+  "en": "to pull, to hook up with, to score"
+ },
+ {
+  "fi": "pokaus",
+  "std": "seuralaisen saaminen",
+  "en": "a pull, a hookup"
+ },
+ {
+  "fi": "iskurepla",
+  "std": "iskulause",
+  "en": "pickup line"
+ },
+ {
+  "fi": "iskulause",
+  "std": "iskurepla",
+  "en": "pickup line"
+ },
+ {
+  "fi": "flirttailla",
+  "std": "flirttailla",
+  "en": "to flirt"
+ },
+ {
+  "fi": "flirtsata",
+  "std": "flirttailla",
+  "en": "to flirt"
+ },
+ {
+  "fi": "säätää",
+  "std": "pitää suhdetta ilman sitoutumista",
+  "en": "to have a thing with, to be seeing someone casually"
+ },
+ {
+  "fi": "säätö",
+  "std": "epävirallinen suhde",
+  "en": "a fling, a situationship, a thing"
+ },
+ {
+  "fi": "säätökaveri",
+  "std": "satunnainen seksikumppani",
+  "en": "fuck buddy, friend with benefits"
+ },
+ {
+  "fi": "panokaveri",
+  "std": "seksikumppani",
+  "en": "fuck buddy"
+ },
+ {
+  "fi": "pano",
+  "std": "seksi",
+  "en": "a shag, a lay"
+ },
+ {
+  "fi": "panna",
+  "std": "harrastaa seksiä",
+  "en": "to fuck, to shag"
+ },
+ {
+  "fi": "saada",
+  "std": "saada seksiä",
+  "en": "to get laid",
+  "note": "'saitsä eilen?'"
+ },
+ {
+  "fi": "pusata",
+  "std": "suudella",
+  "en": "to kiss"
+ },
+ {
+  "fi": "pussailla",
+  "std": "suudella",
+  "en": "to make out"
+ },
+ {
+  "fi": "kieli",
+  "std": "kielisuudelma",
+  "en": "French kissing, tongue",
+  "note": "'vetää kieltä'"
+ },
+ {
+  "fi": "vetää kieltä",
+  "std": "suudella kielellä",
+  "en": "to make out, to snog"
+ },
+ {
+  "fi": "kuolata",
+  "std": "ihailla",
+  "en": "to drool over"
+ },
+ {
+  "fi": "kuuma",
+  "std": "viehättävä",
+  "en": "hot"
+ },
+ {
+  "fi": "komee",
+  "std": "komea",
+  "en": "handsome, good-looking"
+ },
+ {
+  "fi": "kimuli",
+  "std": "nainen, tyttö",
+  "en": "chick, girl"
+ },
+ {
+  "fi": "pimu",
+  "std": "nainen, tyttö",
+  "en": "chick, babe"
+ },
+ {
+  "fi": "gimma",
+  "std": "tyttöystävä",
+  "en": "girlfriend, chick"
+ },
+ {
+  "fi": "tyttis",
+  "std": "tyttöystävä",
+  "en": "girlfriend"
+ },
+ {
+  "fi": "poikis",
+  "std": "poikaystävä",
+  "en": "boyfriend"
+ },
+ {
+  "fi": "jätkä",
+  "std": "mies, poika",
+  "en": "guy, dude"
+ },
+ {
+  "fi": "kundi",
+  "std": "mies, poika",
+  "en": "guy, bloke"
+ },
+ {
+  "fi": "sinkku",
+  "std": "naimaton",
+  "en": "single"
+ },
+ {
+  "fi": "varattu",
+  "std": "parisuhteessa",
+  "en": "taken"
+ },
+ {
+  "fi": "treffit",
+  "std": "tapaaminen",
+  "en": "a date"
+ },
+ {
+  "fi": "deitti",
+  "std": "treffit",
+  "en": "a date"
+ },
+ {
+  "fi": "deittailla",
+  "std": "tapailla",
+  "en": "to date"
+ },
+ {
+  "fi": "tapailla",
+  "std": "seurustella alustavasti",
+  "en": "to see someone, to be dating"
+ },
+ {
+  "fi": "tinderöidä",
+  "std": "käyttää Tinderiä",
+  "en": "to swipe, to be on Tinder"
+ },
+ {
+  "fi": "mätsi",
+  "std": "vastaavuus sovelluksessa",
+  "en": "a match"
+ },
+ {
+  "fi": "ghostata",
+  "std": "lopettaa yhteydenpito ilmoittamatta",
+  "en": "to ghost"
+ },
+ {
+  "fi": "ämpäri",
+  "std": "helposti saatava seuralainen",
+  "en": "easy lay, the leftovers at closing time",
+  "note": "derogatory, picked up at last call"
+ },
+ {
+  "fi": "ämpärinkeruu",
+  "std": "valomerkin aikainen iskeminen",
+  "en": "last-call desperation hookup hunting"
+ },
+ {
+  "fi": "kirjasto",
+  "std": "(leik.) baari",
+  "en": "the bar (joking 'library')",
+  "note": "'mennään kirjastoon'"
+ },
+ {
+  "fi": "mun kämpille",
+  "std": "minun asunnolleni",
+  "en": "back to my place"
+ },
+ {
+  "fi": "lähetäänks meille",
+  "std": "lähdetäänkö meille",
+  "en": "wanna come back to mine?"
+ },
+ {
+  "fi": "walk of shame",
+  "std": "häpeän kävely aamulla",
+  "en": "walk of shame"
+ },
+ {
+  "fi": "yhen yön juttu",
+  "std": "yhden yön suhde",
+  "en": "one-night stand"
+ },
+ {
+  "fi": "pakit",
+  "std": "torjunta",
+  "en": "rejection, getting knocked back",
+  "note": "'sain pakit'"
+ },
+ {
+  "fi": "sain pakit",
+  "std": "minut torjuttiin",
+  "en": "I got shot down"
+ },
+ {
+  "fi": "antaa pakit",
+  "std": "torjua",
+  "en": "to turn someone down, to dump"
+ },
+ {
+  "fi": "mäihä",
+  "std": "onni",
+  "en": "luck",
+  "note": "'kävi mäihä' = got lucky"
+ },
+ {
+  "fi": "kävi mäihä",
+  "std": "oli onnea",
+  "en": "got lucky"
+ },
+ {
+  "fi": "tanssittaa",
+  "std": "viedä tanssimaan",
+  "en": "to take someone for a dance"
+ },
+ {
+  "fi": "tanssitaanko",
+  "std": "tanssitaanko",
+  "en": "wanna dance?"
+ },
+ {
+  "fi": "naistentanssit",
+  "std": "naiset hakevat tanssiin",
+  "en": "ladies' choice"
+ },
+ {
+  "fi": "bailukamut",
+  "std": "juhlakaverit",
+  "en": "party crew"
+ },
+ {
+  "fi": "huumeet",
+  "std": "huumausaineet",
+  "en": "drugs"
+ },
+ {
+  "fi": "kama",
+  "std": "huume",
+  "en": "gear, stuff, drugs"
+ },
+ {
+  "fi": "aine",
+  "std": "huume",
+  "en": "drugs, stuff"
+ },
+ {
+  "fi": "aineissa",
+  "std": "huumeiden vaikutuksen alaisena",
+  "en": "high, on drugs"
+ },
+ {
+  "fi": "pilvi",
+  "std": "kannabis",
+  "en": "weed, pot"
+ },
+ {
+  "fi": "pilvessä",
+  "std": "kannabiksen vaikutuksen alaisena",
+  "en": "high, stoned"
+ },
+ {
+  "fi": "poltella",
+  "std": "polttaa kannabista",
+  "en": "to smoke (weed)"
+ },
+ {
+  "fi": "ruoho",
+  "std": "marihuana",
+  "en": "weed, grass"
+ },
+ {
+  "fi": "rohtu",
+  "std": "marihuana",
+  "en": "weed"
+ },
+ {
+  "fi": "pössyttää",
+  "std": "polttaa kannabista",
+  "en": "to toke, to blaze"
+ },
+ {
+  "fi": "pössis",
+  "std": "kannabissavuke",
+  "en": "a joint, a spliff"
+ },
+ {
+  "fi": "jointti",
+  "std": "kannabissavuke",
+  "en": "a joint"
+ },
+ {
+  "fi": "sätkä",
+  "std": "käärösavuke",
+  "en": "a roll-up, a joint"
+ },
+ {
+  "fi": "hasis",
+  "std": "hasis",
+  "en": "hash"
+ },
+ {
+  "fi": "stondis",
+  "std": "kannabishumalassa",
+  "en": "stoned, baked"
+ },
+ {
+  "fi": "stondata",
+  "std": "olla kannabishumalassa",
+  "en": "to be stoned, to get high"
+ },
+ {
+  "fi": "pössyissä",
+  "std": "kannabishumalassa",
+  "en": "stoned, high"
+ },
+ {
+  "fi": "bläsi",
+  "std": "poltettava annos",
+  "en": "a blaze, a hit"
+ },
+ {
+  "fi": "jauhe",
+  "std": "amfetamiini tai kokaiini",
+  "en": "powder, blow"
+ },
+ {
+  "fi": "piri",
+  "std": "amfetamiini",
+  "en": "speed"
+ },
+ {
+  "fi": "pirissä",
+  "std": "amfetamiinin vaikutuksen alaisena",
+  "en": "on speed, wired"
+ },
+ {
+  "fi": "pirihuora",
+  "std": "amfetamiininkäyttäjä",
+  "en": "speed freak, tweaker",
+  "note": "offensive"
+ },
+ {
+  "fi": "nisti",
+  "std": "narkomaani",
+  "en": "junkie"
+ },
+ {
+  "fi": "narkkari",
+  "std": "narkomaani",
+  "en": "junkie, druggie"
+ },
+ {
+  "fi": "kola",
+  "std": "kokaiini",
+  "en": "coke, blow"
+ },
+ {
+  "fi": "koksu",
+  "std": "kokaiini",
+  "en": "coke"
+ },
+ {
+  "fi": "vetää viivat",
+  "std": "nuuskata huumetta",
+  "en": "to do lines, to do a line"
+ },
+ {
+  "fi": "viiva",
+  "std": "huumeannos nenään",
+  "en": "a line"
+ },
+ {
+  "fi": "ekstaasi",
+  "std": "MDMA-tabletti",
+  "en": "ecstasy, E, molly"
+ },
+ {
+  "fi": "nappi",
+  "std": "ekstaasitabletti, pilleri",
+  "en": "a pill, a tab"
+ },
+ {
+  "fi": "happo",
+  "std": "LSD",
+  "en": "acid"
+ },
+ {
+  "fi": "sienet",
+  "std": "taikasienet",
+  "en": "shrooms"
+ },
+ {
+  "fi": "diileri",
+  "std": "huumekauppias",
+  "en": "dealer, plug"
+ },
+ {
+  "fi": "diilata",
+  "std": "myydä huumeita",
+  "en": "to deal"
+ },
+ {
+  "fi": "bängä",
+  "std": "kannabispiippu",
+  "en": "a bong"
+ },
+ {
+  "fi": "munchies",
+  "std": "pilvennälkä",
+  "en": "the munchies"
+ },
+ {
+  "fi": "ihan fiiliksissä",
+  "std": "hyvällä tuulella",
+  "en": "vibing, having a great time"
+ },
+ {
+  "fi": "meno",
+  "std": "tunnelma",
+  "en": "vibe, atmosphere",
+  "note": "'hyvä meno!'"
+ },
+ {
+  "fi": "hyvä meno",
+  "std": "hyvä tunnelma",
+  "en": "great vibe, this is going off"
+ },
+ {
+  "fi": "täällä on meno päällä",
+  "std": "täällä on hyvä tunnelma",
+  "en": "this place is going off"
+ },
+ {
+  "fi": "tunnelma katossa",
+  "std": "erinomainen tunnelma",
+  "en": "the place is buzzing"
+ },
+ {
+  "fi": "kuollut",
+  "std": "hiljainen paikka",
+  "en": "dead",
+  "note": "'täällä on ihan kuollutta'"
+ },
+ {
+  "fi": "mitä otat",
+  "std": "mitä haluat juoda",
+  "en": "what are you having?"
+ },
+ {
+  "fi": "saisinko",
+  "std": "saisinko",
+  "en": "could I get..."
+ },
+ {
+  "fi": "lasku kiitos",
+  "std": "pyydän laskun",
+  "en": "can I get the check?"
+ },
+ {
+  "fi": "pidä vaihtorahat",
+  "std": "pidä vaihtorahat",
+  "en": "keep the change"
+ },
+ {
+  "fi": "jäät",
+  "std": "jääpalat",
+  "en": "ice"
+ },
+ {
+  "fi": "ilman jäitä",
+  "std": "ilman jääpaloja",
+  "en": "no ice, neat"
+ },
+ {
+  "fi": "tuplana",
+  "std": "kaksinkertainen annos",
+  "en": "make it a double"
+ },
+ {
+  "fi": "tupla",
+  "std": "kaksinkertainen annos",
+  "en": "a double"
+ },
+ {
+  "fi": "nelonen kossua",
+  "std": "4 cl Koskenkorvaa",
+  "en": "a shot of Kossu"
+ },
+ {
+  "fi": "kaljakellunta",
+  "std": "juominen kumiveneessä joella",
+  "en": "beer floating, drinking on a river in inflatables"
+ },
+ {
+  "fi": "terassi",
+  "std": "ulkoterassi",
+  "en": "beer garden, patio"
+ },
+ {
+  "fi": "terassikausi",
+  "std": "kesän terassiaika",
+  "en": "patio season"
+ },
+ {
+  "fi": "vappu",
+  "std": "vapunpäivä",
+  "en": "May Day (huge Finnish drinking holiday)"
+ },
+ {
+  "fi": "juhannus",
+  "std": "juhannus",
+  "en": "Midsummer (another big booze-up)"
+ },
+ {
+  "fi": "pikkujoulut",
+  "std": "pikkujoulu",
+  "en": "work Christmas party"
+ },
+ {
+  "fi": "pikkarit",
+  "std": "pikkujoulut",
+  "en": "Christmas party"
+ },
+ {
+  "fi": "Alko",
+  "std": "valtion alkoholimyymälä",
+  "en": "the liquor store",
+  "note": "state monopoly"
+ },
+ {
+  "fi": "Alkoon",
+  "std": "Alko-myymälään",
+  "en": "to the liquor store"
+ },
+ {
+  "fi": "kaljaostokset",
+  "std": "oluen ostaminen",
+  "en": "beer run"
+ },
+ {
+  "fi": "kaljanhakureissu",
+  "std": "oluenhakumatka",
+  "en": "a beer run"
+ },
+ {
+  "fi": "Tallinnan reissu",
+  "std": "alkoholinostomatka Viroon",
+  "en": "booze cruise to Tallinn"
+ },
+ {
+  "fi": "risteily",
+  "std": "laivamatka",
+  "en": "booze cruise"
+ },
+ {
+  "fi": "ruotsinlaiva",
+  "std": "Ruotsin-laiva",
+  "en": "the Sweden ferry, booze cruise"
+ },
+ {
+  "fi": "ota rauhassa",
+  "std": "rauhoitu",
+  "en": "take it easy, slow down"
+ },
+ {
+  "fi": "nyt riittää",
+  "std": "nyt on tarpeeksi",
+  "en": "that's enough, you're cut off"
+ },
+ {
+  "fi": "sä oot ihan liian kännissä",
+  "std": "olet liian humalassa",
+  "en": "you're way too drunk"
+ },
+ {
+  "fi": "ei enää yhtään",
+  "std": "ei enempää",
+  "en": "no more, I'm done"
+ },
+ {
+  "fi": "lähetään kotiin",
+  "std": "lähdetään kotiin",
+  "en": "let's head home, let's call it a night"
+ },
+ {
+  "fi": "tää ilta oli legendaarinen",
+  "std": "ilta oli mieleenpainuva",
+  "en": "tonight was legendary"
+ },
+ {
+  "fi": "tappelu",
+  "std": "kahakka",
+  "en": "a fight, a scrap"
+ },
+ {
+  "fi": "turpaan",
+  "std": "lyödä",
+  "en": "a punch in the face",
+  "note": "'saat turpaan' = you'll get your face smashed"
+ },
+ {
+  "fi": "pihalle",
+  "std": "ulos (baarista)",
+  "en": "kicked out",
+  "note": "'portsari heitti pihalle'"
+ },
+ {
+  "fi": "heitettiin ulos",
+  "std": "poistettiin baarista",
+  "en": "got thrown out, got kicked out"
+ },
+ {
+  "fi": "porttikielto",
+  "std": "sisäänpääsykielto",
+  "en": "banned from the bar"
+ },
+ {
+  "fi": "putka",
+  "std": "poliisin säilytystila",
+  "en": "the drunk tank, the slammer"
+ },
+ {
+  "fi": "putkassa",
+  "std": "poliisin säilössä",
+  "en": "in the drunk tank"
+ },
+ {
+  "fi": "puhallutus",
+  "std": "alkometritesti",
+  "en": "breathalyzer test"
+ },
+ {
+  "fi": "rattijuoppo",
+  "std": "humalassa ajava",
+  "en": "drunk driver"
+ },
+ {
+  "fi": "promillet",
+  "std": "veren alkoholipitoisuus",
+  "en": "blood alcohol level"
+ },
+ {
+  "fi": "kaljoittelu",
+  "std": "oluen juominen",
+  "en": "having a few beers"
+ },
+ {
+  "fi": "kaljoitella",
+  "std": "juoda olutta rennosti",
+  "en": "to have a few beers, to have a casual drink"
+ },
+ {
+  "fi": "kaljoja",
+  "std": "oluita",
+  "en": "beers"
+ },
+ {
+  "fi": "kaljat",
+  "std": "oluet",
+  "en": "the beers",
+  "note": "'tuu kaljalle' = come for a beer"
+ },
+ {
+  "fi": "tuu kaljalle",
+  "std": "tule juomaan olutta",
+  "en": "come for a beer"
+ },
+ {
+  "fi": "saunakalja",
+  "std": "saunassa juotava olut",
+  "en": "sauna beer"
+ },
+ {
+  "fi": "jäähyväiskalja",
+  "std": "viimeinen olut",
+  "en": "one for the road"
+ },
+ {
+  "fi": "viimeinen",
+  "std": "viimeinen juoma",
+  "en": "last one",
+  "note": "'viimeinen ja sitten kotiin'"
+ },
+ {
+  "fi": "kaljapullo",
+  "std": "olutpullo",
+  "en": "beer bottle"
+ },
+ {
+  "fi": "tyhjiä",
+  "std": "tyhjät pullot",
+  "en": "empties"
+ },
+ {
+  "fi": "pantit",
+  "std": "pullonpantit",
+  "en": "bottle deposit"
+ }
+]

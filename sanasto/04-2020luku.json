@@ -1,0 +1,878 @@
+[
+ {
+  "fi": "sus",
+  "std": "epäilyttävä",
+  "en": "sus",
+  "note": "Also 'ihan sus', 'susaa'"
+ },
+ {
+  "fi": "slay / slayaa",
+  "std": "onnistua upeasti, näyttää upealta",
+  "en": "slay / she ate"
+ },
+ {
+  "fi": "vibat",
+  "std": "tunnelma, fiilis",
+  "en": "vibes"
+ },
+ {
+  "fi": "hyvät vibat",
+  "std": "hyvä tunnelma",
+  "en": "good vibes"
+ },
+ {
+  "fi": "vibailla",
+  "std": "fiilistellä, rentoutua",
+  "en": "vibing"
+ },
+ {
+  "fi": "hyvä vire",
+  "std": "hyvä fiilis, hyvä kunto",
+  "en": "in a good headspace / on form"
+ },
+ {
+  "fi": "flexaa",
+  "std": "leveillä, esitellä",
+  "en": "flex",
+  "note": "'älä flexaa' = stop flexing"
+ },
+ {
+  "fi": "cringe / kringe",
+  "std": "nolo, myötähäpeää aiheuttava",
+  "en": "cringe"
+ },
+ {
+  "fi": "myötähäpee",
+  "std": "myötähäpeä",
+  "en": "secondhand embarrassment"
+ },
+ {
+  "fi": "goated",
+  "std": "paras, legendaarinen",
+  "en": "goated"
+ },
+ {
+  "fi": "no cap",
+  "std": "ihan totta",
+  "en": "no cap"
+ },
+ {
+  "fi": "cap / kääppi",
+  "std": "valhetta",
+  "en": "cap",
+  "note": "'toi on kääppii' = that's cap"
+ },
+ {
+  "fi": "fr / for real",
+  "std": "oikeesti",
+  "en": "fr / for real",
+  "note": "'fr fr'"
+ },
+ {
+  "fi": "ihan oikeesti",
+  "std": "totta puhuen, vakavissaan",
+  "en": "deadass / for real"
+ },
+ {
+  "fi": "bruh",
+  "std": "voi ei, häh",
+  "en": "bruh"
+ },
+ {
+  "fi": "bro / broidi / brosku",
+  "std": "kaveri, veli",
+  "en": "bro"
+ },
+ {
+  "fi": "veli",
+  "std": "kaveri (puhuttelu)",
+  "en": "bro / bruv",
+  "note": "Multiethnic Helsinki speech"
+ },
+ {
+  "fi": "jäbä",
+  "std": "kaveri, tyyppi",
+  "en": "dude"
+ },
+ {
+  "fi": "jätkä",
+  "std": "mies, kaveri",
+  "en": "guy / dude"
+ },
+ {
+  "fi": "tyyppi",
+  "std": "henkilö",
+  "en": "dude / person"
+ },
+ {
+  "fi": "kundi",
+  "std": "poika, mies",
+  "en": "guy"
+ },
+ {
+  "fi": "mimmi",
+  "std": "tyttö, nainen",
+  "en": "girl / chick"
+ },
+ {
+  "fi": "skidi / skidit",
+  "std": "lapsi, lapset",
+  "en": "kid / kids"
+ },
+ {
+  "fi": "bestie",
+  "std": "paras ystävä",
+  "en": "bestie"
+ },
+ {
+  "fi": "twin",
+  "std": "samanlainen kaveri",
+  "en": "twin",
+  "note": "2025 trend"
+ },
+ {
+  "fi": "ghostaa",
+  "std": "lopettaa vastaaminen yllättäen",
+  "en": "ghost"
+ },
+ {
+  "fi": "stalkkaa",
+  "std": "seurata someprofiilia salaa",
+  "en": "stalk / lurk"
+ },
+ {
+  "fi": "shippaa",
+  "std": "toivoa kahdesta paria",
+  "en": "ship"
+ },
+ {
+  "fi": "kräsäri / crush",
+  "std": "ihastus",
+  "en": "crush"
+ },
+ {
+  "fi": "deittailla",
+  "std": "tapailla",
+  "en": "date / see someone"
+ },
+ {
+  "fi": "situationship",
+  "std": "epämääräinen suhde",
+  "en": "situationship"
+ },
+ {
+  "fi": "talking stage",
+  "std": "tutustumisvaihe",
+  "en": "talking stage"
+ },
+ {
+  "fi": "matchata",
+  "std": "saada match deittisovelluksessa",
+  "en": "match"
+ },
+ {
+  "fi": "swaipata",
+  "std": "pyyhkäistä",
+  "en": "swipe"
+ },
+ {
+  "fi": "rizz",
+  "std": "flirttailutaito, karisma",
+  "en": "rizz"
+ },
+ {
+  "fi": "rizzaa",
+  "std": "iskeä, flirttailla",
+  "en": "rizz up"
+ },
+ {
+  "fi": "simppaa",
+  "std": "palvoa ihastusta nöyristellen",
+  "en": "simp"
+ },
+ {
+  "fi": "red flag / punanen lippu",
+  "std": "varoitusmerkki",
+  "en": "red flag"
+ },
+ {
+  "fi": "green flag",
+  "std": "hyvä merkki",
+  "en": "green flag"
+ },
+ {
+  "fi": "ikki / the ick",
+  "std": "äkillinen inho ihastusta kohtaan",
+  "en": "the ick"
+ },
+ {
+  "fi": "gaslightaa",
+  "std": "manipuloida epäilemään itseään",
+  "en": "gaslight"
+ },
+ {
+  "fi": "toksinen",
+  "std": "myrkyllinen (ihmissuhde)",
+  "en": "toxic"
+ },
+ {
+  "fi": "triggeröityy",
+  "std": "provosoitua, ärsyyntyä",
+  "en": "get triggered"
+ },
+ {
+  "fi": "delulu",
+  "std": "harhainen, haaveileva",
+  "en": "delulu"
+ },
+ {
+  "fi": "main character",
+  "std": "päähenkilöfiilis",
+  "en": "main character energy"
+ },
+ {
+  "fi": "NPC",
+  "std": "tylsä, oma-aloitteeton tyyppi",
+  "en": "NPC"
+ },
+ {
+  "fi": "aura",
+  "std": "karisma, siisteys",
+  "en": "aura"
+ },
+ {
+  "fi": "aurapisteet / menetti auraa",
+  "std": "nolostui, siisteys kärsi",
+  "en": "lost aura / minus aura points"
+ },
+ {
+  "fi": "aura farmaa",
+  "std": "yrittää näyttää siistiltä",
+  "en": "aura farming"
+ },
+ {
+  "fi": "sigma",
+  "std": "itsenäinen, cool tyyppi (ironinen)",
+  "en": "sigma"
+ },
+ {
+  "fi": "skibidi",
+  "std": "hölynpölyä, brainrot-sana",
+  "en": "skibidi",
+  "note": "Gen Alpha"
+ },
+ {
+  "fi": "brainrot",
+  "std": "aivoja mädättävä somesisältö",
+  "en": "brain rot"
+ },
+ {
+  "fi": "six seven",
+  "std": "merkityksetön meemihuuto",
+  "en": "six seven",
+  "note": "2025 meme"
+ },
+ {
+  "fi": "glazettaa",
+  "std": "kehua liikaa, nuoleskella",
+  "en": "glaze / glazing"
+ },
+ {
+  "fi": "mid",
+  "std": "keskinkertainen",
+  "en": "mid"
+ },
+ {
+  "fi": "basic",
+  "std": "tavallinen, mielikuvitukseton",
+  "en": "basic"
+ },
+ {
+  "fi": "aesthetic",
+  "std": "esteettinen",
+  "en": "aesthetic"
+ },
+ {
+  "fi": "valid",
+  "std": "hyväksyttävä, ok",
+  "en": "valid"
+ },
+ {
+  "fi": "based",
+  "std": "rohkean suorapuheinen",
+  "en": "based"
+ },
+ {
+  "fi": "lit",
+  "std": "mahtava, villi",
+  "en": "lit"
+ },
+ {
+  "fi": "bängeri",
+  "std": "tosi hyvä biisi",
+  "en": "banger"
+ },
+ {
+  "fi": "hype / hypettää",
+  "std": "innostus / innostaa",
+  "en": "hype / hyped"
+ },
+ {
+  "fi": "hypeissä",
+  "std": "innoissaan",
+  "en": "hyped"
+ },
+ {
+  "fi": "fomo",
+  "std": "pelko jäädä paitsi",
+  "en": "FOMO"
+ },
+ {
+  "fi": "mood",
+  "std": "samaistuttava tunnetila",
+  "en": "mood / big mood"
+ },
+ {
+  "fi": "same",
+  "std": "samoin, samaistun",
+  "en": "same"
+ },
+ {
+  "fi": "relatable",
+  "std": "samaistuttava",
+  "en": "relatable"
+ },
+ {
+  "fi": "lowkey",
+  "std": "vähän, salaa",
+  "en": "lowkey"
+ },
+ {
+  "fi": "highkey",
+  "std": "selvästi, avoimesti",
+  "en": "highkey"
+ },
+ {
+  "fi": "literally",
+  "std": "kirjaimellisesti (vahvistus)",
+  "en": "literally"
+ },
+ {
+  "fi": "mä kuolen / kuolin",
+  "std": "nauraa kovasti",
+  "en": "I'm dead / I'm dying"
+ },
+ {
+  "fi": "lol",
+  "std": "naurettavaa",
+  "en": "lol",
+  "note": "Said aloud"
+ },
+ {
+  "fi": "omg",
+  "std": "voi luoja",
+  "en": "OMG"
+ },
+ {
+  "fi": "W",
+  "std": "voitto, hyvä juttu",
+  "en": "W / huge W"
+ },
+ {
+  "fi": "L / iso L",
+  "std": "tappio, huono juttu",
+  "en": "L / take the L"
+ },
+ {
+  "fi": "ratio",
+  "std": "vastaus sai enemmän tykkäyksiä",
+  "en": "ratio"
+ },
+ {
+  "fi": "pov",
+  "std": "näkökulma (video)",
+  "en": "POV"
+ },
+ {
+  "fi": "random",
+  "std": "outo, satunnainen",
+  "en": "random"
+ },
+ {
+  "fi": "överi",
+  "std": "liioiteltu",
+  "en": "extra / over the top"
+ },
+ {
+  "fi": "vetää överiks",
+  "std": "liioitella",
+  "en": "go overboard / do too much"
+ },
+ {
+  "fi": "makee",
+  "std": "hieno, hyvä",
+  "en": "sick / dope"
+ },
+ {
+  "fi": "siisti",
+  "std": "hieno",
+  "en": "cool"
+ },
+ {
+  "fi": "kova",
+  "std": "hieno, vaikuttava",
+  "en": "fire / hard"
+ },
+ {
+  "fi": "sairas / sairaan",
+  "std": "uskomaton / todella",
+  "en": "insane / crazy"
+ },
+ {
+  "fi": "sika- (sikahyvä)",
+  "std": "todella",
+  "en": "hella / super"
+ },
+ {
+  "fi": "vitun",
+  "std": "todella (kirosana)",
+  "en": "fucking",
+  "note": "Intensifier"
+ },
+ {
+  "fi": "vittu mitä",
+  "std": "mitä ihmettä",
+  "en": "what the fuck"
+ },
+ {
+  "fi": "voi vitsi",
+  "std": "harmi",
+  "en": "dang / shoot"
+ },
+ {
+  "fi": "ihan jees",
+  "std": "ihan hyvä",
+  "en": "not bad / decent"
+ },
+ {
+  "fi": "jees",
+  "std": "hyvä, kyllä",
+  "en": "nice / yeah"
+ },
+ {
+  "fi": "nice / naisi",
+  "std": "hieno",
+  "en": "nice"
+ },
+ {
+  "fi": "ihan sama",
+  "std": "yhdentekevää",
+  "en": "whatever"
+ },
+ {
+  "fi": "oon ihan done",
+  "std": "olen loppu, en jaksa",
+  "en": "I'm so done"
+ },
+ {
+  "fi": "en jaksa",
+  "std": "ei kiinnosta, väsyttää",
+  "en": "can't be bothered / I can't"
+ },
+ {
+  "fi": "mennään / lets goo",
+  "std": "mennään, jee",
+  "en": "let's go / let's gooo"
+ },
+ {
+  "fi": "läppä",
+  "std": "vitsi, huumori",
+  "en": "banter / joke"
+ },
+ {
+  "fi": "läpällä",
+  "std": "vitsillä",
+  "en": "jk / just kidding"
+ },
+ {
+  "fi": "heittää läppää",
+  "std": "vitsailla",
+  "en": "banter / joke around"
+ },
+ {
+  "fi": "roastaa",
+  "std": "pilkata hauskasti",
+  "en": "roast"
+ },
+ {
+  "fi": "dissaa",
+  "std": "haukkua",
+  "en": "diss"
+ },
+ {
+  "fi": "trollaa",
+  "std": "provosoida huvikseen",
+  "en": "troll"
+ },
+ {
+  "fi": "biiffi",
+  "std": "riita",
+  "en": "beef"
+ },
+ {
+  "fi": "draamaa",
+  "std": "riitoja, kohua",
+  "en": "drama / tea"
+ },
+ {
+  "fi": "scammaa / kusettaa",
+  "std": "huijata",
+  "en": "scam / play someone"
+ },
+ {
+  "fi": "chillaa",
+  "std": "rentoutua",
+  "en": "chill"
+ },
+ {
+  "fi": "chilli",
+  "std": "rento",
+  "en": "chill"
+ },
+ {
+  "fi": "hengaa",
+  "std": "viettää aikaa",
+  "en": "hang out"
+ },
+ {
+  "fi": "tsiigaa",
+  "std": "katsoa",
+  "en": "check out / peep"
+ },
+ {
+  "fi": "jou",
+  "std": "hei",
+  "en": "yo"
+ },
+ {
+  "fi": "moro",
+  "std": "moi",
+  "en": "hey / sup"
+ },
+ {
+  "fi": "nähää",
+  "std": "nähdään",
+  "en": "see ya / later"
+ },
+ {
+  "fi": "kiitti",
+  "std": "kiitos",
+  "en": "thanks"
+ },
+ {
+  "fi": "sori",
+  "std": "anteeksi",
+  "en": "sorry / my bad"
+ },
+ {
+  "fi": "oki / okke",
+  "std": "ok",
+  "en": "okay / kk"
+ },
+ {
+  "fi": "eiku",
+  "std": "tarkoitan, ei vaan",
+  "en": "wait no / I mean"
+ },
+ {
+  "fi": "niinku",
+  "std": "kuin, tavallaan",
+  "en": "like",
+  "note": "Filler"
+ },
+ {
+  "fi": "tyyliin",
+  "std": "suunnilleen, sanoi että",
+  "en": "like / basically",
+  "note": "Quotative"
+ },
+ {
+  "fi": "silleen",
+  "std": "niin, tavallaan",
+  "en": "kinda / like that"
+ },
+ {
+  "fi": "honestly",
+  "std": "rehellisesti sanottuna",
+  "en": "honestly",
+  "note": "Code-switched"
+ },
+ {
+  "fi": "wallah",
+  "std": "vannon",
+  "en": "I swear",
+  "note": "Multiethnic youth speech"
+ },
+ {
+  "fi": "jalla",
+  "std": "mennään, vauhtia",
+  "en": "let's go / hurry up",
+  "note": "Multiethnic youth speech"
+ },
+ {
+  "fi": "postaa",
+  "std": "julkaista",
+  "en": "post"
+ },
+ {
+  "fi": "storyyn",
+  "std": "tarinaan somessa",
+  "en": "on my story"
+ },
+ {
+  "fi": "tägää",
+  "std": "merkitä",
+  "en": "tag"
+ },
+ {
+  "fi": "skrollaa",
+  "std": "selata",
+  "en": "scroll"
+ },
+ {
+  "fi": "doomscrollaa",
+  "std": "selata loputtomasti",
+  "en": "doomscroll"
+ },
+ {
+  "fi": "dm / laita dm",
+  "std": "yksityisviesti",
+  "en": "DM / slide into DMs"
+ },
+ {
+  "fi": "snäppi",
+  "std": "Snapchat",
+  "en": "Snap"
+ },
+ {
+  "fi": "snäppää",
+  "std": "lähettää snap",
+  "en": "snap"
+ },
+ {
+  "fi": "streakki",
+  "std": "Snapchat-putki",
+  "en": "streak"
+ },
+ {
+  "fi": "meemi",
+  "std": "meemi",
+  "en": "meme"
+ },
+ {
+  "fi": "trendaa",
+  "std": "olla trendi",
+  "en": "trending"
+ },
+ {
+  "fi": "viraali",
+  "std": "levisi laajalle",
+  "en": "went viral"
+ },
+ {
+  "fi": "cancelaa",
+  "std": "boikotoida",
+  "en": "cancel"
+ },
+ {
+  "fi": "spoilaa",
+  "std": "paljastaa juoni",
+  "en": "spoil"
+ },
+ {
+  "fi": "bingettää",
+  "std": "katsoa putkeen",
+  "en": "binge"
+ },
+ {
+  "fi": "striimaa",
+  "std": "lähettää suorana",
+  "en": "stream"
+ },
+ {
+  "fi": "noob / nuubi",
+  "std": "aloittelija",
+  "en": "noob"
+ },
+ {
+  "fi": "tryhard",
+  "std": "liikaa yrittävä",
+  "en": "tryhard"
+ },
+ {
+  "fi": "ez",
+  "std": "helppo",
+  "en": "ez / easy"
+ },
+ {
+  "fi": "gg",
+  "std": "hyvä peli",
+  "en": "GG"
+ },
+ {
+  "fi": "ragee / rage quit",
+  "std": "raivostua, lopettaa raivoissaan",
+  "en": "rage / rage quit"
+ },
+ {
+  "fi": "tilttaa",
+  "std": "menettää malttinsa",
+  "en": "tilt / tilted"
+ },
+ {
+  "fi": "lagaa",
+  "std": "pätkii",
+  "en": "lag"
+ },
+ {
+  "fi": "OP",
+  "std": "ylivoimainen",
+  "en": "OP / broken"
+ },
+ {
+  "fi": "nerffaa",
+  "std": "heikentää",
+  "en": "nerf"
+ },
+ {
+  "fi": "carryy",
+  "std": "kantaa joukkuetta",
+  "en": "carry"
+ },
+ {
+  "fi": "grindaa",
+  "std": "puurtaa",
+  "en": "grind"
+ },
+ {
+  "fi": "afk",
+  "std": "poissa koneelta",
+  "en": "AFK"
+ },
+ {
+  "fi": "glow up",
+  "std": "muuttua näyttävämmäksi",
+  "en": "glow up"
+ },
+ {
+  "fi": "drippi",
+  "std": "tyylikäs pukeutuminen",
+  "en": "drip"
+ },
+ {
+  "fi": "boomeri",
+  "std": "vanhanaikainen aikuinen",
+  "en": "boomer / ok boomer"
+ },
+ {
+  "fi": "zoomeri",
+  "std": "Z-sukupolven nuori",
+  "en": "zoomer / Gen Z"
+ },
+ {
+  "fi": "bileet / bilettää",
+  "std": "juhlat / juhlia",
+  "en": "party"
+ },
+ {
+  "fi": "jatkot",
+  "std": "jatkobileet",
+  "en": "afterparty"
+ },
+ {
+  "fi": "himaan",
+  "std": "kotiin",
+  "en": "home / back to mine"
+ },
+ {
+  "fi": "kännissä",
+  "std": "humalassa",
+  "en": "wasted / drunk"
+ },
+ {
+  "fi": "dokaa",
+  "std": "juoda alkoholia",
+  "en": "drink / get lit"
+ },
+ {
+  "fi": "krapu",
+  "std": "krapula",
+  "en": "hungover"
+ },
+ {
+  "fi": "mälli",
+  "std": "nuuskapussi",
+  "en": "a dip / snus"
+ },
+ {
+  "fi": "veippi / veipata",
+  "std": "sähkötupakka / höyryttää",
+  "en": "vape"
+ },
+ {
+  "fi": "röökit",
+  "std": "tupakat",
+  "en": "smokes / cigs"
+ },
+ {
+  "fi": "pössy",
+  "std": "marihuanasäkkäri",
+  "en": "joint / blunt"
+ },
+ {
+  "fi": "kamat",
+  "std": "huumeet",
+  "en": "stuff / drugs"
+ },
+ {
+  "fi": "kytät",
+  "std": "poliisit",
+  "en": "cops / the feds / 12"
+ },
+ {
+  "fi": "blokki",
+  "std": "asuinalue, lähiö",
+  "en": "the block / the hood",
+  "note": "Suomirap/drill"
+ },
+ {
+  "fi": "massi / fyrkka",
+  "std": "raha",
+  "en": "money / bread / bands"
+ },
+ {
+  "fi": "tonni",
+  "std": "tuhat euroa",
+  "en": "a grand / a band"
+ },
+ {
+  "fi": "featti",
+  "std": "vierailu biisillä",
+  "en": "feat"
+ },
+ {
+  "fi": "flow",
+  "std": "rytmi riimissä",
+  "en": "flow"
+ },
+ {
+  "fi": "mäkki",
+  "std": "McDonald's",
+  "en": "Mickey D's"
+ },
+ {
+  "fi": "kebu",
+  "std": "kebab",
+  "en": "kebab"
+ }
+]
