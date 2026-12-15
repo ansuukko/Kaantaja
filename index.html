@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0d1b2a">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
-<title>Kääntäjä FR → EN</title>
+<title>Kääntäjä</title>
 <style>
 :root{--bg:#0d1b2a;--card:#14263a;--ink:#f1f5f9;--mute:#94a3b8;--blue:#3b82f6;--red:#ef4444;--ok:#22c55e}
 *{box-sizing:border-box;min-width:0}
@@ -43,17 +43,18 @@ a{color:#93c5fd}
 </style>
 </head>
 <body>
-<header><h1>Ranska → englanti</h1><span id="st">Valmis</span></header>
+<header><h1 id="ttl">Ranska → englanti</h1><span id="st">Valmis</span></header>
 
 <div id="log">
   <div id="help">
-    <p><b>Näin käytät:</b> laita AirPod korvaan, paina <b>Aloita</b> ja salli mikrofoni. Ympärilläsi puhuttu ranska puhutaan korvaasi englanniksi ja näkyy myös tässä.</p>
+    <p><b>Näin käytät:</b> laita AirPod korvaan, paina <b>Aloita</b> ja salli mikrofoni. Valitse kielipari alta. Ympärilläsi puhuttu kieli puhutaan korvaasi käännettynä ja näkyy myös tässä.</p>
     <p><b>Puhujat erikseen:</b> lisää Asetuksiin Deepgram-avain. Silloin jokainen puhuja saa oman värinsä ja oman englanninkielisen äänensä. Ilman avainta käytetään iPhonen omaa sanelua, jolloin puhujia ei eroteta.</p>
     <p>Pidä näyttö päällä ja sivu auki. Lisää sivu Koti-valikkoon: Jaa → Lisää Koti-valikkoon.</p>
   </div>
 </div>
 <div id="part"></div>
 
+<div class="row"><select id="pair"><option value="fr-en">Ranska → englanti</option><option value="en-fr">Englanti → ranska</option><option value="fr-fi">Ranska → suomi</option><option value="fi-fr">Suomi → ranska</option><option value="fi-en">Suomi → englanti</option><option value="en-fi">Englanti → suomi</option></select></div>
 <details id="set">
   <summary>Asetukset</summary>
   <div class="row"><span>Puhenopeus</span><input id="rate" type="range" min="0.8" max="1.8" step="0.05" value="1"><span id="rv">1×</span></div>
@@ -91,6 +92,17 @@ rate.oninput = () => { $('#rv').textContent = rate.value + '×'; ls.set('rate2',
 duck.onchange = () => ls.set('duck', duck.checked ? '1' : '0');
 key.onchange = () => ls.set('dgkey', key.value.trim());
 mic.onchange = () => ls.set('mic', mic.value);
+const LANG = { fr: { sr: 'fr-FR', name: 'Ranska', test: 'Bonjour ! Si vous entendez ceci, le son fonctionne.' },
+               en: { sr: 'en-US', name: 'englanti', test: 'Hello! If you can hear this, the sound works.' },
+               fi: { sr: 'fi-FI', name: 'suomi', test: 'Hei! Jos kuulet tämän, ääni toimii.' } };
+const pair = $('#pair'); pair.value = ls.get('pair') || 'fr-en';
+let SRC = 'fr', DST = 'en';
+function applyPair() {
+  [SRC, DST] = pair.value.split('-');
+  const n = s => LANG[s].name; $('#ttl').textContent = n(SRC)[0].toUpperCase() + n(SRC).slice(1).toLowerCase() + ' → ' + n(DST).toLowerCase();
+  loadVoices();
+}
+pair.onchange = () => { ls.set('pair', pair.value); applyPair(); if (running) { stop(); start(); } };
 const lat = $('#lat'); lat.value = ls.get('lat') || 'fast';
 function applyLat() { const m = MODES[lat.value] || MODES.fast; PAUSE_MS = m.pause; MAX_WORDS = m.max; ENDPOINT = m.ep; }
 applyLat(); lat.onchange = () => { ls.set('lat', lat.value); applyLat(); };
@@ -118,10 +130,10 @@ async function listMics() {
 const COLORS = ['#60a5fa', '#f472b6', '#facc15', '#4ade80', '#c084fc', '#fb923c'];
 let voices = [];
 function loadVoices() {
-  const en = speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+  const en = speechSynthesis.getVoices().filter(v => v.lang.startsWith(DST));
   const seen = new Set(); voices = [];
   // eri aksentit ja sukupuolet ensin, jotta puhujat erottuvat selvästi
-  const pref = ['Samantha', 'Daniel', 'Karen', 'Rishi', 'Moira', 'Fred', 'Tessa', 'Aaron', 'Nicky', 'Arthur', 'Martha', 'Gordon', 'Catherine'];
+  const pref = DST === 'fr' ? ['Thomas', 'Amélie', 'Audrey', 'Aurélie', 'Jacques', 'Marie'] : DST === 'fi' ? ['Satu', 'Onni', 'Mikko'] : ['Samantha', 'Daniel', 'Karen', 'Rishi', 'Moira', 'Fred', 'Tessa', 'Aaron', 'Nicky', 'Arthur', 'Martha', 'Gordon', 'Catherine'];
   for (const p of pref) { const v = en.find(v => v.name.startsWith(p) && !seen.has(v.name)); if (v) { voices.push(v); seen.add(v.name); } }
   for (const v of en) if (!seen.has(v.name) && !/Bad News|Bells|Boing|Bubbles|Cellos|Jester|Organ|Trinoids|Whisper|Zarvox|Wobble|Superstar|Albert|Bahh|Good News/i.test(v.name)) { voices.push(v); seen.add(v.name); }
 }
@@ -136,7 +148,7 @@ function speak(text, spk) {
   return new Promise(res => {
     const u = new SpeechSynthesisUtterance(text);
     const { voice, pitch } = voiceFor(spk);
-    u.lang = voice?.lang || 'en-US'; if (voice) u.voice = voice; u.pitch = pitch;
+    u.lang = voice?.lang || LANG[DST].sr; if (voice) u.voice = voice; u.pitch = pitch;
     u.rate = +rate.value;
     pendingSpeech++;
     const done = () => { pendingSpeech--; res(); };
@@ -147,7 +159,7 @@ function speak(text, spk) {
 
 // ---------- käännös ----------
 async function translate(text) {
-  const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl=en&dt=t&q=' + encodeURIComponent(text);
+  const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + SRC + '&tl=' + DST + '&dt=t&q=' + encodeURIComponent(text);
   const r = await fetch(u);
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const j = await r.json();
@@ -216,7 +228,7 @@ function deepgramEngine(apiKey) {
         ws.send(pcm.buffer);
       };
     }
-    const q = new URLSearchParams({ model: 'nova-3', language: 'fr', diarize: 'true', punctuate: 'true', smart_format: 'true',
+    const q = new URLSearchParams({ model: 'nova-3', language: SRC, diarize: 'true', punctuate: 'true', smart_format: 'true',
       interim_results: 'true', endpointing: String(ENDPOINT), utterance_end_ms: '1000', vad_events: 'true',
       encoding: 'linear16', sample_rate: String(ctx.sampleRate), channels: '1' });
     ws = new WebSocket('wss://api.deepgram.com/v1/listen?' + q, ['token', apiKey]);
@@ -274,7 +286,7 @@ function appleEngine() {
   function start() {
     if (!running || rec || paused) return;
     const r = new SR();
-    r.lang = 'fr-FR'; r.continuous = !/iPhone|iPad/.test(navigator.userAgent); r.interimResults = true; r.maxAlternatives = 1;
+    r.lang = LANG[SRC].sr; r.continuous = !/iPhone|iPad/.test(navigator.userAgent); r.interimResults = true; r.maxAlternatives = 1;
     words = []; committed = 0;
     r.onresult = e => {
       let t = '';
@@ -294,7 +306,7 @@ function appleEngine() {
     };
     r.onaudiostart = () => status('Mikki auki · odotan puhetta', true);
     r.onspeechstart = () => status('Kuulen puhetta…', true);
-    r.onnomatch = () => status('Puhetta, mutta ei ranskaa', true);
+    r.onnomatch = () => status('Puhetta, mutta ei tunnistettu', true);
     rec = r;
     try { r.start(); status('Kuuntelen · iPhonen sanelu', true); } catch { rec = null; setTimeout(start, 300); }
   }
@@ -313,7 +325,7 @@ async function start() {
   running = true; go.textContent = 'Lopeta'; go.className = 'on'; setSession();
   // Avaa puhesynteesin iOS:llä (vaatii painalluksen).
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
-  translate('bonjour').catch(() => {});   // avaa yhteyden valmiiksi
+  translate('ok').catch(() => {});   // avaa yhteyden valmiiksi
   try { wake = await navigator.wakeLock?.request('screen'); } catch {}
   engine = k ? deepgramEngine(k) : appleEngine();
 }
@@ -327,14 +339,14 @@ function stop() {
 }
 
 go.onclick = () => running ? stop() : start();
-$('#test').onclick = () => { setSession(); speechSynthesis.cancel(); speak('Hello! If you can hear this, the sound works.', 0); };
+$('#test').onclick = () => { setSession(); speechSynthesis.cancel(); speak(LANG[DST].test, 0); };
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState === 'visible' && running) {
     try { wake = await navigator.wakeLock?.request('screen'); } catch {}
     engine?.resume();
   }
 });
-listMics();
+listMics(); applyPair();
 }
 </script>
 </body>
