@@ -127,7 +127,7 @@ a{color:var(--sky)}
   <div class="row"><input id="akey" type="password" placeholder="Claude API -avain" autocomplete="off"></div>
   <div class="row"><span>Malli</span><select id="model"><option value="claude-opus-5-5">Claude Opus 5.5 (paras)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (nopein, halvin)</option></select></div>
   <p class="note">Avain: <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>. Ilman sitä käytetään Google-käännöstä. Avaimet tallentuvat vain tähän puhelimeen.</p>
-  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 9</p>
+  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 10</p>
 </div></dialog>
 
 <script>
@@ -317,9 +317,10 @@ async function getClaude() {
   return claude;
 }
 const LNAME = { fr: 'French', en: 'English', fi: 'Finnish', auto: 'speech in any language (detect which)' };
-async function claudeTranslate(text) {
+async function claudeTranslate(text, spk) {
   const c = await getClaude();
-  const ctx = history.slice(-6).map(h => h.src + ' => ' + h.dst).join('\n');
+  const who = x => x == null ? '' : '[' + speakerName(x) + '] ';
+  const ctx = history.slice(-8).map(h => who(h.spk) + h.src + ' => ' + h.dst).join('\n');
   const res = await c.beta.messages.create({
     model: model.value,
     max_tokens: 1000,
@@ -330,19 +331,19 @@ async function claudeTranslate(text) {
       'Translate it into natural spoken ' + LNAME[DST] + ' the way a native speaker would actually say it: keep slang as equivalent slang, idioms as equivalent idioms, and keep the tone (casual, rude, excited, joking). ' +
       'Never translate word for word; for example Finnish "hei mitä isäntä" means "hey what\'s up man". ' +
       'Reply with the translation only: no quotes, notes, explanations or alternatives. If the input is only noise or filler' + (SRC === 'auto' ? ', or is already in ' + LNAME[DST] : '') + ', reply with nothing.',
-    messages: [{ role: 'user', content: (ctx ? 'Earlier in this conversation (for context only, do not translate again):\n' + ctx + '\n\n' : '') + 'Translate:\n' + text }],
+    messages: [{ role: 'user', content: (ctx ? 'Earlier in this conversation (for context only, do not translate again):\n' + ctx + '\n\n' : '') + 'Translate' + (spk != null ? ' (spoken by ' + speakerName(spk) + ')' : '') + ':\n' + text }],
   });
   if (res.stop_reason === 'refusal') throw new Error('refusal');
   return res.content.filter(b => b.type === 'text').map(b => b.text).join('').trim();
 }
 
-async function translate(text) {
+async function translate(text, spk) {
   let out;
   if (akey.value.trim()) {
-    try { out = await claudeTranslate(text); }
+    try { out = await claudeTranslate(text, spk); }
     catch (e) { status('Claude ei vastannut, käytän Googlea: ' + (e.status || e.message)); out = await googleTranslate(text); }
   } else out = await googleTranslate(text);
-  if (out) { history.push({ src: text, dst: out }); if (history.length > 20) history.shift(); }
+  if (out) { history.push({ src: text, dst: out, spk }); if (history.length > 20) history.shift(); }
   return out;
 }
 
@@ -371,7 +372,7 @@ let engine = null;   // nykyinen kuuntelija: { pause(), resume(), stop() }
 
 function send(chunk, spk, tone) {
   chunk = chunk.trim(); if (!chunk) return;
-  const tr = translate(chunk).catch(e => { status('Käännösvirhe: ' + e.message); return null; }); // alkaa heti
+  const tr = translate(chunk, spk).catch(e => { status('Käännösvirhe: ' + e.message); return null; }); // alkaa heti
   queue = queue.then(async () => {
     const en = await tr; if (!en) return;
     if (spk != null) voiceFor(spk, tone?.base);   // ääni valitaan puhujan korkeuden mukaan ennen näyttämistä
