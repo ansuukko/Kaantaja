@@ -124,7 +124,7 @@ a{color:var(--sky)}
   <div class="row"><input id="key" type="password" placeholder="Deepgram-avain" autocomplete="off"></div>
   <p class="note">Kuuntelee iPhonen omalla mikrofonilla, erottaa puhujat ja siirtää heidän äänensä sävyn käännökseen. Ilmainen avain: <a href="https://console.deepgram.com/signup">console.deepgram.com</a> (200 $ käyttöä, noin 400 tuntia).</p>
   <p class="note">Avain tallentuu vain tähän puhelimeen. Käännökset tehdään ilmaisella Google-käännöksellä, ja suomen slangi muunnetaan ensin yleiskieleksi äpin omalla sanastolla.</p>
-  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 11</p>
+  <p class="note" style="text-align:center;margin-top:18px">Tulkki · versio 12</p>
 </div></dialog>
 
 <script>
@@ -359,8 +359,17 @@ function addLine(fr, en, spk) {
 
 let engine = null;   // nykyinen kuuntelija: { pause(), resume(), stop() }
 
+// Tuplien esto: sama tai jo käännetyn lauseen sisältämä pätkä ei mene uudelleen käännökseen
+const recent = [];
+function isDup(chunk) {
+  const n = chunk.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim(), now = Date.now();
+  while (recent.length && now - recent[0].t > 8000) recent.shift();
+  if (!n || recent.some(x => x.n === n || x.n.includes(n))) return true;
+  recent.push({ n, t: now });
+  return false;
+}
 function send(chunk, spk, tone) {
-  chunk = chunk.trim(); if (!chunk) return;
+  chunk = chunk.trim(); if (!chunk || isDup(chunk)) return;
   const tr = translate(chunk, spk).catch(e => { status('Käännösvirhe: ' + e.message); return null; }); // alkaa heti
   queue = queue.then(async () => {
     const en = await tr; if (!en) return;
@@ -526,17 +535,15 @@ function appleEngine() {
       level(0.06);   // sanelu ei anna äänitasoa: rengas sykkii tunnistetusta puheesta
       let t = '';
       for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + ' ';
-      const prev = words;
       words = t.trim().split(/\s+/).filter(Boolean);
-      // Tunnistin voi korjata jo lähetettyjä sanoja. Jos alku on täysin eri, kyse on uudesta lauseesta.
-      let k = 0; while (k < committed && k < words.length && norm(words[k]) === norm(prev[k])) k++;
-      if (k === 0 && committed > 0 && words.length && norm(words[0]) !== norm(prev[0] || '')) committed = 0;
-      else if (committed > words.length) committed = words.length;
+      if (committed > words.length) committed = words.length;
       part.textContent = words.slice(committed).join(' ');
-      if (words.length - committed >= MAX_WORDS) commit(words.length - 1);
+      // iPhonen sanelu korjailee keskeneräistä tekstiä jatkuvasti (koko lause voi vaihtua lopussa).
+      // Siksi käännetään vain valmiit lauseet. Vain hyvin pitkä yhtäjaksoinen puhe pilkotaan.
       clearTimeout(timer);
-      if (e.results[e.results.length - 1].isFinal) commit(words.length);   // valmis lause: heti käännökseen
-      else timer = setTimeout(() => commit(words.length), PAUSE_MS);
+      if (e.results[e.results.length - 1].isFinal) commit(words.length);
+      else if (words.length - committed >= 25) commit(words.length - 4);
+      else timer = setTimeout(() => commit(words.length), 2500);   // varmistus, jos valmis-tieto ei tule
     };
     r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') { errs++; status('Sanelu: ' + e.error); } if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { status('Salli mikrofoni ja sanelu'); stop(); } };
     r.onend = () => {
