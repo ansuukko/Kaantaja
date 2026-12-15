@@ -6,69 +6,120 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Kääntäjä">
-<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-title" content="Tulkki">
+<meta name="theme-color" content="#0b1020">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
-<title>Kääntäjä</title>
+<title>Tulkki</title>
+<meta name="claude:search" content="Live interpreter web app: listens to speech around you and speaks the translation into your earphones. French, English and Finnish in any direction, with separate voices per speaker. Dark phone-first interface with a large listen button and a running transcript.">
 <style>
-:root{--bg:#0d1b2a;--card:#14263a;--ink:#f1f5f9;--mute:#94a3b8;--blue:#3b82f6;--red:#ef4444;--ok:#22c55e}
+:root{--bg:#0b1020;--card:#151b30;--card2:#1c2440;--ink:#eef1f8;--mute:#8d97b5;--line:#2a3354;--hot:#ff6b4a;--ok:#34d399;--sky:#7dd3fc}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;
-  display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-header{padding:14px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-h1{font-size:26px;margin:0}
-#st{font-size:14px;color:var(--mute);text-align:right}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#18224a 0%,var(--bg) 60%);color:var(--ink);
+  font:17px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 12px);overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
+h1{font-size:22px;letter-spacing:-.01em;margin:0;flex:1}
+.icon{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:20px}
+.pairbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px}
+.pairbar select{flex:1;appearance:none;-webkit-appearance:none;background:transparent;border:0;font-weight:650;font-size:17px;text-align:center;padding:10px 4px}
+#swap{width:44px;height:44px;border:0;border-radius:12px;background:var(--card2);font-size:18px}
+#stage{position:relative;display:grid;place-items:center;padding:18px 0 8px;transition:padding .3s}
+#ring{position:absolute;width:168px;height:168px;border-radius:50%;border:2px solid rgba(255,107,74,.0);transition:transform .08s linear,border-color .3s}
+#go{position:relative;width:132px;height:132px;border-radius:50%;border:0;background:linear-gradient(160deg,#ff8a6b,#ff5a3c);
+  color:#fff;font-weight:750;font-size:21px;box-shadow:0 12px 40px rgba(255,90,60,.35)}
+#go.on{background:linear-gradient(160deg,#2b3560,#1c2440);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+body.listening #ring{border-color:rgba(255,107,74,.55)}
+body.listening #stage{padding:10px 0 4px}
+body.listening #go{width:92px;height:92px;font-size:17px}
+body.listening #ring{width:116px;height:116px}
+#go,#ring{transition:width .3s,height .3s,transform .08s linear,border-color .3s}
+#st{text-align:center;font-size:15px;color:var(--mute);min-height:22px;margin-top:6px}
 #st.on{color:var(--ok)}
-#log{flex:1;overflow-y:auto;padding:8px 0;display:flex;flex-direction:column;gap:10px}
-.l{background:var(--card);border-radius:14px;padding:10px 14px;border-left:6px solid var(--c,#475569)}
-.who{font-size:13px;font-weight:700;color:var(--c,#94a3b8)}
-.en{font-size:20px}
-.fr{font-size:14px;color:var(--mute);margin-top:2px}
-#part{font-size:14px;color:var(--mute);font-style:italic;min-height:20px}
-.row{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);padding:6px 0;flex-wrap:wrap}
-.row input[type=range]{flex:1}
-label{display:flex;align-items:center;gap:8px}
-input[type=checkbox]{width:22px;height:22px}
-input[type=password],select{font-size:16px;padding:10px;border-radius:10px;border:1px solid #334155;background:#0b1622;color:var(--ink);flex:1}
-details{font-size:14px;color:var(--mute)}
-summary{padding:8px 0;cursor:pointer}
-#go{width:100%;min-height:68px;border:0;border-radius:18px;background:var(--blue);color:#fff;
-  font:700 22px -apple-system,system-ui,sans-serif;margin:8px 0 14px}
-#go.on{background:var(--red)}
-#help{font-size:14px;color:var(--mute)}
-#help b,details b{color:var(--ink)}
-a{color:#93c5fd}
+#part{text-align:center;font-size:15px;color:var(--mute);font-style:italic;min-height:22px;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px 0 4px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
+.l{background:var(--card);border-radius:16px;padding:10px 14px 11px;border-left:4px solid var(--c,#4b5680)}
+.l:last-child{background:var(--card2)}
+.l:last-child .en{font-size:22px}
+.who{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+.en{font-size:19px;line-height:1.35}
+.fr{font-size:14px;color:var(--mute);margin-top:3px}
+#help{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:15px;color:var(--mute)}
+#help h2{font-size:17px;color:var(--ink);margin:0 0 8px}
+#help ol{margin:0;padding-left:20px}#help li{margin:4px 0}
+#help b{color:var(--ink)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:13px;border-radius:999px;padding:4px 10px;background:var(--card2);color:var(--mute)}
+.tag.on{color:#06281d;background:var(--ok)}
+#test{border:1px solid var(--line);background:transparent;border-radius:14px;min-height:44px;padding:0 16px;font-size:15px;color:var(--mute)}
+.foot{display:flex;gap:8px;justify-content:center;padding-top:8px}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;width:100%;margin:auto 0 0;max-height:88vh}
+dialog::backdrop{background:rgba(3,6,16,.6)}
+.sheet{background:#121831;border-radius:22px 22px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:88vh;overflow-y:auto}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.sheet h2{font-size:20px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.sheet h3{font-size:14px;color:var(--mute);margin:18px 0 6px;font-weight:600}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0;flex-wrap:wrap}
+.row>span{min-width:96px;color:var(--mute);font-size:15px}
+.row input[type=range]{flex:1;accent-color:var(--hot)}
+.sheet select,.sheet input[type=password]{flex:1;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);width:100%}
+label{display:flex;align-items:center;gap:10px;font-size:15px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot)}
+.note{font-size:13px;color:var(--mute);margin:4px 0}
+a{color:var(--sky)}
+#close{border:0;background:var(--card2);border-radius:12px;padding:8px 14px}
+@media (prefers-reduced-motion:reduce){#ring{transition:none}}
 </style>
 </head>
 <body>
-<header><h1 id="ttl">Ranska → englanti</h1><span id="st">Valmis</span></header>
+<header>
+  <h1 id="ttl">Tulkki</h1>
+  <button class="icon" id="opt" aria-label="Asetukset">⚙︎</button>
+</header>
+
+<div class="pairbar">
+  <select id="pair" aria-label="Kielipari"><option value="fr-en">Ranska → englanti</option><option value="en-fr">Englanti → ranska</option><option value="fr-fi">Ranska → suomi</option><option value="fi-fr">Suomi → ranska</option><option value="fi-en">Suomi → englanti</option><option value="en-fi">Englanti → suomi</option></select>
+  <button id="swap" aria-label="Vaihda suunta">⇄</button>
+</div>
+
+<div id="stage"><div id="ring"></div><button id="go">Aloita</button></div>
+<div id="st">Valmis</div>
+<div id="part"></div>
 
 <div id="log">
   <div id="help">
-    <p><b>Näin käytät:</b> laita AirPod korvaan, paina <b>Aloita</b> ja salli mikrofoni. Valitse kielipari alta. Ympärilläsi puhuttu kieli puhutaan korvaasi käännettynä ja näkyy myös tässä.</p>
-    <p><b>Puhujat erikseen:</b> lisää Asetuksiin Deepgram-avain. Silloin jokainen puhuja saa oman värinsä ja oman englanninkielisen äänensä. Ilman avainta käytetään iPhonen omaa sanelua, jolloin puhujia ei eroteta.</p>
-    <p>Pidä näyttö päällä ja sivu auki. Lisää sivu Koti-valikkoon: Jaa → Lisää Koti-valikkoon.</p>
+    <h2>Näin pääset alkuun</h2>
+    <ol>
+      <li>Laita AirPod korvaan ja valitse kielipari.</li>
+      <li>Paina <b>Aloita</b> ja salli mikrofoni.</li>
+      <li>Pidä näyttö päällä. Käännös kuuluu korvassasi ja näkyy tässä.</li>
+    </ol>
+    <div class="tags"><span class="tag" id="tdg">Puhujat erikseen: Deepgram</span><span class="tag" id="tcl">Slangi: Claude</span></div>
+    <p class="note">Lisää avaimet asetuksista ⚙︎. Koti-valikkoon: Jaa → Lisää Koti-valikkoon.</p>
   </div>
 </div>
-<div id="part"></div>
+<div class="foot"><button id="test">Testaa ääni</button></div>
 
-<div class="row"><select id="pair"><option value="fr-en">Ranska → englanti</option><option value="en-fr">Englanti → ranska</option><option value="fr-fi">Ranska → suomi</option><option value="fi-fr">Suomi → ranska</option><option value="fi-en">Suomi → englanti</option><option value="en-fi">Englanti → suomi</option></select></div>
-<details id="set">
-  <summary>Asetukset</summary>
-  <div class="row"><span>Puhenopeus</span><input id="rate" type="range" min="0.8" max="1.8" step="0.05" value="1"><span id="rv">1×</span></div>
-  <div class="row"><span>Viive</span><select id="lat"><option value="fast">Pienin viive (pätkii)</option><option value="mid">Tasapaino</option><option value="smooth">Sujuvin (hitaampi)</option></select></div>
+<dialog id="set"><div class="sheet">
+  <div class="grab"></div>
+  <h2>Asetukset <button id="close">Valmis</button></h2>
+  <h3>Kuuntelu</h3>
+  <div class="row"><span>Viive</span><select id="lat"><option value="fast">Pienin viive</option><option value="mid">Tasapaino</option><option value="smooth">Kokonaiset lauseet</option></select></div>
   <div class="row"><span>Mikrofoni</span><select id="mic"><option value="">Oletus</option></select></div>
-  <div class="row"><input id="key" type="password" placeholder="Deepgram-avain (puhujien erottelu)" autocomplete="off"></div>
-  <div class="row"><input id="akey" type="password" placeholder="Claude API -avain (slangi ja luonteva kieli)" autocomplete="off"></div>
-  <div class="row"><span>Tekoälymalli</span><select id="model"><option value="claude-opus-5-5">Claude Opus 5.5 (paras)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (nopein, halvin)</option></select></div>
-  <div class="row"><label><input id="duck" type="checkbox"> Tauota kuuntelu puheen ajaksi (jos oma ääni kaikuu takaisin)</label></div>
-  <p>Claude-avaimen saat osoitteesta <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>. Ilman sitä käytetään Google-käännöstä, joka kääntää sanatarkemmin eikä ymmärrä slangia.</p>
-  <p>Deepgram-avaimen saat ilmaiseksi osoitteesta <a href="https://console.deepgram.com/signup">console.deepgram.com</a> (200 $ ilmaista käyttöä, noin 400 tuntia). Avain tallentuu vain tähän puhelimeen.</p>
-</details>
-<button id="test" style="width:100%;min-height:48px;border:1px solid #334155;border-radius:14px;background:transparent;color:var(--ink);font-size:17px">Testaa ääni</button>
-<button id="go">Aloita</button>
+  <div class="row"><label><input id="duck" type="checkbox"> Tauota kuuntelu puheen ajaksi</label></div>
+  <p class="note">Käytä tätä vain, jos käännöksen ääni kaikuu takaisin mikrofoniin.</p>
+  <h3>Puhe</h3>
+  <div class="row"><span>Puhenopeus</span><input id="rate" type="range" min="0.8" max="1.8" step="0.05" value="1"><span id="rv">1×</span></div>
+  <h3>Puhujat erikseen (Deepgram)</h3>
+  <div class="row"><input id="key" type="password" placeholder="Deepgram-avain" autocomplete="off"></div>
+  <p class="note">Kuuntelee iPhonen omalla mikrofonilla, erottaa puhujat ja siirtää heidän äänensä sävyn käännökseen. Ilmainen avain: <a href="https://console.deepgram.com/signup">console.deepgram.com</a> (200 $ käyttöä, noin 400 tuntia).</p>
+  <h3>Slangi ja luonteva kieli (Claude)</h3>
+  <div class="row"><input id="akey" type="password" placeholder="Claude API -avain" autocomplete="off"></div>
+  <div class="row"><span>Malli</span><select id="model"><option value="claude-opus-5-5">Claude Opus 5.5 (paras)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (nopein, halvin)</option></select></div>
+  <p class="note">Avain: <a href="https://platform.claude.com/settings/keys">platform.claude.com</a>. Ilman sitä käytetään Google-käännöstä. Avaimet tallentuvat vain tähän puhelimeen.</p>
+</div></dialog>
 
 <script>
 {
@@ -77,7 +128,7 @@ const st = $('#st'), log = $('#log'), part = $('#part'), go = $('#go');
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 // Viive: tauko (ms), jonka jälkeen pätkä käännetään, ja pätkän enimmäispituus sanoina
-const MODES = { fast: { pause: 300, max: 5, ep: 150 }, mid: { pause: 450, max: 8, ep: 250 }, smooth: { pause: 700, max: 14, ep: 400 } };
+const MODES = { fast: { pause: 300, max: 7, ep: 150 }, mid: { pause: 450, max: 10, ep: 250 }, smooth: { pause: 700, max: 14, ep: 400 } };
 let PAUSE_MS = 300, MAX_WORDS = 5, ENDPOINT = 150;
 
 let running = false, wake = null;
@@ -106,7 +157,6 @@ const pair = $('#pair'); pair.value = ls.get('pair') || 'fr-en';
 let SRC = 'fr', DST = 'en';
 function applyPair() {
   [SRC, DST] = pair.value.split('-');
-  const n = s => LANG[s].name; $('#ttl').textContent = n(SRC)[0].toUpperCase() + n(SRC).slice(1).toLowerCase() + ' → ' + n(DST).toLowerCase();
   loadVoices();
 }
 pair.onchange = () => { ls.set('pair', pair.value); applyPair(); if (running) { stop(); start(); } };
@@ -114,7 +164,22 @@ const lat = $('#lat'); lat.value = ls.get('lat') || 'fast';
 function applyLat() { const m = MODES[lat.value] || MODES.fast; PAUSE_MS = m.pause; MAX_WORDS = m.max; ENDPOINT = m.ep; }
 applyLat(); lat.onchange = () => { ls.set('lat', lat.value); applyLat(); };
 
+const ring = $('#ring');
+let lvl = 0;
+function level(rms) { lvl = Math.max(rms, lvl * 0.85); ring.style.transform = 'scale(' + (1 + Math.min(0.14, lvl * 2)).toFixed(3) + ')'; }
 function status(t, on) { st.textContent = t; st.className = on ? 'on' : ''; }
+
+// Asetusikkuna, suunnan vaihto ja avainten tila
+const dlg = $('#set');
+$('#opt').onclick = () => { try { dlg.showModal(); } catch { dlg.open = true; } };
+$('#close').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { ls.set('dgkey', key.value.trim()); ls.set('akey', akey.value.trim()); claude = null; tags(); });
+$('#swap').onclick = () => { const [a, b] = pair.value.split('-'); pair.value = b + '-' + a; pair.onchange(); };
+function tags() {
+  $('#tdg')?.classList.toggle('on', !!key.value.trim());
+  $('#tcl')?.classList.toggle('on', !!akey.value.trim());
+}
 
 async function listMics() {
   try {
@@ -174,10 +239,11 @@ function prosody(text, spk, tone) {
   if (tone && tone.f0 && tone.base) {
     // Puhujan oma korkeus suhteessa äänen sukupuolen tyypilliseen korkeuteen...
     const nominal = voiceFor(spk, tone.base).male ? 120 : 210;
-    const absolute = tone.base / nominal;
+    const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+    const absolute = clamp(tone.base / nominal, 0.8, 1.25);
     // ...ja korostettuna pätkän nousu tai lasku puhujan tavallisesta (innostus, kysymys, harmistus)
-    const swing = Math.pow(tone.f0 / tone.base, 1.6);
-    pitch = Math.min(1.7, Math.max(0.6, absolute * swing));
+    const swing = clamp(Math.pow(tone.f0 / tone.base, 1.6), 0.8, 1.3);
+    pitch = clamp(absolute * swing, 0.65, 1.6);
     if (tone.loud) volume = Math.min(1, Math.max(0.45, 0.75 * Math.pow(tone.loud, 0.6)));
     if (tone.wps && tone.wpsBase) rateAdj = Math.max(-0.12, Math.min(0.15, (tone.wps / tone.wpsBase - 1) * 0.3));
   }
@@ -341,6 +407,7 @@ function deepgramEngine(apiKey) {
         let sq = 0;
         for (let i = 0; i < f.length; i++) { const s = Math.max(-1, Math.min(1, f[i])); pcm[i] = s * 0x7fff; sq += s * s; }
         ws.send(pcm.buffer);
+        level(Math.sqrt(sq / f.length));
         frames.push({ t: sentSamples / ctx.sampleRate, f0: pitchOf(f, ctx.sampleRate), rms: Math.sqrt(sq / f.length) });
         if (frames.length > 400) frames.splice(0, 100);
         sentSamples += f.length;
@@ -394,6 +461,7 @@ function deepgramEngine(apiKey) {
 }
 
 // ---------- tila 2: iPhonen oma sanelu ----------
+const norm = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 function appleEngine() {
   let rec = null, words = [], committed = 0, timer = null, paused = false;
   function commit(end) {
@@ -408,12 +476,17 @@ function appleEngine() {
     r.lang = LANG[SRC].sr; r.continuous = !/iPhone|iPad/.test(navigator.userAgent); r.interimResults = true; r.maxAlternatives = 1;
     words = []; committed = 0;
     r.onresult = e => {
+      level(0.06);   // sanelu ei anna äänitasoa: rengas sykkii tunnistetusta puheesta
       let t = '';
       for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + ' ';
+      const prev = words;
       words = t.trim().split(/\s+/).filter(Boolean);
-      if (committed > words.length) committed = words.length;
+      // Tunnistin voi korjata jo lähetettyjä sanoja. Jos alku on täysin eri, kyse on uudesta lauseesta.
+      let k = 0; while (k < committed && k < words.length && norm(words[k]) === norm(prev[k])) k++;
+      if (k === 0 && committed > 0 && words.length && norm(words[0]) !== norm(prev[0] || '')) committed = 0;
+      else if (committed > words.length) committed = words.length;
       part.textContent = words.slice(committed).join(' ');
-      if (words.length - committed >= MAX_WORDS) commit(words.length - 2);
+      if (words.length - committed >= MAX_WORDS) commit(words.length - 1);
       clearTimeout(timer);
       timer = setTimeout(() => commit(words.length), PAUSE_MS);
     };
@@ -440,8 +513,8 @@ function setSession() { try { if (navigator.audioSession) navigator.audioSession
 // ---------- käynnistys ----------
 async function start() {
   const k = key.value.trim();
-  if (!k && !SR) { status('Lisää Deepgram-avain Asetuksiin'); $('#set').open = true; return; }
-  running = true; go.textContent = 'Lopeta'; go.className = 'on'; setSession();
+  if (!k && !SR) { status('Lisää Deepgram-avain Asetuksiin'); $('#opt').click(); return; }
+  running = true; go.textContent = 'Lopeta'; go.className = 'on'; document.body.classList.add('listening'); setSession();
   // Avaa puhesynteesin iOS:llä (vaatii painalluksen).
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
   googleTranslate('ok').catch(() => {});   // avaa yhteyden valmiiksi
@@ -451,7 +524,7 @@ async function start() {
 }
 
 function stop() {
-  running = false; go.textContent = 'Aloita'; go.className = '';
+  running = false; go.textContent = 'Aloita'; go.className = ''; document.body.classList.remove('listening'); ring.style.transform = '';
   engine?.stop(); engine = null;
   speechSynthesis.cancel(); pendingSpeech = 0;
   part.textContent = ''; status('Pysäytetty');
@@ -466,7 +539,7 @@ document.addEventListener('visibilitychange', async () => {
     engine?.resume();
   }
 });
-listMics(); applyPair();
+listMics(); applyPair(); tags();
 }
 </script>
 </body>
