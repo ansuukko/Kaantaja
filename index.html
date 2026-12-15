@@ -62,6 +62,7 @@ a{color:#93c5fd}
   <div class="row"><label><input id="duck" type="checkbox"> Tauota kuuntelu puheen ajaksi (jos oma ääni kaikuu takaisin)</label></div>
   <p>Avaimen saat ilmaiseksi osoitteesta <a href="https://console.deepgram.com/signup">console.deepgram.com</a> (200 $ ilmaista käyttöä, noin 400 tuntia). Avain tallentuu vain tähän puhelimeen.</p>
 </details>
+<button id="test" style="width:100%;min-height:48px;border:1px solid #334155;border-radius:14px;background:transparent;color:var(--ink);font-size:17px">Testaa ääni</button>
 <button id="go">Aloita</button>
 
 <script>
@@ -149,7 +150,9 @@ async function translate(text) {
   return (j[0] || []).map(x => x[0]).join('');
 }
 
+let heard = 0;
 function addLine(fr, en, spk) {
+  heard++; if (running) status('Käännetty ' + heard + ' kpl', true);
   $('#help')?.remove();
   const d = document.createElement('div'); d.className = 'l';
   if (spk != null) {
@@ -292,11 +295,14 @@ function appleEngine() {
   return { pause() { paused = true; halt(); }, resume() { paused = false; start(); }, stop() { paused = true; halt(); } };
 }
 
+// iOS 17+: soita ääni myös äänettömällä tilalla ja salli samanaikainen kuuntelu
+function setSession() { try { if (navigator.audioSession) navigator.audioSession.type = running ? 'play-and-record' : 'playback'; } catch {} }
+
 // ---------- käynnistys ----------
 async function start() {
   const k = key.value.trim();
   if (!k && !SR) { status('Lisää Deepgram-avain Asetuksiin'); $('#set').open = true; return; }
-  running = true; go.textContent = 'Lopeta'; go.className = 'on';
+  running = true; go.textContent = 'Lopeta'; go.className = 'on'; setSession();
   // Avaa puhesynteesin iOS:llä (vaatii painalluksen).
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
   try { wake = await navigator.wakeLock?.request('screen'); } catch {}
@@ -312,6 +318,7 @@ function stop() {
 }
 
 go.onclick = () => running ? stop() : start();
+$('#test').onclick = () => { setSession(); speechSynthesis.cancel(); speak('Hello! If you can hear this, the sound works.', 0); };
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState === 'visible' && running) {
     try { wake = await navigator.wakeLock?.request('screen'); } catch {}
